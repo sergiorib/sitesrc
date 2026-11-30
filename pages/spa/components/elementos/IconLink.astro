@@ -1,0 +1,22 @@
+---
+// EL-33 icon-link — .specify/catalog/elementos.md
+// Botão-link com ícone decorativo e texto (slot). item.rotulo é a dica do mouse.
+// Com item.arquivo o link ganha `download`, e o roteador da SPA não o intercepta.
+const { item, estilo = 'escuro' } = Astro.props;
+
+const href = item?.href ?? '#';
+const externo = !item?.arquivo && /^https?:\/\//.test(href);
+---
+{item && (
+  <a
+    class={`icon-link icon-link--${estilo}`}
+    href={href}
+    title={item.rotulo}
+    download={item.arquivo || undefined}
+    target={externo ? '_blank' : undefined}
+    rel={externo ? 'noopener noreferrer' : undefined}
+  >
+    <img class="icon-link-image" src={item.icone} alt="" width="24" height="24" />
+    <span class="icon-link-label"><slot /></span>
+  </a>
+)}

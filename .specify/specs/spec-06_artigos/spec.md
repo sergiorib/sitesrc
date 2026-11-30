@@ -18,7 +18,7 @@ Este documento define de forma unificada a página "Artigos técnicos": o roteam
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Artigos técnicos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/artigos`, e mantém o item "Artigos" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). O ponto de entrada da SPA é `pages/spa/artigos.astro`; `pages/artigos/artigos.astro` é a cópia da página no diretório da feature.
+A página "Artigos técnicos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/artigos`, e mantém o item "Artigos" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/artigos.astro` (fonte única; Princípio II); o diretório da feature `pages/artigos/` guarda apenas os recursos dela.
 
 Cada artigo é uma subpágina aberta pelo roteador SPA dentro de `#page-content-host`. Os artigos já escritos ficam em `pages/artigos/artigos_pages/<slug>/` como HTML estático completo (exceção do Princípio VII da constituição) e são referenciados por caminho absoluto com `/pages/` e `.html` (ex.: `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`), normalizado pelo roteador antes do `fetch`; um artigo pode ter subpáginas no mesmo diretório (ex.: o glossário). Os artigos ainda não escritos mantêm o `url` provisório `/spa/artigos/<slug>` e, até serem criados, a navegação exibe o fallback 404 da SPA.
 
@@ -34,7 +34,6 @@ Toda página de artigo (e subpágina de artigo) DEVE:
 
 ```text
 pages/artigos/
-├── artigos.astro
 ├── assets/
 │   ├── css/
 │   │   └── artigos.css
@@ -53,7 +52,7 @@ Recursos compartilhados usados pela página (fora de `pages/artigos/`):
 
 ```text
 pages/spa/
-├── artigos.astro                    ← ponto de entrada na SPA
+├── artigos.astro                    ← a página (fonte única)
 ├── assets/css/
 │   ├── scale.css                    ← tokens de escala
 │   └── tokens.css                   ← tokens visuais
@@ -205,7 +204,7 @@ Rodapé: texto "© 2026 — Portfólio de Dados"; lema "ANALISAR", "CONSTRUIR", 
 
 ### 7.1 Functional Requirements
 
-- **FR-001**: O sistema DEVE fornecer a página `pages/spa/artigos.astro` (e a cópia `pages/artigos/artigos.astro`), com a folha `pages/artigos/assets/css/artigos.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/artigos/data/artigos.json` e o script `pages/artigos/assets/js/artigos.js`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
+- **FR-001**: O sistema DEVE fornecer a página `pages/spa/artigos.astro`, com a folha `pages/artigos/assets/css/artigos.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/artigos/data/artigos.json` e o script `pages/artigos/assets/js/artigos.js`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
 - **FR-002**: A página DEVE ser injetada em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página. O elemento raiz DEVE conter `id="page-content"`, `data-page-id="artigos"` e `data-page-title="Artigos técnicos"`.
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: O catálogo exibido DEVE corresponder exatamente a `@dados.colunas` (13 grupos, 4 subgrupos, 42 artigos), na ordem do arquivo; todos os grupos e subgrupos iniciam recolhidos (nenhum declara `aberto`).

@@ -113,6 +113,7 @@
 
 /* ── panel ───────────────────────────────────────────────── */
 .panel {
+  --card-alinhamento: initial;
   border: 1px solid var(--cor-destaque);
   border-radius: var(--raio-md);
   padding: var(--space-lg);
@@ -149,6 +150,57 @@
   color: var(--cor-azul-noite);
   line-height: 1.4;
   text-align: justify;
+}
+
+/* ── icon-link ───────────────────────────────────────────── */
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: var(--space-sm);
+  min-height: var(--icon-lg);
+  padding: var(--space-sm) var(--space-xl);
+  border: 1px solid;
+  border-radius: var(--raio-total);
+  box-sizing: border-box;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icon-link:focus-visible {
+  outline: 2px solid var(--cor-ciano-neon);
+  outline-offset: 2px;
+}
+
+.icon-link:hover {
+  transform: translateY(-2px);
+}
+
+.icon-link-image {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  flex-shrink: 0;
+}
+
+.icon-link-label {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.icon-link--escuro {
+  background: var(--gradiente-painel-escuro);
+  border-color: var(--cor-destaque);
+  box-shadow: var(--sombra-badge);
+  color: var(--cor-branco);
+}
+
+.icon-link--escuro:hover {
+  border-color: var(--cor-ciano);
+  box-shadow: var(--sombra-card-hover);
 }
 
 /* ── legend ──────────────────────────────────────────────── */

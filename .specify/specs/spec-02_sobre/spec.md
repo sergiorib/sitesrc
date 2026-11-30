@@ -2,7 +2,7 @@
 
 **Feature Branch**: `02-sobre`
 
-**Created**: 2026-10-29 (Updated: 2026-11-03)
+**Created**: 2026-10-29 (Updated: 2026-11-03; 2026-11-30 — ícone de download do CV)
 
 **Status**: Concluído / Em Execução
 
@@ -18,13 +18,12 @@ Este documento define de forma unificada a página "Sobre": o roteamento e a org
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Sobre" é a rota inicial da SPA: é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/`, `/spa` ou `/spa/sobre`, e mantém o item "Sobre" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). O ponto de entrada da SPA é `pages/spa/sobre.astro`; `pages/sobre/sobre.astro` é a cópia da página no diretório da feature. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
+A página "Sobre" é a rota inicial da SPA: é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/`, `/spa` ou `/spa/sobre`, e mantém o item "Sobre" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/sobre.astro` (fonte única; Princípio II); o diretório da feature `pages/sobre/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
 
 ### 2.1 Árvore Hierárquica de Páginas da Sobre
 
 ```text
 pages/sobre/
-├── sobre.astro
 ├── assets/
 │   ├── css/
 │   │   └── sobre.css
@@ -34,6 +33,7 @@ pages/sobre/
 │       ├── cloud.svg
 │       ├── conceito.svg
 │       ├── database.svg
+│       ├── download.svg
 │       ├── engenharia.svg
 │       ├── ia.svg
 │       ├── linux.svg
@@ -45,6 +45,7 @@ pages/sobre/
 │       ├── tool.svg
 │       └── windows.svg
 └── data/
+    ├── CV_Sergio_Ribeiro_Dados_BI.pdf
     └── skills.json
 ```
 
@@ -52,7 +53,7 @@ Recursos compartilhados usados pela página (fora de `pages/sobre/`):
 
 ```text
 pages/spa/
-├── sobre.astro                      ← ponto de entrada na SPA
+├── sobre.astro                      ← a página (fonte única)
 ├── assets/css/
 │   ├── scale.css                    ← tokens de escala
 │   └── tokens.css                   ← tokens visuais
@@ -69,13 +70,15 @@ Como recrutador, executivo ou visitante do portfólio, desejo visualizar um pain
 
 **Why this priority**: É a primeira impressão conceitual e biográfica transmitida pelo portfólio. Estabelece a autoridade e a proposta de valor do profissional de forma concisa e legível.
 
-**Independent Test**: Acessar a rota da página "Sobre" na SPA. Verificar se o primeiro painel corresponde ao primeiro `[panel]` da seção 4 (Estrutura): cabeçalho "Sobre mim" e os parágrafos de `@textos.bio`, cada elemento com a aparência do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
+**Independent Test**: Acessar a rota da página "Sobre" na SPA. Verificar se o primeiro painel corresponde ao primeiro `[panel]` da seção 4 (Estrutura): cabeçalho "Sobre mim", os parágrafos de `@textos.bio` e o botão "Baixar CV" (`@dados.cv`), cada elemento com a aparência do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 
 **Acceptance Scenarios**:
 
 1. **Given** que o usuário acessa a página inicial ou clica em "Sobre" na Sidebar da SPA, **When** o conteúdo é carregado dentro do `Main Container`, **Then** a área inteira exibe o fundo do estilo do `[page-root]` definido na seção 4.
 2. **Given** a renderização do painel "Sobre mim", **When** inspecionada a estrutura, **Then** ele é um `section.panel` com a classe do estilo definido na seção 4, contendo um `header` com o título "Sobre mim" e uma `vertical-list` com os parágrafos da bio.
 3. **Given** o conteúdo textual do painel, **When** exibido no navegador, **Then** os parágrafos aparecem na ordem de `@textos.bio` (seção 5), com o texto legível sobre o fundo do painel.
+4. **Given** o fim dos parágrafos da bio, **When** o painel é exibido, **Then** logo abaixo deles aparece o botão de download do currículo (`[icon-link]` de `@dados.cv`), com ícone de documento, o texto "Baixar CV" e a dica "Baixar currículo (PDF)" ao passar o mouse.
+5. **Given** o ícone de download, **When** o usuário clica nele (ou o aciona pelo teclado), **Then** o navegador baixa o arquivo `CV_Sergio_Ribeiro_Dados_BI.pdf`, sem sair da SPA e sem que o roteador tente exibir o PDF no `[content-host]` (spec-01 FR-006.1).
 
 ---
 
@@ -153,6 +156,7 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
     [header:painel-escuro] 'Sobre mim'
     [vertical-list:amplo]
       [paragraph:escuro] *@textos.bio
+      [icon-link:escuro] 'Baixar CV' @dados.cv
 
   [panel:claro]
     [header:painel-escuro] 'Habilidades' {direcao: coluna → linha @768}
@@ -192,6 +196,7 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
 | @dados.legenda-estrelas  | inline (abaixo)                     | estrelas, descricao                        |
 | @dados.hard-skills       | pages/sobre/data/skills.json#hard   | titulo, skills[] (nome, icone?, estrelas?, skills[]?) |
 | @dados.soft-skills       | pages/sobre/data/skills.json#soft   | titulo, skills[] (nome, icone?, estrelas?, skills[]?) |
+| @dados.cv                | inline (abaixo)                     | rotulo, href, icone, arquivo               |
 
 @dados.legenda-estrelas
   - 1 | Conhecimento conceitual
@@ -200,13 +205,21 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
   - 4 | Uso em projetos profissionais
   - 5 | Domínio teórico e prático
 
+@dados.cv
+  - rotulo: Baixar currículo (PDF)
+  - href: URL publicada de `pages/sobre/data/CV_Sergio_Ribeiro_Dados_BI.pdf`, obtida por importação no
+    frontmatter da página (`import cvUrl from '<caminho>/data/CV_Sergio_Ribeiro_Dados_BI.pdf?url'`), para que o
+    Vite leve o PDF ao `dist/` (o build só copia `assets/images/`; ver Princípio II, item 5)
+  - icone: /pages/sobre/assets/images/download.svg
+  - arquivo: CV_Sergio_Ribeiro_Dados_BI.pdf (nome do arquivo baixado)
+
 ---
 
 ## 7. Requirements *(mandatory)*
 
 ### 7.1 Functional Requirements
 
-- **FR-001**: O sistema DEVE fornecer a página `pages/spa/sobre.astro` (e a cópia `pages/sobre/sobre.astro`), com a folha `pages/sobre/assets/css/sobre.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), e os dados de habilidades em `pages/sobre/data/skills.json`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
+- **FR-001**: O sistema DEVE fornecer a página `pages/spa/sobre.astro`, com a folha `pages/sobre/assets/css/sobre.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), e os dados de habilidades em `pages/sobre/data/skills.json`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
 - **FR-002**: A página DEVE ser configurada para injeção exclusiva dentro do `Main Container` (`#page-content-host`) da aplicação SPA, ocupando 100% da largura e altura disponíveis.
 - **FR-003**: A composição da página DEVE seguir a seção **Estrutura** desta spec; a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md). Os antigos requisitos visuais FR-005 a FR-016 foram substituídos por essas duas fontes.
 - **FR-017**: O elemento raiz de conteúdo da página DEVE conter os atributos `id="page-content"`, `data-page-id="sobre"` e `data-page-title="Sobre"` para perfeita interoperabilidade com o roteador SPA e atualização da régua de Breadcrumbs.
@@ -215,12 +228,13 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
 - **FR-019**: A página DEVE apresentar proporções confortáveis de leitura com o navegador em 100% de zoom, em qualquer escala de exibição do sistema operacional (100%, 125% e 150%).
 - **FR-020**: Os tamanhos de texto e os espaçamentos da página DEVEM se adaptar à largura disponível, respeitando limites mínimos e máximos; os tamanhos descritos nesta especificação são valores de referência para a faixa de tela em que são indicados (telas desktop, quando não houver indicação), a partir dos quais o dimensionamento se adapta.
 - **FR-021**: O aumento do tamanho de fonte configurado nas preferências do navegador (recurso de acessibilidade) DEVE ampliar proporcionalmente os textos da página, sem sobreposição ou perda de conteúdo.
+- **FR-022**: Logo abaixo do texto "Sobre mim" (`@textos.bio`), a página DEVE exibir um botão de download com ícone e o texto "Baixar CV" (`[icon-link]`, dados em `@dados.cv`) que baixa o currículo `pages/sobre/data/CV_Sergio_Ribeiro_Dados_BI.pdf`. O PDF DEVE ser publicado no build e o link DEVE funcionar tanto no servidor de desenvolvimento quanto no site compilado (`astro preview`).
 
 ---
 
 ### 7.2 Key Entities
 
-- Os elementos da página (`page-root`, `panel`, `header`, `subsection`, `divider`, `grid`, `card`, `vertical-list`, `paragraph`, `legend`, `legend-item`, `skill-item`, `star-rating`) estão definidos em [elementos.md](../../catalog/elementos.md).
+- Os elementos da página (`page-root`, `panel`, `header`, `subsection`, `divider`, `grid`, `card`, `vertical-list`, `paragraph`, `icon-link`, `legend`, `legend-item`, `skill-item`, `star-rating`) estão definidos em [elementos.md](../../catalog/elementos.md).
 - **Skill** (dados): `nome`, `icone?`, `estrelas?`, `skills[]?` — ver `pages/sobre/data/skills.json`.
 
 ---

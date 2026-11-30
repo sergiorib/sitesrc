@@ -16,6 +16,9 @@ import Paragraph from './components/elementos/Paragraph.astro';
 import Legend from './components/elementos/Legend.astro';
 import LegendItem from './components/elementos/LegendItem.astro';
 import SkillItem from './components/elementos/SkillItem.astro';
+import IconLink from './components/elementos/IconLink.astro';
+// O PDF é importado para que o Vite o publique no build (só assets/images/ é copiado; spec-02 @dados.cv)
+import cvUrl from '../sobre/data/CV_Sergio_Ribeiro_Dados_BI.pdf?url';
 
 // @textos.bio
 const bio = [
@@ -34,6 +37,14 @@ const legendaEstrelas = [
   { estrelas: 4, descricao: 'Uso em projetos profissionais' },
   { estrelas: 5, descricao: 'Domínio teórico e prático' },
 ];
+
+// @dados.cv
+const cv = {
+  rotulo: 'Baixar currículo (PDF)',
+  href: cvUrl,
+  icone: '/pages/sobre/assets/images/download.svg',
+  arquivo: 'CV_Sergio_Ribeiro_Dados_BI.pdf',
+};
 ---
 
 <div
@@ -46,6 +57,7 @@ const legendaEstrelas = [
     <Header estilo="painel-escuro" titulo="Sobre mim" />
     <VerticalList estilo="amplo">
       {bio.map((texto) => <Paragraph estilo="escuro">{texto}</Paragraph>)}
+      <IconLink estilo="escuro" item={cv}>Baixar CV</IconLink>
     </VerticalList>
   </Panel>
 

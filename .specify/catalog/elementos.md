@@ -166,10 +166,12 @@ Configurações:
     centro → `--card-alinhamento: center`
 Estilos: amarelo (padrão) | verde
 Regras:
-  - `{alinhamento: centro}` centraliza o título (`[header]`) e os selos (`[badge]`) do card;
-    o `[logo]` já é centralizado
+  - `{alinhamento: centro}` centraliza o título (`[header]`), os selos (`[badge]`) e as linhas de
+    selos (`[tag-list]`) do card; o `[logo]` já é centralizado; um `[panel]` dentro do card não
+    herda o alinhamento (seu conteúdo fica à esquerda)
   - exceção a R-S06: `--card-alinhamento` NÃO é registrada com `@property` e é herdada de
-    propósito pelos descendentes do card, que a leem em suas fichas de estilo (header, badge)
+    propósito pelos descendentes do card, que a leem em suas fichas de estilo (header, badge,
+    tag-list); o `[panel]` a anula
 
 ### link-card
 ID: EL-15
@@ -382,6 +384,8 @@ HTML:
   <div class="tag-list {estilo}">{filhos}</div>
 Filhos: badge
 Estilos: padrao (padrão)
+Regras:
+  - num [card] com `{alinhamento: centro}`, os selos ficam centralizados em cada linha (lê `--card-alinhamento`)
 
 ## 6. Separadores
 
@@ -396,13 +400,40 @@ Estilos: sublinhado (padrão)
 
 ### logo
 ID: EL-17
-Descrição: Faixa que exibe um logotipo centralizado, sem distorção.
+Descrição: Faixa que exibe um logotipo centralizado, sem distorção, com legenda opcional abaixo dele.
 HTML:
   <div class="logo {estilo}">
     <img class="logo-image" src="{item.src}" alt="{item.alt}">
+    <p class="logo-legenda">{item.legenda}</p>      ← só quando há legenda
   </div>
-Dados do item: src, alt
+Dados do item: src, alt, legenda?
 Estilos: faixa (padrão)
+Regras:
+  - a legenda (ex.: nome da empresa) fica centralizada logo abaixo da imagem; sem legenda, o
+    HTML e a aparência são os mesmos de antes da extensão (M-04)
+
+### icon-link
+ID: EL-33
+Descrição: Botão-link com ícone e texto curto (ex.: baixar um arquivo), com dica ao passar o mouse.
+HTML:
+  <a class="icon-link {estilo}" href="{item.href}" title="{item.rotulo}" {destino}>
+    <img class="icon-link-image" src="{item.icone}" alt="" width="24" height="24">
+    <span class="icon-link-label">{texto}</span>
+  </a>
+  {destino} =
+    com item.arquivo → download="{item.arquivo}" (o navegador baixa o arquivo com esse nome)
+    href http(s)     → target="_blank" rel="noopener noreferrer"
+    demais           → nada (mesma aba)
+Texto principal: obrigatório — texto visível ao lado do ícone (ex.: 'Baixar CV')
+Dados do item: rotulo, href, icone, arquivo?
+Estilos: escuro (padrão)
+Comportamento:
+  - hover: o botão sobe levemente e realça a borda; o foco do teclado é contornado
+  - com item.arquivo, o roteador da SPA não intercepta o clique (spec-01 FR-006.1): o navegador baixa o arquivo
+Regras:
+  - o ícone é decorativo (`alt=""`); o nome acessível do link é o texto principal
+  - `item.rotulo` é a dica do mouse (`title`), um pouco mais descritiva que o texto (ex.: 'Baixar currículo (PDF)')
+  - não estica no eixo transversal de um container flex (ex.: dentro de [vertical-list])
 
 ## 8. Moldura da SPA
 

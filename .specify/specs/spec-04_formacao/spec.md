@@ -18,13 +18,12 @@ Este documento define de forma unificada a página "Formação": o roteamento e 
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Formação" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/formacao`, e mantém o item "Formação" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). O ponto de entrada da SPA é `pages/spa/formacao.astro`; `pages/formacao/formacao.astro` é a cópia da página no diretório da feature. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
+A página "Formação" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/formacao`, e mantém o item "Formação" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/formacao.astro` (fonte única; Princípio II); o diretório da feature `pages/formacao/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
 
 ### 2.1 Árvore Hierárquica de Páginas da Formação
 
 ```text
 pages/formacao/
-├── formacao.astro
 ├── assets/
 │   ├── css/
 │   │   └── formacao.css
@@ -42,7 +41,7 @@ Recursos compartilhados usados pela página (fora de `pages/formacao/`):
 
 ```text
 pages/spa/
-├── formacao.astro                   ← ponto de entrada na SPA
+├── formacao.astro                   ← a página (fonte única)
 ├── assets/css/
 │   ├── scale.css                    ← tokens de escala
 │   └── tokens.css                   ← tokens visuais
@@ -188,7 +187,7 @@ Conteúdo (ordem de exibição; logos em `/pages/formacao/assets/images/`):
 
 ### 7.1 Functional Requirements
 
-- **FR-001**: O sistema DEVE fornecer a página `pages/spa/formacao.astro` (e a cópia `pages/formacao/formacao.astro`), com a folha `pages/formacao/assets/css/formacao.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/formacao/data/formacao.json` e os logos em `pages/formacao/assets/images/`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
+- **FR-001**: O sistema DEVE fornecer a página `pages/spa/formacao.astro`, com a folha `pages/formacao/assets/css/formacao.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/formacao/data/formacao.json` e os logos em `pages/formacao/assets/images/`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
 - **FR-002**: A página DEVE ser renderizada dentro de `#page-content-host` pelo roteador SPA, via History API, sem recarregamento de página.
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: A página DEVE conter exatamente as 3 seções 'Acadêmica', 'Idiomas' e 'Treinamentos', nessa ordem.

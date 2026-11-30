@@ -1,9 +1,11 @@
 ---
 // EL-17 logo — .specify/catalog/elementos.md
+// A legenda (ex.: nome da empresa) é opcional; sem ela o HTML é o mesmo de antes.
 const { item, estilo = 'faixa' } = Astro.props;
 ---
 {item && (
   <div class={`logo logo--${estilo}`}>
     <img class="logo-image" src={item.src} alt={item.alt ?? ''} />
+    {item.legenda && <p class="logo-legenda">{item.legenda}</p>}
   </div>
 )}

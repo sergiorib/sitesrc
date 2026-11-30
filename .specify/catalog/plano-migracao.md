@@ -77,7 +77,7 @@ Reescrever o `spec.md` seguindo o [spec-template](../templates/spec-template.md)
 
 ### Etapa 6 — Implementação
 - Dados em `pages/<pagina>/data/*.json`; textos longos no frontmatter da página.
-- As duas cópias da página montadas só com componentes de `pages/spa/components/elementos/`.
+- A página (`pages/spa/<pagina>.astro`, fonte única — constituição 2.0.6) montada só com componentes de `pages/spa/components/elementos/`. (As cópias em `pages/<pagina>/<pagina>.astro`, citadas nos registros de migração, foram removidas em 2026-11-30.)
 - Componentes novos para elementos novos; componentes próprios antigos removidos.
 - CSS da página reescrito a partir de `estilos.md`, só com os elementos e estilos usados.
 - Importar `scale.css` e `tokens.css`.

@@ -28,7 +28,7 @@ import Panel from './components/elementos/Panel.astro';
 
     <VerticalList estilo="amplo">
       {historico.experiencias.map((item) => (
-        <Card estilo="amarelo">
+        <Card estilo="amarelo" alinhamento="centro">
           <Logo estilo="faixa" item={item.logo} />
           <Header estilo="card" nivel={3} titulo={item.cargo} />
           <VerticalList estilo="amplo">
