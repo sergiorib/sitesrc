@@ -118,10 +118,10 @@
 **Objetivo**: todos os grupos iniciam recolhidos (FR-004) e o artigo "Séries temporais" e seu glossário abrem na SPA com menu e trilha corretos (§2, US3 cenários 5 e 6).
 
 - [X] T034 [US2] Remover `aberto: true` do grupo "Análise de dados e BI" — `pages/artigos/data/artigos.json`
-- [X] T035 [US3] Apontar "Séries temporais" para `/pages/artigos/artigos_pages/series_temporais/series_temporais.html` — `pages/artigos/data/artigos.json`
-- [X] T036 [US3] Envolver o `<body>` em `#page-content.st-artigo` (`data-page-id="artigos-series-temporais"`, `data-page-title="Séries temporais"`, `data-parent-route="/artigos"`, `data-breadcrumbs` com "Artigos"); restringir os estilos a `.st-artigo` (cabeçalho `sticky` em vez de `fixed`); link absoluto para o glossário — `pages/artigos/artigos_pages/series_temporais/series_temporais.html`
-- [X] T037 [US3] Envolver o `<body>` em `#page-content.st-glossario` (`data-page-title="Glossário"`, `data-parent-route="/artigos"`, `data-breadcrumbs` com "Artigos" e "Séries temporais"); restringir os estilos a `.st-glossario` com base mínima própria; carregar o Tailwind pelo `<body>` com `preflight` desligado e `important: '.st-glossario'` (reaplicando a configuração após a montagem nas revisitas) — `pages/artigos/artigos_pages/series_temporais/series_temporais_glossario.html`
-- [X] T038 [US3] Encapsular o script do glossário (IIFE, reexecutável), rolar pelo `#page-content-host` quando existir e remover o listener de rolagem quando a página sair — `pages/artigos/artigos_pages/series_temporais/series_temporais_glossario.html`
+- [X] T035 [US3] Apontar "Séries temporais" para `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html` — `pages/artigos/data/artigos.json`
+- [X] T036 [US3] Envolver o `<body>` em `#page-content.st-artigo` (`data-page-id="artigos-series-temporais"`, `data-page-title="Séries temporais"`, `data-parent-route="/artigos"`, `data-breadcrumbs` com "Artigos"); restringir os estilos a `.st-artigo` (cabeçalho `sticky` em vez de `fixed`); link absoluto para o glossário — `pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`
+- [X] T037 [US3] Envolver o `<body>` em `#page-content.st-glossario` (`data-page-title="Glossário"`, `data-parent-route="/artigos"`, `data-breadcrumbs` com "Artigos" e "Séries temporais"); restringir os estilos a `.st-glossario` com base mínima própria; carregar o Tailwind pelo `<body>` com `preflight` desligado e `important: '.st-glossario'` (reaplicando a configuração após a montagem nas revisitas) — `pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais_glossario.html`
+- [X] T038 [US3] Encapsular o script do glossário (IIFE, reexecutável), rolar pelo `#page-content-host` quando existir e remover o listener de rolagem quando a página sair — `pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais_glossario.html`
 - [X] T039 Executar `npm run build` sem erros — raiz do projeto
 
 ### Notas de Validação (2026-11-26)
@@ -137,7 +137,7 @@
 
 ## Fase 7: Versão Fixada do Tailwind (§2 — 2026-11-26)
 
-- [X] T040 Trocar `https://cdn.tailwindcss.com` por `https://cdn.tailwindcss.com/3.4.17` no `<head>` e no carregador do `<body>` — `pages/artigos/artigos_pages/series_temporais/series_temporais_glossario.html`
+- [X] T040 Trocar `https://cdn.tailwindcss.com` por `https://cdn.tailwindcss.com/3.4.17` no `<head>` e no carregador do `<body>` — `pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais_glossario.html`
 - [X] T041 Validar na SPA e no site compilado (`astro preview`): glossário estilizado, 41 termos, só a URL com versão requisitada
 
 ---

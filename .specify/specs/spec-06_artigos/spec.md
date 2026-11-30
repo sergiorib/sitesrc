@@ -20,7 +20,7 @@ Este documento define de forma unificada a página "Artigos técnicos": o roteam
 
 A página "Artigos técnicos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/artigos`, e mantém o item "Artigos" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). O ponto de entrada da SPA é `pages/spa/artigos.astro`; `pages/artigos/artigos.astro` é a cópia da página no diretório da feature.
 
-Cada artigo é uma subpágina aberta pelo roteador SPA dentro de `#page-content-host`. Os artigos já escritos ficam em `pages/artigos/artigos_pages/<slug>/` como HTML estático completo (exceção do Princípio VII da constituição) e são referenciados por caminho absoluto com `/pages/` e `.html` (ex.: `/pages/artigos/artigos_pages/series_temporais/series_temporais.html`), normalizado pelo roteador antes do `fetch`; um artigo pode ter subpáginas no mesmo diretório (ex.: o glossário). Os artigos ainda não escritos mantêm o `url` provisório `/spa/artigos/<slug>` e, até serem criados, a navegação exibe o fallback 404 da SPA.
+Cada artigo é uma subpágina aberta pelo roteador SPA dentro de `#page-content-host`. Os artigos já escritos ficam em `pages/artigos/artigos_pages/<slug>/` como HTML estático completo (exceção do Princípio VII da constituição) e são referenciados por caminho absoluto com `/pages/` e `.html` (ex.: `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`), normalizado pelo roteador antes do `fetch`; um artigo pode ter subpáginas no mesmo diretório (ex.: o glossário). Os artigos ainda não escritos mantêm o `url` provisório `/spa/artigos/<slug>` e, até serem criados, a navegação exibe o fallback 404 da SPA.
 
 Toda página de artigo (e subpágina de artigo) DEVE:
 - envolver o conteúdo do `<body>` no contêiner do contrato de fragmento da SPA: `id="page-content"`, `data-page-id`, `data-page-title` e `data-parent-route="/artigos"` (mantém "Artigos" ativo no menu);
@@ -179,7 +179,7 @@ A página não possui textos longos.
 | @dados.colunas   | pages/artigos/data/artigos.json#colunas  | grupos[] (icone, titulo, artigos[] (titulo, url), subgrupos[] (icone, titulo, artigos[])) |
 | @dados.rodape    | pages/artigos/data/artigos.json#rodape   | texto, lema[] |
 
-Catálogo (13 grupos, 4 subgrupos, 42 artigos; todos iniciam recolhidos; `url` de cada artigo = `/spa/artigos/<slug>`, exceto os já escritos — "Séries temporais" → `/pages/artigos/artigos_pages/series_temporais/series_temporais.html`):
+Catálogo (13 grupos, 4 subgrupos, 42 artigos; todos iniciam recolhidos; `url` de cada artigo = `/spa/artigos/<slug>`, exceto os já escritos — "Séries temporais" → `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`):
 
 | Coluna | Grupo (ícone) | Artigos | Subgrupos |
 |---|---|---|---|
