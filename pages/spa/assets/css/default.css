@@ -79,6 +79,7 @@
 
 /* ── panel ───────────────────────────────────────────────── */
 .panel {
+  --card-alinhamento: initial;
   border: 1px solid var(--cor-destaque);
   border-radius: var(--raio-md);
   padding: var(--space-lg);

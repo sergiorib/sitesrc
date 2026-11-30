@@ -152,6 +152,7 @@
 .logo {
   width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
@@ -163,8 +164,13 @@
 }
 
 .logo--faixa {
-  height: calc(var(--logo-h) * 0.6);
+  min-height: calc(var(--logo-h) * 0.6);
   margin-bottom: var(--space-md);
+  gap: var(--space-sm);
+}
+
+.logo--faixa .logo-image {
+  max-height: calc(var(--logo-h) * 0.6);
 }
 
 /* ── Responsivo (mobile-first, breakpoints R-S05) ────────── */

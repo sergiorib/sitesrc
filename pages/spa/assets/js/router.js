@@ -132,6 +132,7 @@ class SPARouter {
   shouldBypassRouter(link, href) {
     if (href.startsWith('#')) return true;
     if (link.getAttribute('target') === '_blank') return true;
+    if (link.hasAttribute('download')) return true; // arquivo para baixar (spec-01 FR-006.1)
     if (/^(https?:|mailto:|tel:|javascript:)/i.test(href) && !href.startsWith(window.location.origin)) {
       return true;
     }

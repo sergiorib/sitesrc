@@ -18,13 +18,12 @@ Este documento define de forma unificada a página "Meus Contatos": o roteamento
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Meus Contatos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/contatos`, e mantém o item "Contatos" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). O ponto de entrada da SPA é `pages/spa/contatos.astro`; `pages/contatos/contatos.astro` é a cópia da página no diretório da feature. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
+A página "Meus Contatos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/contatos`, e mantém o item "Contatos" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/contatos.astro` (fonte única; Princípio II); o diretório da feature `pages/contatos/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
 
 ### 2.1 Árvore Hierárquica de Páginas da Contatos
 
 ```text
 pages/contatos/
-├── contatos.astro
 ├── assets/
 │   ├── css/
 │   │   └── contatos.css
@@ -43,7 +42,7 @@ Recursos compartilhados usados pela página (fora de `pages/contatos/`):
 
 ```text
 pages/spa/
-├── contatos.astro                   ← ponto de entrada na SPA
+├── contatos.astro                   ← a página (fonte única)
 ├── assets/css/
 │   ├── scale.css                    ← tokens de escala
 │   └── tokens.css                   ← tokens visuais
@@ -169,7 +168,7 @@ Conteúdo de `@dados.contatos` (ordem de exibição):
 
 ### 7.1 Functional Requirements
 
-- **FR-001**: O sistema DEVE fornecer a página `pages/spa/contatos.astro` (e a cópia `pages/contatos/contatos.astro`), com a folha `pages/contatos/assets/css/contatos.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/contatos/data/contatos.json` e os ícones em `pages/contatos/assets/images/`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
+- **FR-001**: O sistema DEVE fornecer a página `pages/spa/contatos.astro`, com a folha `pages/contatos/assets/css/contatos.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/contatos/data/contatos.json` e os ícones em `pages/contatos/assets/images/`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
 - **FR-002**: O elemento raiz DEVE conter `id="page-content"`, `data-page-id="contatos"` e `data-page-title="Meus Contatos"`, e as classes `page-content-wrapper page-root` com a classe do estilo e `contatos-page`.
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: A página DEVE ser injetada em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página.

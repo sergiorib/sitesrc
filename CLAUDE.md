@@ -17,6 +17,7 @@ As páginas são especificadas em três camadas, cada uma com uma única respons
 | **Estilos** | `.specify/catalog/estilos.md` | *como cada estilo aparece*, só com tokens | `.specify/catalog/formato-estilos.md` |
 
 Correspondência com o código:
+- Página → `pages/spa/<pagina>.astro`, fonte única (constituição, Princípio II); `pages/<pagina>/` guarda só `assets/` e `data/`, sem cópia da página.
 - Elemento → componente `pages/spa/components/elementos/<Elemento>.astro`; classe CSS = nome do elemento (`.grid`).
 - Estilo → classe `.<elemento>--<estilo>` (`.page-title--claro`), escolhida conforme a spec da página.
 - Estilos → CSS da página (`pages/<pagina>/assets/css/<pagina>.css`), contendo só os elementos e estilos que a página usa; sem prefixo de página e sem sobrescrever o catálogo.

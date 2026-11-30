@@ -1,6 +1,8 @@
 <!--
 Sync Impact Report:
-- Version change: 2.0.4 -> 2.0.5 (PATCH: Princípio I — ambiente de build fixado: .nvmrc, engines,
+- Version change: 2.0.5 -> 2.0.6 (PATCH: Princípio II — fonte única da página: o .astro de cada página
+  existe só em pages/spa/<pagina>.astro; removidas as cópias em pages/<pagina>/<pagina>.astro)
+- Anterior: 2.0.4 -> 2.0.5 (PATCH: Princípio I — ambiente de build fixado: .nvmrc, engines,
   engine-strict e instalação com npm ci)
 - Anterior: 2.0.3 -> 2.0.4 (PATCH: Princípio IV — finais de linha normalizados em LF
   via .gitattributes, para builds idênticos em qualquer sistema operacional)
@@ -60,6 +62,7 @@ A organização do código fonte deve garantir total isolamento e modularidade p
   - `pages/spa/assets/css/scale.css` e `pages/spa/assets/css/tokens.css`: tokens globais (Princípio VI).
 - **Arquivos Auxiliares fora do Roteamento**: Como `pages/` é o diretório de roteamento do Astro, módulos auxiliares que não são páginas (ex.: `.js` usados em build) DEVEM ter nome iniciado por `_` (ex.: `_config.js`).
 - **Padrão de Páginas SPA (`pages/spa/`)**: Toda página da Single PageApplication localizada em `pages/spa/<pagina>.astro` DEVE conter explicitamente o elemento contêiner raiz com `id="page-content"` e importar obrigatoriamente a sua respectiva folha de estilos diretamente no **frontmatter do Astro** (ex: `import '../<pagina>/assets/css/<pagina>.css';`), sendo terminantemente proibido o uso de tags HTML `<link>` estáticas no corpo do documento. Isso garante que o Vite processe, agrupe e localize corretamente os estilos durante o build estático e na navegação dinâmica via roteador SPA.
+- **Fonte Única da Página**: O `.astro` de cada página da SPA existe UMA única vez, em `pages/spa/<pagina>.astro`. O diretório `pages/<pagina>/` contém apenas os recursos da página (`assets/`, `data/`) e NÃO DEVE ter cópia da página nem um invólucro dela (um `.astro` ali viraria uma rota publicada duplicada). Ficam fora desta regra as subpáginas de conteúdo legadas do Princípio VII (ex.: `pages/portfolio/projetos/`, `pages/artigos/artigos_pages/`), que são páginas próprias.
 - **Convenção de Resolução de Assets (`pages/<modulo>/`)**: No contexto da nossa arquitetura SPA Astro (onde o roteador client-side injeta trechos de HTML em `#page-content-host` via `fetch`), ao adicionar imagens ou assets estáticos (como logos, ícones ou fotos) em páginas dentro de `pages/<modulo>/`:
   1. **NÃO utilize caminhos relativos** (como `./assets/...` ou `../modulo/assets/...`), pois eles falham ao serem resolvidos dinamicamente pelo roteador SPA em rotas aninhadas (ex: `/spa/<modulo>/`).
   2. **Utilize SEMPRE o caminho absoluto** baseado na raiz do servidor estático do Astro seguindo o padrão já estabelecido no projeto (ex: `/pages/<modulo>/assets/images/<arquivo>`).
@@ -124,4 +127,4 @@ A especificação das páginas é dividida em três camadas, cada uma com uma ú
   3. Atualização das datas de ratificação e emenda.
 - **Verificação Contínua**: O Spec-Kit e todos os comandos de planejamento (`/speckit.plan`), tarefas (`/speckit.tasks`) e implementação (`/speckit.implement`) devem validar a conformidade das entregas contra os princípios aqui ratificados.
 
-**Version**: 2.0.5 | **Ratified**: 2026-10-29 | **Last Amended**: 2026-11-26
+**Version**: 2.0.6 | **Ratified**: 2026-10-29 | **Last Amended**: 2026-11-30

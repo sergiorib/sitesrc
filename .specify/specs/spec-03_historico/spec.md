@@ -2,7 +2,7 @@
 
 **Feature Branch**: `03-historico`
 
-**Created**: 2026-11-04 (Updated: 2026-11-20 — migração para o modelo em camadas)
+**Created**: 2026-11-04 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-11-30 — nome da empresa abaixo do logo)
 
 **Status**: Em Execução
 
@@ -26,13 +26,12 @@ Este documento define de forma unificada a página "Histórico Profissional": o 
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Histórico" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/historico`, e mantém o item "Histórico" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). O ponto de entrada da SPA é `pages/spa/historico.astro`; `pages/historico/historico.astro` é a cópia da página no diretório da feature. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
+A página "Histórico" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/historico`, e mantém o item "Histórico" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/historico.astro` (fonte única; Princípio II); o diretório da feature `pages/historico/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
 
 ### 2.1 Árvore Hierárquica de Páginas da Histórico
 
 ```text
 pages/historico/
-├── historico.astro
 ├── assets/
 │   ├── css/
 │   │   └── historico.css
@@ -50,7 +49,7 @@ Recursos compartilhados usados pela página (fora de `pages/historico/`):
 
 ```text
 pages/spa/
-├── historico.astro                  ← ponto de entrada na SPA
+├── historico.astro                  ← a página (fonte única)
 ├── assets/css/
 │   ├── scale.css                    ← tokens de escala
 │   └── tokens.css                   ← tokens visuais
@@ -88,8 +87,8 @@ Como gestor técnico ou recrutador, desejo ver cada experiência profissional em
 **Acceptance Scenarios**:
 
 1. **Given** a fonte `@dados.experiencias`, **When** a lista é renderizada, **Then** é gerado exatamente um card por experiência, na ordem do arquivo (da mais recente para a mais antiga).
-2. **Given** um card, **When** renderizado, **Then** exibe, nesta ordem: logo da empresa (`[logo]`), cargo (`[header:card]`, `h3`), selos de período, duração, vínculo, modalidade e setor, descrição das atividades e o bloco "Stack tecnológica…" (`[panel]` com título `h4`).
-3. **Given** os selos de informação de uma experiência, **When** exibidos, **Then** aparecem na ordem do arquivo e quebram para a linha seguinte quando falta espaço.
+2. **Given** um card, **When** renderizado, **Then** exibe, nesta ordem: logo da empresa (`[logo]`) com o nome da empresa centralizado logo abaixo da imagem, em letras grandes e destacadas (legenda do `[logo]`, campo `logo.legenda`), cargo centralizado (`[header:card]`, `h3`), selos de período, duração, vínculo, modalidade e setor, descrição das atividades e o bloco "Stack tecnológica…" (`[panel]` com título `h4`).
+3. **Given** os selos de informação de uma experiência, **When** exibidos, **Then** aparecem na ordem do arquivo, centralizados no card (`{alinhamento: centro}`), e quebram para a linha seguinte quando falta espaço. A descrição e o bloco de stack mantêm o alinhamento próprio (texto justificado; bloco à esquerda).
 4. **Given** o bloco de stack, **When** exibido, **Then** cada habilidade aparece como selo, na ordem do arquivo, com o estilo `ardosia` quando for hard e `turquesa` quando for soft.
 
 ---
@@ -131,6 +130,8 @@ Como usuário acessando por tablet ou smartphone, desejo que os cards e suas inf
 - **Selos longos** (ex.: "e-commerce de turismo"): quebram para a linha seguinte, sem transbordar o card.
 - **Stack extensa**: os selos ocupam quantas linhas forem necessárias dentro do bloco.
 - **Logos com proporções diferentes**: cada logo é contido na faixa do `[logo]`, sem distorção nem corte.
+- **Nome de empresa longo** (ex.: "Verity Consultoria em Tecnologia"): a legenda do `[logo]` quebra em mais de uma linha, centralizada, sem transbordar o card.
+- **Experiência sem `logo.legenda`**: o card exibe só a imagem do logo, como antes.
 - **Injeção repetida no Main Container**: a reinjeção via roteador SPA não duplica estilos.
 
 ---
@@ -147,7 +148,7 @@ Como usuário acessando por tablet ou smartphone, desejo que os cards e suas inf
     [page-title:claro] 'Histórico Profissional'
 
     [vertical-list:amplo]
-      [card:amarelo] *@dados.experiencias
+      [card:amarelo] *@dados.experiencias {alinhamento: centro}
         [logo:faixa] $item.logo
         [header:card] $item.cargo
         [vertical-list:amplo]
@@ -168,9 +169,9 @@ As descrições das experiências fazem parte dos dados (`descricao` em `@dados.
 
 | Referência             | Origem                                | Campos usados |
 |------------------------|---------------------------------------|---------------|
-| @dados.experiencias    | pages/historico/data/historico.json   | logo (src, alt), cargo, badges[], descricao, stack[] (nome, estilo: `ardosia` = hard · `turquesa` = soft) |
+| @dados.experiencias    | pages/historico/data/historico.json   | logo (src, alt, legenda = nome da empresa), cargo, badges[], descricao, stack[] (nome, estilo: `ardosia` = hard · `turquesa` = soft) |
 
-Experiências (ordem de exibição; logos em `/pages/historico/assets/images/`; textos completos no arquivo):
+Experiências (ordem de exibição; logos em `/pages/historico/assets/images/`; a coluna Empresa é o texto de `logo.legenda`, editável no arquivo; textos completos no arquivo):
 
 | # | Empresa (logo) | Cargo | Selos | Stack |
 |---|---|---|---|---|
@@ -194,7 +195,7 @@ O conteúdo acima é o que a página exibe hoje. Os pontos abaixo divergem da ve
 
 ### 7.1 Functional Requirements
 
-- **FR-001**: O sistema DEVE fornecer a página `pages/spa/historico.astro` (e a cópia `pages/historico/historico.astro`), com a folha `pages/historico/assets/css/historico.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/historico/data/historico.json` e os logos em `pages/historico/assets/images/`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
+- **FR-001**: O sistema DEVE fornecer a página `pages/spa/historico.astro`, com a folha `pages/historico/assets/css/historico.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/historico/data/historico.json` e os logos em `pages/historico/assets/images/`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
 - **FR-002**: A página DEVE ser injetada em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página.
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: A lista DEVE renderizar exatamente um card por item de `@dados.experiencias`, na ordem do arquivo, com selos e stack também na ordem do arquivo.
@@ -203,11 +204,12 @@ O conteúdo acima é o que a página exibe hoje. Os pontos abaixo divergem da ve
 - **FR-007**: A página DEVE apresentar proporções confortáveis de leitura com o navegador em 100% de zoom, em qualquer escala de exibição do sistema operacional (100%, 125% e 150%).
 - **FR-008**: Os tamanhos de texto e os espaçamentos DEVEM se adaptar à largura disponível pela escala fluida (`scale.css`), respeitando limites mínimos e máximos.
 - **FR-009**: O aumento do tamanho de fonte configurado nas preferências do navegador DEVE ampliar proporcionalmente os textos da página, sem sobreposição ou perda de conteúdo.
+- **FR-010**: Cada card DEVE exibir o nome da empresa, lido de `logo.legenda` em `pages/historico/data/historico.json`, centralizado logo abaixo da imagem do logo e em destaque (legenda do `[logo]`, aparência do estilo `faixa` em [estilos.md](../../catalog/estilos.md)).
 
 ### 7.2 Key Entities
 
 - Os elementos da página (`page-root`, `container`, `page-title`, `vertical-list`, `card`, `logo`, `header`, `tag-list`, `badge`, `paragraph`, `panel`) estão definidos em [elementos.md](../../catalog/elementos.md).
-- **Experiência** (dados): `logo` (`src`, `alt`), `cargo`, `badges[]`, `descricao`, `stack[]` (`nome`, `estilo`) — ver `pages/historico/data/historico.json`.
+- **Experiência** (dados): `logo` (`src`, `alt`, `legenda` — nome da empresa exibido abaixo do logo), `cargo`, `badges[]`, `descricao`, `stack[]` (`nome`, `estilo`) — ver `pages/historico/data/historico.json`.
 
 ---
 

@@ -18,13 +18,12 @@ Este documento define de forma unificada a página "Portfólio de Projetos": o r
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Portfólio de Projetos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/portfolio`, e mantém o item "Portfólio" ativo no menu lateral. O ponto de entrada da SPA é `pages/spa/portfolio.astro`; `pages/portfolio/portfolio.astro` é a cópia da página no diretório da feature. As páginas abertas pelos links dos projetos (e eventuais subpáginas navegadas a partir delas) também são exibidas em `#page-content-host`.
+A página "Portfólio de Projetos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/portfolio`, e mantém o item "Portfólio" ativo no menu lateral. A página existe só em `pages/spa/portfolio.astro` (fonte única; Princípio II); o diretório da feature `pages/portfolio/` guarda apenas os recursos dela. As páginas abertas pelos links dos projetos (e eventuais subpáginas navegadas a partir delas) também são exibidas em `#page-content-host`.
 
 ### 2.1 Árvore Hierárquica de Páginas do Portfólio
 
 ```text
 pages/portfolio/
-├── portfolio.astro
 ├── assets/
 │   ├── css/
 │   │   └── portfolio.css
@@ -46,7 +45,7 @@ Recursos compartilhados usados pela página (fora de `pages/portfolio/`):
 
 ```text
 pages/spa/
-├── portfolio.astro                  ← ponto de entrada na SPA
+├── portfolio.astro                  ← a página (fonte única)
 ├── assets/css/
 │   ├── scale.css                    ← tokens de escala (inclui --page-header-h)
 │   ├── tokens.css                   ← tokens visuais
@@ -198,7 +197,7 @@ Todas as tags atuais são hard (`ardosia`).
 
 ### 7.1 Functional Requirements
 
-- **FR-001**: O sistema DEVE fornecer a página `pages/spa/portfolio.astro` (e a cópia `pages/portfolio/portfolio.astro`), com a folha `pages/portfolio/assets/css/portfolio.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/portfolio/data/portfolio.json` e o script `pages/portfolio/assets/js/portfolio.js`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
+- **FR-001**: O sistema DEVE fornecer a página `pages/spa/portfolio.astro`, com a folha `pages/portfolio/assets/css/portfolio.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/portfolio/data/portfolio.json` e o script `pages/portfolio/assets/js/portfolio.js`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
 - **FR-002**: A página e as páginas de projeto DEVEM ser injetadas em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página. O elemento raiz DEVE conter `id="page-content"`, `data-page-id="portfolio"` e `data-page-title="Portfólio de Projetos"`; as subpáginas seguem o contrato da seção 2.2.
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: A página DEVE exibir todas as categorias de `@dados.categorias` e cards apenas para os projetos do arquivo (hoje 3), nunca cards fictícios.

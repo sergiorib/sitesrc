@@ -284,6 +284,7 @@ estilos:
 
 ### panel
 base:
+  --card-alinhamento: initial          (não herda o alinhamento de um [card] que o contém)
   border: 1px solid --cor-destaque
   border-radius: --raio-md
   padding: --space-lg
@@ -756,6 +757,7 @@ base:
   display: flex
   flex-wrap: wrap
   align-items: center
+  justify-content: var(--card-alinhamento, flex-start)
   gap: --space-sm
 estilos:
   padrao: (sem alterações)
@@ -775,6 +777,7 @@ estilos:
 base:
   width: 100%
   display: flex
+  flex-direction: column
   align-items: center
   justify-content: center
 partes:
@@ -782,10 +785,56 @@ partes:
     max-width: 100%
     max-height: 100%
     object-fit: contain
+  logo-legenda:
+    margin: 0
+    font-family: --fonte-titulo
+    font-weight: 700
+    line-height: 1.1
+    letter-spacing: 0.02em
+    text-align: center
 estilos:
   faixa:
-    height: calc(--logo-h * 0.6)
+    min-height: calc(--logo-h * 0.6)
     margin-bottom: --space-md
+    gap: --space-sm
+    logo-image: max-height: calc(--logo-h * 0.6)
+    logo-legenda: font-size: --fs-hero; color: --cor-azul-noite
+
+### icon-link
+base:
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  align-self: flex-start
+  gap: --space-sm
+  min-height: --icon-lg
+  padding: --space-sm --space-xl
+  border: 1px solid
+  border-radius: --raio-total
+  box-sizing: border-box
+  text-decoration: none
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease
+partes:
+  icon-link-image:
+    width: --icon-md
+    height: --icon-md
+    flex-shrink: 0
+  icon-link-label:
+    font-family: --fonte-titulo
+    font-weight: 700
+    font-size: --fs-lg
+    letter-spacing: 0.03em
+    text-transform: uppercase
+estados:
+  :focus-visible: outline: 2px solid --cor-ciano-neon; outline-offset: 2px
+  :hover:         transform: translateY(-2px)
+estilos:
+  escuro:
+    background: --gradiente-painel-escuro
+    border-color: --cor-destaque
+    box-shadow: --sombra-badge
+    color: --cor-branco
+    :hover: border-color: --cor-ciano; box-shadow: --sombra-card-hover
 
 ## 9. Moldura da SPA
 

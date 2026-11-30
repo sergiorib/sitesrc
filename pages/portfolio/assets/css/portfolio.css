@@ -258,6 +258,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: var(--card-alinhamento, flex-start);
   gap: var(--space-sm);
 }
 

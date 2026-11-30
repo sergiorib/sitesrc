@@ -3,7 +3,8 @@
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_frete.png",
-        "alt": "Frete.com"
+        "alt": "Frete.com",
+        "legenda": "Frete.com"
       },
       "cargo": "Analista de BI",
       "badges": [
@@ -68,7 +69,8 @@
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_verity.png",
-        "alt": "Verity Consultoria em Tecnologia"
+        "alt": "Verity Consultoria em Tecnologia",
+        "legenda": "Verity Consultoria em Tecnologia"
       },
       "cargo": "Analista de BI",
       "badges": [
@@ -137,7 +139,8 @@
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_arezzo.png",
-        "alt": "Arezzo&Co"
+        "alt": "Arezzo&Co",
+        "legenda": "Arezzo&Co"
       },
       "cargo": "Analista de dados",
       "badges": [
@@ -186,7 +189,8 @@
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_cvc.png",
-        "alt": "CVC Viagens e Turismo"
+        "alt": "CVC Viagens e Turismo",
+        "legenda": "CVC Viagens e Turismo"
       },
       "cargo": "Especialista em TI",
       "badges": [
@@ -223,7 +227,8 @@
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_submarino.png",
-        "alt": "Submarino e B2W Digital"
+        "alt": "Submarino e B2W Digital",
+        "legenda": "Submarino e B2W Digital"
       },
       "cargo": "Analista de dados",
       "badges": [

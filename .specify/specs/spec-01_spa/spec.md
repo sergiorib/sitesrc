@@ -128,6 +128,7 @@ Como visitante ou desenvolvedor, desejo que qualquer link interno sob `pages/` a
 - **Cliques rápidos sucessivos no menu**: o `[content-host]` mostra exatamente o último destino solicitado.
 - **Falha de rede**: exibe a página de fallback sem travar a sidebar.
 - **Links externos**: não são interceptados (comportamento nativo do navegador).
+- **Links de download** (atributo `download`, ex.: o CV na página Sobre): não são interceptados; o navegador baixa o arquivo em vez de o roteador tentar injetá-lo no `[content-host]`.
 - **Redimensionamento**: a moldura alterna entre os arranjos < 1024px e ≥ 1024px sem perder o item ativo nem o conteúdo.
 - **Acesso direto por URL ou refresh**: o estado inicial (item ativo, breadcrumbs) é coerente com a rota.
 - **`popstate` só de âncora** (mesmo `pathname`): mantém o conteúdo e só rola até a âncora.
@@ -204,7 +205,7 @@ Menu (ordem de exibição; ícones em `/pages/spa/assets/images/`):
 - **FR-004**: O item do menu com `padrao: true` DEVE estar ativo na inicialização.
 - **FR-005**: O `[content-host]` DEVE ser o alvo único de injeção de conteúdo para todas as páginas e subpáginas, preservando a moldura sem recarregamento.
 - **FR-006**: **Roteador** (`router.js`):
-  - **FR-006.1**: delegação global de cliques (`document.addEventListener('click', …)`) para links internos, cancelando o reload (`preventDefault()`); links com `#`, `target="_blank"`, externos (`http(s)`, `mailto:`, `tel:`) ou `data-native` não são interceptados;
+  - **FR-006.1**: delegação global de cliques (`document.addEventListener('click', …)`) para links internos, cancelando o reload (`preventDefault()`); links com `#`, `target="_blank"`, `download`, externos (`http(s)`, `mailto:`, `tel:`) ou `data-native` não são interceptados;
   - **FR-006.2**: carregamento assíncrono de qualquer página ou subpágina sob `pages/`, sem lista fixa de rotas; URLs internas com `.html`/`.htm` são normalizadas antes do `fetch`;
   - **FR-006.3**: o item de menu ativo é o da rota (mapa de rotas) ou o de `data-parent-route` do fragmento injetado; subpáginas mantêm o item pai ativo;
   - **FR-006.4**: sincronização com a History API (`pushState` e `popstate`); `popstate` sem mudança de `pathname` NÃO recarrega o conteúdo nem volta ao topo, apenas rola até a âncora (folga = altura do `.page-header` + 35px, quando houver);
