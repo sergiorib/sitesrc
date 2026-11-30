@@ -70,7 +70,7 @@ Como recrutador, executivo ou visitante do portfólio, desejo visualizar um pain
 
 **Why this priority**: É a primeira impressão conceitual e biográfica transmitida pelo portfólio. Estabelece a autoridade e a proposta de valor do profissional de forma concisa e legível.
 
-**Independent Test**: Acessar a rota da página "Sobre" na SPA. Verificar se o primeiro painel corresponde ao primeiro `[panel]` da seção 4 (Estrutura): cabeçalho "Sobre mim" e os parágrafos de `@textos.bio`, cada elemento com a aparência do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
+**Independent Test**: Acessar a rota da página "Sobre" na SPA. Verificar se o primeiro painel corresponde ao primeiro `[panel]` da seção 4 (Estrutura): cabeçalho "Sobre mim", os parágrafos de `@textos.bio` e o botão "Baixar CV" (`@dados.cv`), cada elemento com a aparência do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 
 **Acceptance Scenarios**:
 

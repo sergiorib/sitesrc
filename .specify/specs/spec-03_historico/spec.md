@@ -82,7 +82,7 @@ Como gestor técnico ou recrutador, desejo ver cada experiência profissional em
 
 **Why this priority**: É o conteúdo central da página.
 
-**Independent Test**: Verificar se a lista exibe um `[card]` para cada item de `@dados.experiencias` (seção 6), na ordem do arquivo, com logo, cargo, selos, descrição e bloco de stack.
+**Independent Test**: Verificar se a lista exibe um `[card]` para cada item de `@dados.experiencias` (seção 6), na ordem do arquivo, com logo e nome da empresa, cargo e selos centralizados, descrição e bloco de stack.
 
 **Acceptance Scenarios**:
 
