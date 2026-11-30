@@ -53,6 +53,11 @@ Larguras aceitas: `@768`, `@1024`, `@1280` (as mesmas do `scale.css`; ver R-S05 
 - **R-N07 — Texto e configuração vindos do item.** Dentro de uma repetição, o texto e as configurações
   podem ler campos do item: `[subsection] $item.titulo {ancora: $item.ancora} *@dados.categorias`.
 
+- **R-N08 — Forma escolhida pelo dado.** Quando uma fonte de dados mistura itens de formas diferentes
+  (ex.: os blocos de uma seção de artigo), a repetição escreve `[?$item.tipo] *$item.blocos` e a spec
+  traz uma tabela **Blocos** com uma linha por valor de `tipo`: os campos do item e a subárvore que ele
+  gera, na notação usual. Um valor de `tipo` fora da tabela é um erro de dado (o build falha).
+
 ## 4. Seções no `spec.md`
 
 ```

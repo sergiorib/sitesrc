@@ -1,0 +1,77 @@
+---
+// Bloco de uma seção do modelo de artigo — tabela 4.1 (Blocos) de .specify/specs/spec-08_modelo_artigo/spec.md
+// A forma é escolhida pelo `tipo` do bloco (R-N08). Tipo desconhecido interrompe o build (FR-006).
+import Paragraph from '../spa/components/elementos/Paragraph.astro';
+import Subsection from '../spa/components/elementos/Subsection.astro';
+import TextList from '../spa/components/elementos/TextList.astro';
+import Grid from '../spa/components/elementos/Grid.astro';
+import Card from '../spa/components/elementos/Card.astro';
+import Header from '../spa/components/elementos/Header.astro';
+import Timeline from '../spa/components/elementos/Timeline.astro';
+import LinkItem from '../spa/components/elementos/LinkItem.astro';
+
+const { bloco, secao } = Astro.props;
+const TIPOS = ['introducao', 'paragrafo', 'nota', 'lista', 'cartoes', 'colunas', 'etapas', 'referencias'];
+if (!TIPOS.includes(bloco.tipo)) {
+  throw new Error(`[modelo de artigo] bloco com tipo desconhecido "${bloco.tipo}" na seção "${secao}". Tipos: ${TIPOS.join(', ')}.`);
+}
+
+const COLUNAS_PADRAO = { base: 1, 768: 2 };
+const colunas = bloco.colunas ?? COLUNAS_PADRAO;
+---
+
+{bloco.tipo === 'introducao' && <Paragraph estilo="introducao">{bloco.texto}</Paragraph>}
+{bloco.tipo === 'paragrafo' && <Paragraph estilo="artigo">{bloco.texto}</Paragraph>}
+{bloco.tipo === 'nota' && <Paragraph estilo="nota">{bloco.texto}</Paragraph>}
+
+{bloco.tipo === 'lista' && (
+  bloco.rotulo
+    ? <Subsection estilo="rotulo" nivel={3} titulo={bloco.rotulo}>
+        <TextList estilo="artigo" tipo={bloco.marcador} itens={bloco.itens} />
+      </Subsection>
+    : <TextList estilo="artigo" tipo={bloco.marcador} itens={bloco.itens} />
+)}
+
+{bloco.tipo === 'cartoes' && (
+  bloco.rotulo
+    ? <Subsection estilo="rotulo" nivel={3} titulo={bloco.rotulo}>
+        <Grid estilo="artigo" colunas={colunas}>
+          {bloco.itens.map((item) => (
+            <Card estilo="menta">
+              <Header estilo="artigo" nivel={4} titulo={item.titulo} />
+              <Paragraph estilo="artigo">{item.texto}</Paragraph>
+            </Card>
+          ))}
+        </Grid>
+      </Subsection>
+    : <Grid estilo="artigo" colunas={colunas}>
+        {bloco.itens.map((item) => (
+          <Card estilo="menta">
+            <Header estilo="artigo" nivel={3} titulo={item.titulo} />
+            <Paragraph estilo="artigo">{item.texto}</Paragraph>
+          </Card>
+        ))}
+      </Grid>
+)}
+
+{bloco.tipo === 'colunas' && (
+  <Grid estilo="artigo" colunas={colunas}>
+    {bloco.blocos.map((interno) => <Astro.self bloco={interno} secao={secao} />)}
+  </Grid>
+)}
+
+{bloco.tipo === 'etapas' && <Timeline estilo="artigo" itens={bloco.itens} />}
+
+{bloco.tipo === 'referencias' && (
+  <Grid estilo="artigo" colunas={{ base: 1, 1024: 2 }}>
+    {bloco.itens.map((item) => (
+      <Card estilo="referencia">
+        <Header estilo="artigo" nivel={3} titulo={item.titulo} />
+        {item.autores && <Paragraph estilo="legenda">{item.autores}</Paragraph>}
+        {item.texto && <Paragraph estilo="artigo">{item.texto}</Paragraph>}
+        {item.topicos?.length > 0 && <TextList estilo="artigo" tipo="marcadores" itens={item.topicos} />}
+        {item.link && <LinkItem estilo="botao" item={item.link} />}
+      </Card>
+    ))}
+  </Grid>
+)}

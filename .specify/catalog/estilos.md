@@ -109,9 +109,21 @@ Os tokens abaixo ficam em `pages/spa/assets/css/tokens.css`, que também carrega
 | --raio-xs                    | 0.25rem                                                               | cantos das barras de rolagem |
 | --imagem-identidade          | url('../images/profile-bg.png')                                       | fundo do identity-card |
 | --imagem-menu                | url('../images/menu-bg.png')                                          | fundo do nav-menu |
+| --cor-menta                  | #F1FAEE                                                               | fundo do artigo e dos cartões; título do cabeçalho do artigo |
+| --cor-azul-gelo              | #A8DADC                                                               | bordas, links do menu e marcadores do artigo |
+| --cor-azul-gelo-fundo        | rgba(168, 218, 220, 0.18)                                             | fundo dos links do menu do artigo (hover e ativo) |
+| --cor-cerulea                | #457B9D                                                               | faixa das seções, rótulos, etapas e links do artigo |
+| --cor-marinho                | #1D3557                                                               | cabeçalho, texto e botões do artigo |
+| --cor-texto-etapa            | #4A5D78                                                               | descrição das etapas da linha do tempo |
+| --cor-vermelho-vivo          | #E63946                                                               | hover dos botões do artigo |
+| --cor-verde-titulo           | #008000                                                               | título das seções do artigo |
+| --sombra-secao               | 0 4px 14px rgba(29, 53, 87, 0.07)                                     | sombra das seções do artigo |
+| --sombra-barra-marinho       | 0 2px 10px rgba(0, 0, 0, 0.18)                                        | sombra do cabeçalho do artigo |
+| --raio-cartao                | 0.5rem                                                                | cantos dos cartões e números de seção do artigo |
 | --fonte-titulo               | 'Barlow Condensed', sans-serif                                        | títulos e rótulos |
 | --fonte-texto                | 'Barlow', sans-serif                                                  | texto corrido |
 | --fonte-mono                 | 'Consolas', 'Courier New', monospace                                  | legenda |
+| --fonte-artigo               | Arial, Helvetica, sans-serif                                          | texto e títulos do modelo de artigo (spec-08; exceção M-03) |
 
 ## 1.1 Base do documento (só a moldura)
 
@@ -145,6 +157,12 @@ base:
   (@keyframes fadeIn: from opacity 0, translateY(4px) → to opacity 1, translateY(0))
 estilos:
   petroleo:  background: --gradiente-pagina-petroleo
+  menta:
+    background: --cor-menta
+    color: --cor-marinho
+    font-family: --fonte-artigo
+    line-height: 1.65
+    counter-reset: secao          (numeração das [subsection:artigo])
 
 ### grid
 base:
@@ -159,6 +177,7 @@ base:
   grid-template-columns: repeat(var(--colunas-1280, var(--colunas-1024, var(--colunas-768, var(--colunas, 1)))), 1fr)
 estilos:
   padrao: (sem alterações)
+  artigo:  margin-bottom: --space-xl
 
 ### vertical-list
 base:
@@ -188,6 +207,28 @@ estilos:
     subsection-title: color: --cor-titulo-subsecao
   escuro:
     subsection-title: color: --cor-azul-noite
+  artigo:                                   (cartão branco de seção, título numerado)
+    counter-increment: secao
+    background: --cor-branco
+    border-top: 4px solid --cor-cerulea
+    border-radius: --raio-md
+    box-shadow: --sombra-secao
+    padding: --space-2xl
+    margin-bottom: --space-2xl
+    > subsection-title: display: flex; align-items: center; gap: --space-md;
+                        margin: 0 0 --space-xl 0; padding-bottom: --space-md;
+                        border-bottom: 2px solid --cor-azul-gelo;
+                        font-family: --fonte-artigo; font-size: --fs-2xl;
+                        text-transform: none; letter-spacing: normal; color: --cor-verde-titulo
+    > subsection-title::before: content: counter(secao, decimal-leading-zero); flex: none;
+                        display: inline-flex; align-items: center; justify-content: center;
+                        width: 2.4em; height: 2.4em; border-radius: --raio-cartao;
+                        background: --cor-marinho; color: --cor-menta; font-size: --fs-base
+  rotulo:                                   (rótulo de um bloco dentro da seção)
+    > subsection-title: margin: 0 0 --space-sm 0; padding-bottom: 0;
+                        font-family: --fonte-artigo; font-size: --fs-sm;
+                        letter-spacing: 0.08em; color: --cor-cerulea
+  (`>`: só o título do próprio elemento; sub-seções aninhadas mantêm o seu)
 
 ### container
 base:
@@ -210,6 +251,15 @@ estilos:
   claro:
     background: --gradiente-cabecalho-claro
     box-shadow: --sombra-cabecalho
+  marinho:                                  (título e menu lado a lado; quebram quando falta espaço)
+    display: flex
+    flex-wrap: wrap
+    justify-content: space-between
+    align-items: center
+    gap: --space-sm --space-xl
+    margin-bottom: --space-2xl
+    background: --cor-marinho
+    box-shadow: --sombra-barra-marinho
 
 ### page-footer
 base:
@@ -250,6 +300,7 @@ base:
 estilos:
   claro:   color: --cor-branco
   escuro:  color: --cor-preto
+  menta:   color: --cor-menta; font-family: --fonte-artigo; font-size: --fs-xl; margin: 0
 
 ### header
 base:
@@ -279,6 +330,9 @@ estilos:
     margin-bottom: --space-sm
     header-title: font-size: --fs-lg; color: --cor-titulo-card;
                   letter-spacing: 0.03em; text-transform: uppercase
+  artigo:
+    margin-bottom: --space-xs
+    header-title: font-family: --fonte-artigo; font-size: --fs-md; color: --cor-marinho
 
 ## 4. Containers
 
@@ -308,6 +362,16 @@ base:
 estilos:
   amarelo:  background: --gradiente-card-amarelo
   verde:    background: --gradiente-card-verde
+  menta:
+    background: --cor-menta
+    border-color: --cor-azul-gelo
+    border-radius: --raio-cartao
+    padding: --space-lg --space-xl
+  referencia:
+    background: --cor-branco
+    border-color: --cor-azul-gelo
+    border-radius: --raio-cartao
+    padding: --space-xl
 
 ### link-card
 base:
@@ -539,6 +603,20 @@ estilos:
     .is-selecionado: background: --cor-selecao; border-color: --cor-branco; color: --cor-texto-selecao;
                      font-weight: 700; box-shadow: --sombra-selecao
     .is-selecionado .link-item-bullet: color: --cor-texto-selecao
+  botao:                                    (botão de ação no fim de um [card])
+    align-self: flex-start
+    margin-top: auto
+    padding: --space-sm --space-lg
+    background: --cor-marinho
+    border-color: transparent
+    border-radius: --raio-sm
+    color: --cor-menta
+    font-family: --fonte-artigo
+    font-weight: 700
+    letter-spacing: normal
+    link-item-bullet: display: none
+    :hover: background: --cor-vermelho-vivo; transform: none
+    :focus-visible: outline-color: --cor-cerulea
 
 ## 5. Texto
 
@@ -560,6 +638,33 @@ estilos:
     line-height: 1.4
     text-align: justify
     @768: line-height: 1.5
+  artigo:                                   (texto corrido do artigo)
+    max-width: 80ch
+    margin: 0 0 --space-lg 0
+    font-family: --fonte-artigo
+    font-size: --fs-md
+    line-height: 1.65
+    :last-child: margin-bottom: 0
+  introducao:                               (primeiro parágrafo de uma seção)
+    max-width: 80ch
+    margin: 0 0 --space-lg 0
+    font-family: --fonte-artigo
+    font-size: --fs-lg
+    line-height: 1.6
+  nota:                                     (frase em destaque)
+    margin: 0 0 --space-lg 0
+    padding: --space-md --space-lg
+    background: --cor-menta
+    border-left: 4px solid --cor-azul-gelo
+    border-radius: 0 --raio-sm --raio-sm 0
+    font-family: --fonte-artigo
+    font-size: --fs-md
+    font-style: italic
+  legenda:                                  (linha secundária, ex.: autores)
+    margin: 0 0 --space-sm 0
+    font-family: --fonte-artigo
+    font-size: --fs-base
+    color: --cor-cerulea
 
 ## 6. Listas e itens
 
@@ -750,6 +855,82 @@ estilos:
     .anchor-nav-link:focus-visible: outline: 2px solid --cor-ciano-claro; outline-offset: 2px
     .anchor-nav-link.is-ativo: color: --cor-ciano-claro; font-size: --fs-base; background: --cor-ciano-claro-fundo;
                                border-color: --cor-ciano-claro; box-shadow: --sombra-ativo
+  marinho:                                  (dentro de [page-header:marinho])
+    min-width: 0
+    max-width: 100%
+    gap: --space-xs
+    padding: 0
+    border-radius: 0
+    scrollbar-width: none
+    anchor-nav-link: background: transparent; border-color: transparent; color: --cor-azul-gelo;
+                     font-family: --fonte-artigo; font-weight: 700; font-size: --fs-base
+    .anchor-nav-link:hover: background: --cor-azul-gelo-fundo; color: --cor-menta
+    .anchor-nav-link:focus-visible: outline: 2px solid --cor-azul-gelo; outline-offset: 2px
+    .anchor-nav-link.is-ativo: background: --cor-azul-gelo-fundo; color: --cor-menta
+    .anchor-nav-page: border-color: --cor-azul-gelo
+    .anchor-nav-page:hover: background: --cor-azul-gelo; color: --cor-marinho
+
+### text-list
+base:
+  list-style: none
+  display: grid
+  gap: --space-sm
+  margin: 0 0 --space-lg 0
+  counter-reset: item
+partes:
+  text-list-item:
+    position: relative
+  text-list-label:
+    font-weight: 700
+estados:
+  ol > .text-list-item:            counter-increment: item; padding-left: 2.3em
+  ol > .text-list-item::before:    content: counter(item); position: absolute; left: 0; top: 0.1em;
+                                   width: 1.9em; height: 1.9em; border-radius: 50%;
+                                   display: flex; align-items: center; justify-content: center;
+                                   font-size: --fs-sm; font-weight: 700
+  ul > .text-list-item:            padding-left: 1.2em
+  ul > .text-list-item::before:    content: '•'; position: absolute; left: 0; font-weight: 700
+  :last-child:                     margin-bottom: 0
+estilos:
+  artigo:
+    font-family: --fonte-artigo
+    font-size: --fs-md
+    line-height: 1.6
+    ol > .text-list-item::before: background: --cor-azul-gelo; color: --cor-marinho
+    ul > .text-list-item::before: color: --cor-cerulea
+
+### timeline
+base:
+  list-style: none
+  position: relative
+  margin: 0
+  counter-reset: etapa
+estados:
+  ::before:                        content: ''; position: absolute; left: calc(1em - 1px);
+                                   top: --space-sm; bottom: --space-sm; width: 2px   (linha vertical)
+partes:
+  timeline-item:
+    counter-increment: etapa
+    position: relative
+    padding: 0 0 --space-xl 3em
+  timeline-title:
+    display: block
+    padding-top: 0.2em
+estados:
+  .timeline-item:last-child:       padding-bottom: 0
+  .timeline-item::before:          content: counter(etapa); position: absolute; left: 0; top: 0;
+                                   width: 2em; height: 2em; border-radius: 50%;
+                                   display: flex; align-items: center; justify-content: center;
+                                   font-weight: 700
+estilos:
+  artigo:
+    font-family: --fonte-artigo
+    font-size: --fs-md
+    line-height: 1.6
+    ::before: background: --cor-azul-gelo
+    .timeline-item::before: background: --cor-cerulea; color: --cor-branco;
+                            box-shadow: 0 0 0 4px --cor-branco
+    timeline-text: color: --cor-texto-etapa; font-size: --fs-base
 
 ### tag-list
 base:
