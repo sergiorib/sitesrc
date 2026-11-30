@@ -1,10 +1,17 @@
 ---
 // EL-21 link-item — .specify/catalog/elementos.md
 // O estado "selecionado" (is-selecionado + .link-item-check) é aplicado pelo JS da página.
+// {destino}: url http(s) abre em nova aba; rotas internas, na mesma (roteador SPA).
 const { item, estilo = 'ciano' } = Astro.props;
+const externo = /^https?:/i.test(item?.url ?? '');
 ---
 {item && (
-  <a class={`link-item link-item--${estilo}`} href={item.url}>
+  <a
+    class={`link-item link-item--${estilo}`}
+    href={item.url}
+    target={externo ? '_blank' : undefined}
+    rel={externo ? 'noopener noreferrer' : undefined}
+  >
     <span class="link-item-bullet" aria-hidden="true">•</span>{item.titulo}
   </a>
 )}

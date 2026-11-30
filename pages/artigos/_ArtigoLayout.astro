@@ -1,0 +1,60 @@
+---
+// Modelo de artigo — montado a partir da seção 4 (Estrutura) de .specify/specs/spec-08_modelo_artigo/spec.md
+// Recebe os dados de um artigo (pages/artigos/data/artigos/<slug>.json) e monta a página só com
+// elementos do catálogo. Não é rota: o prefixo `_` exclui o arquivo do roteamento do Astro.
+import '../spa/assets/css/scale.css';
+import '../spa/assets/css/tokens.css';
+import './assets/css/artigo.css';
+
+import artigoScript from './assets/js/artigo.js?raw';
+import PageHeader from '../spa/components/elementos/PageHeader.astro';
+import PageTitle from '../spa/components/elementos/PageTitle.astro';
+import AnchorNav from '../spa/components/elementos/AnchorNav.astro';
+import Container from '../spa/components/elementos/Container.astro';
+import Subsection from '../spa/components/elementos/Subsection.astro';
+import ArtigoBloco from './_ArtigoBloco.astro';
+
+const { artigo } = Astro.props;
+
+// @dados.menu: um item por seção, seguido das subpáginas (spec-08 §6)
+const menu = [
+  ...artigo.secoes.map((secao) => ({ titulo: secao.menu ?? secao.titulo, ancora: secao.ancora })),
+  ...(artigo.paginas ?? []),
+];
+
+// trilha: 'Artigos' → /spa/artigos/ (spec-08 FR-003)
+const trilha = JSON.stringify([{ rotulo: 'Artigos', url: '/spa/artigos/' }]);
+---
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{artigo.titulo}</title>
+  </head>
+  <body>
+    <div
+      id="page-content"
+      class="page-content-wrapper page-root page-root--menta artigo-page"
+      data-page-id={artigo.id}
+      data-page-title={artigo.titulo}
+      data-parent-route="/artigos"
+      data-breadcrumbs={trilha}
+    >
+      <PageHeader estilo="marinho">
+        <PageTitle estilo="menta">{artigo.titulo}</PageTitle>
+        <AnchorNav estilo="marinho" rotulo="Seções do artigo" itens={menu} />
+      </PageHeader>
+
+      <Container estilo="centralizado">
+        {artigo.secoes.map((secao) => (
+          <Subsection estilo="artigo" nivel={2} titulo={secao.titulo} ancora={secao.ancora}>
+            {(secao.blocos ?? []).map((bloco) => <ArtigoBloco bloco={bloco} secao={secao.ancora} />)}
+          </Subsection>
+        ))}
+      </Container>
+
+      <script is:inline type="module" set:html={artigoScript}></script>
+    </div>
+  </body>
+</html>
