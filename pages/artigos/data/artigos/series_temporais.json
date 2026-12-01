@@ -1,0 +1,213 @@
+{
+  "id": "artigos-series-temporais",
+  "titulo": "Séries Temporais",
+  "paginas": [
+    { "titulo": "Glossário", "url": "/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais_glossario.html" }
+  ],
+  "secoes": [
+    {
+      "ancora": "conceito",
+      "titulo": "Conceito",
+      "blocos": [
+        { "tipo": "introducao", "texto": "Chamamos de série temporal uma sequência de observações coletadas e ordenadas ao longo do tempo, geralmente em intervalos regulares, como minutos, horas, dias, meses ou anos." },
+        { "tipo": "paragrafo", "texto": "Diferentemente de conjuntos de dados convencionais, nos quais a ordem das observações pode não ser relevante, em uma série temporal a ordem cronológica é essencial para a análise. Os valores passados podem apresentar relações com o comportamento presente e futuro da variável analisada." },
+        { "tipo": "paragrafo", "texto": "Esse tipo de dado está presente em praticamente todas as áreas de negócio e ciência." },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Os dois elementos mínimos de uma série temporal são",
+          "itens": [
+            { "titulo": "1. Tempo", "texto": "O momento em que cada observação foi registrada, representado por uma data, horário ou índice temporal." },
+            { "titulo": "2. Valor", "texto": "A medida, quantidade ou característica observada naquele momento." }
+          ]
+        },
+        { "tipo": "nota", "texto": "Esses dois elementos constituem a base para a análise de séries temporais." }
+      ]
+    },
+    {
+      "ancora": "analise",
+      "titulo": "Análise",
+      "blocos": [
+        { "tipo": "introducao", "texto": "Este tipo de análise busca compreender o comportamento dos dados ao longo do tempo, identificar padrões e produzir previsões." },
+        {
+          "tipo": "colunas",
+          "blocos": [
+            {
+              "tipo": "lista",
+              "rotulo": "Principais tipos de investigação",
+              "itens": [
+                "Identificação de tendências e sazonalidades.",
+                "Análise de ciclos e variações.",
+                "Investigação de relações entre observações passadas e futuras.",
+                "Detecção de mudanças de comportamento e valores atípicos."
+              ]
+            },
+            {
+              "tipo": "lista",
+              "rotulo": "Principais aplicações",
+              "itens": [
+                "Previsão de demanda, vendas e consumo.",
+                "Monitoramento de indicadores e desempenho.",
+                "Identificação de anomalias e mudanças de comportamento.",
+                "Estimativa de valores futuros para apoiar o planejamento e a tomada de decisões."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "componentes",
+      "titulo": "Componentes",
+      "blocos": [
+        { "tipo": "introducao", "texto": "Para analisar e modelar uma série temporal de forma sistemática, costuma-se decompô-la em quatro componentes principais:" },
+        {
+          "tipo": "cartoes",
+          "colunas": { "base": 1, "768": 2, "1280": 4 },
+          "itens": [
+            { "titulo": "1. Tendência", "texto": "Movimento de crescimento ou queda dos valores ao longo do tempo." },
+            { "titulo": "2. Sazonalidade", "texto": "Padrões que se repetem em intervalos regulares." },
+            { "titulo": "3. Ciclo", "texto": "Oscilações de longo prazo sem periodicidade fixa." },
+            { "titulo": "4. Componente irregular (ou ruído)", "texto": "Variações não explicadas pelos demais componentes." }
+          ]
+        },
+        { "tipo": "paragrafo", "texto": "Cada um destes aspectos pode ser identificado e analisado separadamente e a identificação desses componentes permite compreender o comportamento da série e auxilia na construção de modelos de previsão." }
+      ]
+    },
+    {
+      "ancora": "estacionariedade",
+      "titulo": "Estacionariedade e Autocorrelação",
+      "menu": "Estacionariedade",
+      "blocos": [
+        { "tipo": "introducao", "texto": "São dois conceitos fundamentais para compreender as propriedades estatísticas de uma série temporal e identificar relações entre suas observações." },
+        {
+          "tipo": "cartoes",
+          "itens": [
+            { "titulo": "Estacionariedade", "texto": "Propriedade em que características estatísticas da série, como média e variância, permanecem constantes ao longo do tempo." },
+            { "titulo": "Autocorrelação", "texto": "Medida da relação entre observações de uma mesma série em diferentes intervalos de tempo (defasagens ou lags)." }
+          ]
+        },
+        {
+          "tipo": "lista",
+          "rotulo": "Principais aplicações",
+          "itens": [
+            "Avaliação da estabilidade do comportamento da série.",
+            "Identificação de dependências temporais.",
+            "Definição de parâmetros para modelos estatísticos.",
+            "Verificação de condições necessárias para determinados modelos de previsão."
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "modelos",
+      "titulo": "Modelos",
+      "blocos": [
+        { "tipo": "introducao", "texto": "Os modelos de previsão utilizam padrões históricos e relações temporais para estimar valores futuros de uma variável." },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Principais abordagens",
+          "colunas": { "base": 1, "768": 2, "1280": 4 },
+          "itens": [
+            { "titulo": "1. Modelos estatísticos", "texto": "AR, MA, ARMA, ARIMA e SARIMA." },
+            { "titulo": "2. Suavização exponencial", "texto": "Métodos como SES, Holt e Holt-Winters." },
+            { "titulo": "3. Machine Learning", "texto": "Algoritmos como Random Forest, XGBoost e LightGBM." },
+            { "titulo": "4. Deep Learning", "texto": "Redes neurais como RNN, LSTM, GRU e Transformers." }
+          ]
+        },
+        {
+          "tipo": "lista",
+          "rotulo": "Principais aplicações",
+          "itens": [
+            "Previsão de demanda, vendas e consumo.",
+            "Estimativa de indicadores econômicos e financeiros.",
+            "Planejamento de estoques e recursos.",
+            "Projeção de tendências e comportamento futuro."
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "metodologias",
+      "titulo": "Metodologias",
+      "blocos": [
+        {
+          "tipo": "cartoes",
+          "colunas": { "base": 1, "768": 2, "1280": 3 },
+          "itens": [
+            { "titulo": "1. Box-Jenkins", "texto": "Processo iterativo de identificação, estimação e validação de modelos estatísticos, principalmente ARIMA e SARIMA." },
+            { "titulo": "2. Decomposição", "texto": "Separação da série em componentes como tendência, sazonalidade, ciclo e irregularidade." },
+            { "titulo": "3. Suavização Exponencial", "texto": "Utilização de médias ponderadas para representar padrões históricos e estimar valores futuros." },
+            { "titulo": "4. Machine Learning", "texto": "Aplicação de algoritmos de aprendizado de máquina para identificar padrões e realizar previsões." },
+            { "titulo": "5. Deep Learning", "texto": "Utilização de redes neurais para modelar relações temporais complexas." }
+          ]
+        },
+        {
+          "tipo": "lista",
+          "rotulo": "Principais objetivos",
+          "itens": [
+            "Compreender padrões e comportamentos temporais.",
+            "Selecionar técnicas e modelos adequados.",
+            "Avaliar a qualidade e a precisão das previsões.",
+            "Estimar valores futuros e apoiar a tomada de decisões."
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "roteiro",
+      "titulo": "Roteiro",
+      "blocos": [
+        {
+          "tipo": "etapas",
+          "itens": [
+            { "titulo": "Preparação dos dados", "texto": "Organização cronológica, frequência, valores ausentes e tratamento de inconsistências." },
+            { "titulo": "Análise exploratória", "texto": "Visualização, estatísticas descritivas e identificação de padrões." },
+            { "titulo": "Decomposição da série", "texto": "Investigação de tendência, sazonalidade, ciclos e resíduos." },
+            { "titulo": "Análise estatística", "texto": "Estacionariedade, autocorrelação e propriedades temporais." },
+            { "titulo": "Seleção e construção dos modelos", "texto": "Escolha das metodologias e dos modelos de previsão adequados." },
+            { "titulo": "Avaliação e validação", "texto": "Backtesting, métricas de erro e diagnóstico dos resíduos." },
+            { "titulo": "Previsão e monitoramento", "texto": "Estimativa de valores futuros e acompanhamento do desempenho." }
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "referencias",
+      "titulo": "Referências",
+      "blocos": [
+        {
+          "tipo": "referencias",
+          "itens": [
+            {
+              "titulo": "1. Forecasting: Principles and Practice",
+              "autores": "Autores: Rob J. Hyndman e George Athanasopoulos.",
+              "texto": "Referência didática e prática, com exemplos, fundamentos estatísticos e implementação computacional. É uma referência especialmente interessante porque não se limita a apresentar modelos. Ela organiza o processo de análise e previsão de maneira estruturada.",
+              "link": { "titulo": "Acessar o livro gratuitamente (3ª edição) →", "url": "https://otexts.com/fpp3" }
+            },
+            {
+              "titulo": "2. Forecasting: Principles and Practice – The Pythonic Way",
+              "texto": "É a versão com exemplos em Python, incluindo métodos estatísticos, redes neurais e modelos de previsão mais recentes.",
+              "link": { "titulo": "Acessar gratuitamente →", "url": "https://otexts.com/fpppy/" }
+            },
+            {
+              "titulo": "3. NIST/SEMATECH e-Handbook of Statistical Methods",
+              "texto": "Referência técnica para fundamentos estatísticos, análise exploratória, estacionariedade, suavização e metodologia Box-Jenkins.",
+              "link": { "titulo": "Acessar seção de séries temporais do NIST →", "url": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm" }
+            },
+            {
+              "titulo": "4. Análise de Séries Temporais – Alexandre Cunha Costa",
+              "topicos": [
+                "Curso introdutório organizado em aulas.",
+                "Decomposição, tendência e sazonalidade.",
+                "Estacionariedade e autocorrelação.",
+                "ARIMA, SARIMA, GARCH e Holt-Winters.",
+                "Material de apoio e aplicações práticas."
+              ],
+              "link": { "titulo": "Acessar o canal no YouTube →", "url": "https://www.youtube.com/@seriestemporais" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

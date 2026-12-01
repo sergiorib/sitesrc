@@ -4,7 +4,7 @@
 > Notação das páginas: [notacao-estrutura.md](notacao-estrutura.md)
 >
 > Componentes Astro: `pages/spa/components/elementos/<Elemento>.astro` (um por elemento).
-> Páginas já convertidas: **todas** (spec-02 a spec-07). O catálogo antigo
+> Páginas já convertidas: **todas** (spec-02 a spec-07) e o modelo de artigo (spec-08). O catálogo antigo
 > ([arquivo/catalogo-elementos.md](arquivo/catalogo-elementos.md)) fica arquivado como histórico.
 
 ## 1. Layout
@@ -16,14 +16,18 @@ HTML:
   <div id="page-content"
        class="page-content-wrapper page-root {estilo} {texto}-page"
        data-page-id="{texto}"
-       data-page-title="{titulo}">
+       data-page-title="{titulo}"
+       data-parent-route="{config.rota-pai}"          ← só com {rota-pai: …}
+       data-breadcrumbs='{config.trilha}'>            ← só com {trilha: …}; JSON [{"rotulo","url"}, …]
     {filhos}
   </div>
 Texto principal: obrigatório — identificador da página (`sobre`)
-Filhos: page-title (opcional, primeiro), panel, …
+Filhos: page-header (opcional, primeiro), page-title (opcional, primeiro), panel, …
 Configurações:
   titulo: texto — título da página para breadcrumbs (padrão: texto do `[page-title]`)
-Estilos: petroleo (padrão)
+  rota-pai: rota (opcional) — item do menu que fica ativo numa subpágina (contrato de fragmento, spec-01)
+  trilha: lista de níveis `rotulo → url` (opcional) — níveis intermediários dos breadcrumbs (spec-01 FR-008.1)
+Estilos: petroleo (padrão) | menta
 Regras:
   - um por página, raiz da árvore
   - `{titulo}` = configuração `titulo`; se omitida, texto do `[page-title]` da página.
@@ -35,7 +39,7 @@ ID: EL-02
 Descrição: Distribui os filhos em colunas.
 HTML:
   <div class="grid {estilo}" style="{config}">{filhos}</div>
-Filhos: card
+Filhos: card, link-card, media-card, vertical-list, subsection
 Configurações:
   colunas: número, aceita breakpoints (padrão: 1)
     → `--colunas`, `--colunas-<bp>`
@@ -61,9 +65,9 @@ Texto principal: obrigatório — título da sub-seção
 Filhos: divider, grid, …
 Configurações:
   ancora: texto (opcional) → atributo `id` da sub-seção, alvo de links `#ancora`
-Estilos: destaque (padrão) | escuro
+Estilos: destaque (padrão) | escuro | artigo | rotulo
 Regras:
-  - nivel (R-E03): h3 dentro de [panel]; h2 quando filho de [page-root] ou [container]
+  - nivel (R-E03): h3 dentro de [panel] ou de outra [subsection]; h2 quando filho de [page-root] ou [container]
   - com âncora, a rolagem até ela para abaixo de um [page-header] fixo (folga `--page-header-h` + 35px)
 
 ### container
@@ -82,7 +86,7 @@ Descrição: Cabeçalho fixo da página, com o título e itens de navegação; f
 HTML:
   <header class="page-header {estilo}">{filhos}</header>
 Filhos: page-title, anchor-nav
-Estilos: claro (padrão)
+Estilos: claro (padrão) | marinho
 Comportamento:
   - fixo (sticky) no topo da área de rolagem, ocupando a largura total da página (anula o respiro do [page-root])
   - a página que o usa publica a altura dele em `--page-header-h` (JS da página), usada pelas âncoras
@@ -111,7 +115,7 @@ Descrição: Título principal da página.
 HTML:
   <h1 class="page-title {estilo}">{texto}</h1>
 Texto principal: obrigatório
-Estilos: claro (padrão) | escuro
+Estilos: claro (padrão) | escuro | menta
 Regras:
   - opcional; no máximo um por página; quando presente, é o primeiro elemento de conteúdo
     (primeiro filho de [page-root] ou do [container] da página)
@@ -131,7 +135,7 @@ Configurações:
     coluna → `--direcao: column; --alinhamento: flex-start`
     linha  → `--direcao: row; --alinhamento: center`
     (com breakpoint: `--direcao-<bp>`, `--alinhamento-<bp>`)
-Estilos: painel (padrão) | painel-escuro | card
+Estilos: painel (padrão) | painel-escuro | card | artigo
 Regras:
   - primeiro filho do container; num [card], pode vir depois de um [logo]
   - nivel (R-E03): h2 em panel da página; h3 em card; h4 em panel dentro de card
@@ -164,7 +168,7 @@ Configurações:
   alinhamento: inicio | centro, sem breakpoints (padrão: inicio)
     inicio → (nenhuma variável; o HTML e a aparência atuais não mudam)
     centro → `--card-alinhamento: center`
-Estilos: amarelo (padrão) | verde
+Estilos: amarelo (padrão) | verde | menta | referencia
 Regras:
   - `{alinhamento: centro}` centraliza o título (`[header]`), os selos (`[badge]`) e as linhas de
     selos (`[tag-list]`) do card; o `[logo]` já é centralizado; um `[panel]` dentro do card não
@@ -236,12 +240,13 @@ Comportamento:
 ID: EL-21
 Descrição: Link compacto em pílula, com marcador e estado "selecionado".
 HTML:
-  <a class="link-item {estilo}" href="{item.url}">
+  <a class="link-item {estilo}" href="{item.url}" {destino}>
     <span class="link-item-bullet" aria-hidden="true">•</span>{item.titulo}
   </a>
   selecionado: classe `is-selecionado` + <span class="link-item-check">✓</span> ao final (R-E06)
+  {destino} = url http(s) → target="_blank" rel="noopener noreferrer"; demais (rotas internas) → nada
 Dados do item: titulo, url
-Estilos: ciano (padrão)
+Estilos: ciano (padrão) | botao
 Comportamento:
   - o estado "selecionado" é aplicado pelo JS da página que usa o elemento
 
@@ -275,7 +280,7 @@ Descrição: Parágrafo de texto corrido.
 HTML:
   <p class="paragraph {estilo}">{texto}</p>
 Texto principal: obrigatório
-Estilos: claro (padrão) | escuro
+Estilos: claro (padrão) | escuro | artigo | introducao | nota | legenda
 
 ## 5. Listas e itens
 
@@ -366,16 +371,51 @@ ID: EL-24
 Descrição: Barra de links para seções da própria página, com o item da seção atual destacado.
 HTML:
   <nav class="anchor-nav {estilo}" aria-label="{rotulo}">
-    <a class="anchor-nav-link" href="#{item.ancora}">{item.titulo}</a> …
+    <a class="anchor-nav-link" href="#{item.ancora}">{item.titulo}</a> …            ← item com ancora
+    <a class="anchor-nav-link anchor-nav-page" href="{item.url}">{item.titulo}</a>   ← item com url (R-E07)
   </nav>
   ativo: classe `is-ativo` no link (R-E06)
-Dados do item: titulo, ancora
+Dados do item: titulo, ancora? , url?   (exatamente um dos dois)
 Configurações:
   rotulo: texto — rótulo acessível da navegação
-Estilos: escuro (padrão)
+Estilos: escuro (padrão) | marinho
 Comportamento:
   - o primeiro link começa ativo; o JS da página move `is-ativo` no clique e na rolagem (scroll-spy)
+  - um item com `url` leva a outra página (subpágina interna, aberta pelo roteador SPA); não participa
+    do scroll-spy e nunca fica ativo
   - < 768px: uma linha com rolagem horizontal própria; ≥ 768px: quebra em linhas
+Regras:
+  - itens com `url` vêm depois dos itens com `ancora`
+
+### text-list
+ID: EL-33
+Descrição: Lista de itens de texto, numerada ou com marcadores; cada item pode começar com um rótulo em destaque.
+HTML:
+  <{tag} class="text-list {estilo}">
+    <li class="text-list-item">
+      <strong class="text-list-label">{item.rotulo}:</strong> {item.texto}   ← rótulo só quando há
+    </li> …
+  </{tag}>
+  {tag} = `ol` com {tipo: numerada}; `ul` com {tipo: marcadores}
+Dados do item: texto, rotulo?   (item só com texto pode ser escrito como texto simples)
+Configurações:
+  tipo: numerada | marcadores, sem breakpoints (padrão: numerada) → tag da lista (`ol` | `ul`)
+Estilos: artigo (padrão)
+
+### timeline
+ID: EL-34
+Descrição: Sequência numerada de etapas ligadas por uma linha vertical, cada uma com título e descrição.
+HTML:
+  <ol class="timeline {estilo}">
+    <li class="timeline-item">
+      <strong class="timeline-title">{item.titulo}</strong>
+      <span class="timeline-text">{item.texto}</span>
+    </li> …
+  </ol>
+Dados do item: titulo, texto
+Estilos: artigo (padrão)
+Regras:
+  - a numeração das etapas é visual (contador CSS); a ordem é a dos dados
 
 ### tag-list
 ID: EL-19
