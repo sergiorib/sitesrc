@@ -1,0 +1,13 @@
+---
+// EL-34 timeline — .specify/catalog/elementos.md
+// A numeração das etapas é visual (contador CSS); a ordem é a dos dados.
+const { itens = [], estilo = 'artigo' } = Astro.props;
+---
+<ol class={`timeline timeline--${estilo}`}>
+  {itens.map((item) => (
+    <li class="timeline-item">
+      <strong class="timeline-title">{item.titulo}</strong>
+      <span class="timeline-text">{item.texto}</span>
+    </li>
+  ))}
+</ol>

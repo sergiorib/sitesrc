@@ -111,7 +111,21 @@
   --sombra-card-hover: 0 10px 20px rgba(0, 0, 0, 0.16);
   --gradiente-card-ciano-hover:linear-gradient(135deg, rgba(4, 35, 52, 0.92) 0%, rgba(7, 46, 64, 0.78) 100%);
 
+  /* Modelo de artigo (spec-08) */
+  --cor-menta: #F1FAEE;
+  --cor-azul-gelo: #A8DADC;
+  --cor-azul-gelo-fundo: rgba(168, 218, 220, 0.18);
+  --cor-cerulea: #457B9D;
+  --cor-marinho: #1D3557;
+  --cor-texto-etapa: #4A5D78;
+  --cor-vermelho-vivo: #E63946;
+  --cor-verde-titulo: #008000;
+  --sombra-secao: 0 4px 14px rgba(29, 53, 87, 0.07);
+  --sombra-barra-marinho: 0 2px 10px rgba(0, 0, 0, 0.18);
+  --raio-cartao: 0.5rem;
+
   --fonte-titulo: 'Barlow Condensed', sans-serif;
   --fonte-texto: 'Barlow', sans-serif;
   --fonte-mono: 'Consolas', 'Courier New', monospace;
+  --fonte-artigo: Arial, Helvetica, sans-serif;
 }

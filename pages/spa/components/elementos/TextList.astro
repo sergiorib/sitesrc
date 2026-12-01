@@ -1,0 +1,16 @@
+---
+// EL-33 text-list — .specify/catalog/elementos.md
+// tipo: numerada (padrão) → <ol> | marcadores → <ul>
+// Item: texto simples ou { rotulo, texto } (rótulo em destaque antes do texto).
+const { itens = [], tipo = 'numerada', estilo = 'artigo' } = Astro.props;
+const Lista = tipo === 'marcadores' ? 'ul' : 'ol';
+---
+<Lista class={`text-list text-list--${estilo}`}>
+  {itens.map((item) => (
+    typeof item === 'string'
+      ? <li class="text-list-item">{item}</li>
+      : <li class="text-list-item">
+          {item.rotulo && <strong class="text-list-label">{item.rotulo}:</strong>}{item.rotulo && ' '}{item.texto}
+        </li>
+  ))}
+</Lista>
