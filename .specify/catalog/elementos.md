@@ -65,7 +65,7 @@ Texto principal: obrigatório — título da sub-seção
 Filhos: divider, grid, …
 Configurações:
   ancora: texto (opcional) → atributo `id` da sub-seção, alvo de links `#ancora`
-Estilos: destaque (padrão) | escuro | artigo | rotulo
+Estilos: destaque (padrão) | escuro | artigo | rotulo | subtema
 Regras:
   - nivel (R-E03): h3 dentro de [panel] ou de outra [subsection]; h2 quando filho de [page-root] ou [container]
   - com âncora, a rolagem até ela para abaixo de um [page-header] fixo (folga `--page-header-h` + 35px)

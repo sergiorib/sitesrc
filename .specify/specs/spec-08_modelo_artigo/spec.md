@@ -102,6 +102,7 @@ Como autor, quero informar a área, o slug, o título, a entrada no catálogo e 
 | `nota` | texto | `[paragraph:nota] $item.texto` |
 | `lista` | rotulo?, marcador?, itens[] (texto \| {rotulo, texto}) | `[subsection:rotulo] $item.rotulo` → `[text-list:artigo] {tipo: $item.marcador} *$item.itens` (sem `rotulo`: só a text-list; `marcador`: `numerada` (padrão) \| `marcadores`) |
 | `cartoes` | rotulo?, colunas?, itens[] (titulo, texto) | `[subsection:rotulo] $item.rotulo` → `[grid:artigo] {colunas: $item.colunas}` → `[card:menta] *$item.itens` → `[header:artigo] $item.titulo` + `[paragraph:artigo] $item.texto` (sem `rotulo`: só o grid; `colunas` padrão `1 → 2 @768`) |
+| `subtema` | titulo, paragrafos[] | `[subsection:subtema] $item.titulo` → `[paragraph:artigo] *$item.paragrafos` (subdivisão da seção: título em negrito um pouco maior que o texto, seguido dos parágrafos; vários subtemas seguidos ficam empilhados) |
 | `colunas` | colunas?, blocos[] | `[grid:artigo] {colunas: $item.colunas}` → `[?$item.tipo] *$item.blocos` (lado a lado; `colunas` padrão `1 → 2 @768`) |
 | `etapas` | itens[] (titulo, texto) | `[timeline:artigo] *$item.itens` |
 | `referencias` | itens[] (titulo, autores?, texto?, topicos[]?, link {titulo, url}) | `[grid:artigo] {colunas: 1 → 2 @1024}` → `[card:referencia] *$item.itens` → `[header:artigo] $item.titulo`, `[paragraph:legenda] $item.autores`, `[paragraph:artigo] $item.texto`, `[text-list:artigo] {tipo: marcadores} *$item.topicos`, `[link-item:botao] $item.link` (campos ausentes: elemento omitido) |

@@ -216,7 +216,16 @@
   color: var(--cor-cerulea);
 }
 
-/* ── paragraph ───────────────────────────────────────────── */
+.subsection--subtema > .subsection-title {
+  margin: 0 0 var(--space-sm) 0;
+  padding-bottom: 0;
+  font-family: var(--fonte-artigo);
+  font-size: var(--fs-lg);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* ── paragraph───────────────────────────────────────────── */
 .paragraph {
   margin: 0;
 }

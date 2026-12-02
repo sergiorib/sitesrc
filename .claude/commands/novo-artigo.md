@@ -50,7 +50,11 @@ Exemplo:
      valem para o trecho seguinte (até a próxima linha em branco); `[colunas]` vale para as duas listas
      seguintes, lado a lado; `[etapas]` (itens "N. Título" + descrição na linha de baixo) e `[referências]`
      (referências separadas por linha em branco) vão até a próxima marcação ou o fim da seção. Siga sempre a
-     marcação. Uma linha terminada em ":" logo antes dos itens é o `rotulo` (sem os dois-pontos).
+     marcação.
+   - `[subtema]` → bloco `subtema`: a 1ª linha não vazia depois da marcação é o `titulo`; as linhas seguintes,
+     até a próxima marcação (inclusive outro `[subtema]`) ou o fim da seção, são os `paragrafos` — cada linha
+     de texto é um parágrafo, e linhas em branco são ignoradas. O subtema só tem título e parágrafos: outra
+     marcação encerra o subtema. Ex.: `{ "tipo": "subtema", "titulo": "…", "paragrafos": ["…", "…"] }`. Uma linha terminada em ":" logo antes dos itens é o `rotulo` (sem os dois-pontos).
    Em caso de dúvida real sobre a forma de um trecho, pergunte antes de criar os arquivos.
 3. Crie `pages/artigos/data/artigos/<slug>.json` no formato da spec-08 §6:
    `id` = `artigos-<slug com hífens>`; `ancora` de cada seção = título em minúsculas, sem acentos, com hífens;
