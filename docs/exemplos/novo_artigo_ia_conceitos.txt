@@ -1,0 +1,131 @@
+Área: ia
+Slug: conceitos_ia
+Título: Conceitos de IA
+Catálogo: IA → Conceitos de IA
+Subpáginas: Glossário → /pages/artigos/artigos_pages/ia/conceitos/inteligencia_artificial_glossario.html
+
+
+== Conceito ==
+
+Inteligência Artificial (IA) é uma área da ciência da computação que desenvolve sistemas capazes de realizar tarefas que normalmente exigem inteligência humana, como aprender, reconhecer padrões, compreender informações, resolver problemas e tomar decisões. 
+
+Esses sistemas utilizam dados, algoritmos e modelos matemáticos para identificar relações, produzir resultados e, em muitos casos, melhorar seu desempenho com a experiência.
+
+== IA x Machine Learning x Deep Learning x IA Generativa x IA Agêntica | IA x ML x DL ==
+
+A Inteligência Artificial (IA) é a área mais ampla, que reúne métodos e tecnologias para desenvolver sistemas capazes de realizar tarefas que normalmente exigem inteligência humana. 
+
+[cartões]
+Exemplos de diferentes abordagens de IA. 
+1. Inteligência Artificial (IA): Área que engloba diferentes métodos para criar sistemas inteligentes.
+
+2. Machine Learning (ML): Subárea da IA que permite aos sistemas aprender padrões a partir de dados.
+
+3. Deep Learning (DL): Subárea do ML baseada em redes neurais artificiais com múltiplas camadas.
+
+4. IA Generativa: Categoria de sistemas de IA capaz de produzir novos conteúdos, como textos, imagens, músicas e códigos. 
+Pode utilizar modelos de Deep Learning, mas não é sinônimo dessa técnica. 
+
+5. IA Agêntica: Sistemas que utilizam capacidades de IA para perseguir objetivos, planejar etapas, utilizar ferramentas e executar tarefas. 
+Pode empregar modelos de linguagem, Machine Learning e outras técnicas.  
+
+[nota]
+Embora estejam relacionados a IA, esses termos não são sinônimos e representam conceitos distintos.
+
+== Fundamentos e Modelos ==
+
+[cartões]
+1. Inteligência Artificial Generativa (GenAI): Tecnologia de IA capaz de criar novos conteúdos, como textos, imagens, áudios, vídeos e códigos, a partir de padrões aprendidos durante o treinamento.
+
+2. LLMs (Large Language Models): Modelos de linguagem de grande escala treinados com grandes volumes de dados para compreender e gerar textos, responder perguntas e executar tarefas linguísticas.
+
+3. SLMs (Small Language Models): Modelos de linguagem menores, que exigem menos recursos computacionais e podem ser executados em dispositivos com capacidade limitada, mantendo bom desempenho em tarefas específicas.
+
+4. IA Multimodal: Sistemas de IA capazes de processar, relacionar e gerar diferentes tipos de informação, como textos, imagens, áudios e vídeos.
+
+5. Modelos de Raciocínio (Reasoning Models): Modelos de IA desenvolvidos para resolver problemas complexos por meio de etapas intermediárias de análise e inferência antes de produzir uma resposta.
+
+6. Tokens e Janela de Contexto: Tokens são unidades de texto ou outros dados processadas pelo modelo, enquanto a janela de contexto define a quantidade máxima de tokens que ele consegue considerar em uma interação.
+
+7. Temperatura (Criatividade vs. Precisão): Parâmetro que controla a aleatoriedade na geração de respostas, sendo que valores menores tendem a produzir resultados mais previsíveis e valores maiores favorecem maior diversidade.
+
+8. Modelos Open-Source vs. Proprietários: Modelos Open-Source disponibilizam seu código ou componentes para uso e modificação conforme suas licenças, enquanto modelos proprietários são controlados por seus desenvolvedores e possuem acesso e condições de uso restritos.
+
+== Dados e Busca == 
+
+As técnicas modernas de busca e recuperação de informações são métodos e tecnologias que permitem aos sistemas localizar, interpretar e recuperar informações relevantes a partir de grandes volumes de dados, considerando não apenas a correspondência exata de palavras, mas também seus significados, contextos e relações. 
+
+Seu objetivo é tornar a pesquisa mais inteligente e eficiente, permitindo encontrar conteúdos relevantes, conectar diferentes fontes de conhecimento e fornecer informações contextualizadas para apoiar análises, decisões e respostas geradas por sistemas de Inteligência Artificial.
+
+[cartões]
+1. Embeddings: Representações numéricas de informações, como textos e imagens, que permitem aos sistemas de IA identificar relações de significado e similaridade entre diferentes conteúdos.
+
+2. Busca Semântica: Técnica de recuperação de informações que utiliza o significado e o contexto das consultas para encontrar conteúdos relevantes, mesmo quando não há correspondência exata entre as palavras.
+
+3. Bancos de Dados Vetoriais: Sistemas especializados em armazenar, indexar e pesquisar vetores numéricos, permitindo recuperar informações com base na similaridade entre seus embeddings.
+
+4. RAG (Retrieval-Augmented Generation): Técnica que combina a recuperação de informações externas com modelos generativos, permitindo produzir respostas fundamentadas em documentos e fontes de conhecimento relevantes.
+
+5. Dados Sintéticos: Dados gerados artificialmente por algoritmos ou modelos de IA para simular características de dados reais, sendo utilizados em treinamento, testes e avaliação de sistemas.
+
+== Uso Prático e Automação == 
+
+O Uso Prático e a Automação com Inteligência Artificial abrangem métodos e tecnologias que permitem aplicar sistemas de IA na execução de tarefas, resolução de problemas e otimização de processos. 
+
+Seu objetivo é aproveitar as capacidades dos modelos inteligentes para interpretar instruções, compreender contextos, planejar ações, utilizar ferramentas e interagir com outros sistemas, reduzindo a necessidade de intervenção manual e aumentando a produtividade, a eficiência e a capacidade de automação de atividades.
+
+[cartões]
+1. Engenharia de Prompt (Prompt Engineering): Técnica de elaborar e aperfeiçoar instruções para orientar modelos de IA a produzir respostas mais relevantes, precisas e adequadas ao objetivo desejado.
+
+2. Few-Shot e Zero-Shot Prompting: Técnicas de interação com modelos de IA em que Zero-Shot utiliza instruções sem exemplos e Few-Shot fornece exemplos para orientar a execução da tarefa.
+
+3. Chain-of-Thought (Cadeia de Pensamento): Abordagem que utiliza etapas intermediárias de raciocínio para resolver problemas complexos, permitindo que modelos de IA organizem melhor suas respostas.
+
+4. Engenharia de Contexto (Context Engineering): Prática de selecionar, organizar e fornecer as informações, instruções, documentos e históricos relevantes para que um modelo de IA execute uma tarefa com maior eficácia.
+
+5. Agentes de IA (AI Agents): Sistemas que utilizam modelos de IA para interpretar objetivos, planejar ações, utilizar ferramentas e executar tarefas com diferentes graus de autonomia.
+
+6. Sistemas Multiagentes: Sistemas compostos por múltiplos agentes de IA que colaboram, coordenam ações ou negociam entre si para resolver problemas ou alcançar objetivos comuns.
+
+7. Tool Use / Function Calling: Capacidade de um modelo de IA solicitar a execução de ferramentas ou funções externas, como consultar bancos de dados, realizar cálculos ou acessar serviços, para ampliar suas capacidades.
+
+8. Copilotos de IA: Assistentes inteligentes integrados a ferramentas e fluxos de trabalho que auxiliam pessoas na execução de tarefas, oferecendo sugestões, gerando conteúdo e automatizando atividades sob orientação humana.
+
+== Adaptação e Eficiência ==
+
+A Adaptação e Eficiência em Inteligência Artificial abrangem métodos e técnicas utilizados para especializar modelos, otimizar seu desempenho e reduzir os recursos necessários para sua operação. 
+
+Seu objetivo é adaptar modelos a necessidades específicas, melhorar a qualidade dos resultados e tornar sua utilização mais rápida, econômica e eficiente, considerando fatores como capacidade computacional, tempo de processamento e custos de execução.
+
+[cartões]
+1. Fine-Tuning (Ajuste Fino): Processo de especialização de um modelo de IA previamente treinado por meio de treinamento adicional com dados específicos, adaptando seu comportamento para tarefas ou domínios particulares.
+
+2. Destilação de Modelos (Model Distillation): Técnica que transfere o conhecimento de um modelo maior e mais complexo (professor) para outro menor e mais eficiente (aluno), reduzindo o custo computacional e preservando parte de seu desempenho.
+
+3. Inferência vs. Treinamento (Inference vs. Training): Treinamento é o processo pelo qual um modelo aprende padrões a partir de dados, enquanto inferência é a utilização do modelo já treinado para gerar previsões, classificações ou respostas a partir de novas informações.
+
+4. Latência e Custo por Token: Latência é o tempo necessário para um modelo processar uma solicitação e produzir uma resposta, enquanto o custo por token representa o valor cobrado pelo processamento de cada unidade de texto de entrada ou saída.
+
+== Riscos, Ética e Governança ==
+
+Os Riscos, a Ética e a Governança em Inteligência Artificial abrangem princípios, práticas e mecanismos destinados a garantir que os sistemas de IA sejam desenvolvidos e utilizados de maneira segura, responsável, transparente e confiável. 
+
+Seu objetivo é prevenir falhas, reduzir riscos, proteger informações, identificar possíveis vieses e assegurar que as decisões e os resultados produzidos pelos sistemas sejam avaliados, compreendidos e, quando necessário, supervisionados por pessoas.
+
+[cartões]
+1. Alucinação (Hallucination): Situação em que um modelo de IA produz informações incorretas, inventadas ou sem fundamento, apresentando-as como se fossem verdadeiras.
+
+2. Viés Algorítmico (Bias): Tendência de um sistema de IA a produzir resultados sistematicamente distorcidos ou injustos, geralmente decorrentes de dados, critérios ou decisões de desenvolvimento enviesados.
+
+3. Guardrails: Conjunto de regras, mecanismos e restrições implementados para orientar e limitar o comportamento de sistemas de IA, reduzindo respostas inadequadas, riscos e ações indesejadas.
+
+4. Human-in-the-Loop (Supervisão Humana): Abordagem em que pessoas participam do processo de desenvolvimento, avaliação ou operação de sistemas de IA, supervisionando resultados e intervindo quando necessário.
+
+5. Privacidade e Vazamento de Dados: Conjunto de questões relacionadas à proteção de informações pessoais ou confidenciais utilizadas por sistemas de IA, evitando sua exposição, armazenamento ou compartilhamento indevido.
+
+6. Prompt Injection (Injeção de Prompt): Tipo de ataque em que instruções maliciosas são inseridas em entradas ou conteúdos processados por um modelo de IA para tentar manipular seu comportamento e contornar suas regras de segurança.
+
+7. Evals (Avaliação de Modelos): Processos e métodos sistemáticos utilizados para medir o desempenho, a precisão, a confiabilidade e a segurança de modelos de IA em diferentes tarefas e cenários.
+
+8. Explicabilidade (XAI – Explainable Artificial Intelligence): Conjunto de técnicas que busca tornar compreensíveis as decisões e previsões de sistemas de IA, identificando os fatores que influenciaram seus resultados.
+

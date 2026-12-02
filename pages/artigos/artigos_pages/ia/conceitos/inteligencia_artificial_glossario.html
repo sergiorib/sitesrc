@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossário Técnico de Inteligência Artificial (A–Z)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body:has(> #page-content.st-glossario){margin:0}
+    .st-glossario{--punch-red:#e63946;--honeydew:#f1faee;--frosted-blue:#a8dadc;--cerulean:#457b9d;--oxford-navy:#1d3557;background:var(--honeydew);color:var(--oxford-navy);font-family:Inter,sans-serif;line-height:1.5}
+    .st-glossario *,.st-glossario *::before,.st-glossario *::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+    .st-glossario h1,.st-glossario h2,.st-glossario h3,.st-glossario p{margin:0;font-size:inherit;font-weight:inherit}
+    .st-glossario a{color:inherit;text-decoration:inherit}
+    .st-glossario button,.st-glossario input,.st-glossario select{font:inherit;color:inherit;margin:0}
+    .st-glossario button{background:transparent;cursor:pointer}
+    .st-glossario svg{display:block}
+    .st-glossario .no-scrollbar::-webkit-scrollbar{display:none}
+    .st-glossario .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+    .st-glossario mark{background:var(--frosted-blue);color:var(--oxford-navy);padding:.1rem .25rem;border-radius:.25rem;font-weight:600}
+    .st-glossario .letter-anchor{scroll-margin-top:135px}
+    @media(min-width:768px){.st-glossario .letter-anchor{scroll-margin-top:115px}}
+  </style>
+</head>
+<body>
+<div id="page-content" class="page-content-wrapper st-glossario" data-page-id="artigos-inteligencia-artificial-glossario" data-page-title="Glossário de Inteligência Artificial" data-parent-route="/artigos">
+<script>
+(function(){var config={important:'.st-glossario',corePlugins:{preflight:false},theme:{extend:{colors:{'punch-red':'var(--punch-red)','honeydew':'var(--honeydew)','frosted-blue':'var(--frosted-blue)','cerulean':'var(--cerulean)','oxford-navy':'var(--oxford-navy)'},fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','monospace']}}}};if(window.tailwind){setTimeout(function(){window.tailwind.config=config},0);return}var cdn=document.createElement('script');cdn.src='https://cdn.tailwindcss.com/3.4.17';cdn.onload=function(){window.tailwind.config=config};document.head.appendChild(cdn)})();
+</script>
+<div class="min-h-screen flex flex-col antialiased selection:bg-punch-red selection:text-white">
+<header class="bg-oxford-navy text-honeydew border-b-4 border-punch-red">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cerulean/30 border border-frosted-blue/40 text-frosted-blue text-xs font-mono uppercase tracking-wider mb-4">
+          <span class="w-2 h-2 rounded-full bg-punch-red animate-pulse"></span>
+          Referência Técnica • Inteligência Artificial
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">Glossário de <span class="text-frosted-blue">Inteligência Artificial</span></h1>
+        <p class="mt-3 text-base sm:text-lg text-honeydew/85 leading-relaxed">Compêndio técnico em ordem alfabética (A–Z), reunindo fundamentos, aprendizado de máquina, modelos generativos, arquiteturas, agentes, recuperação de informações, infraestrutura, avaliação, segurança e governança.</p>
+      </div>
+      <div class="flex items-center gap-4 bg-oxford-navy/80 border border-cerulean/50 rounded-xl p-4 shrink-0 shadow-inner">
+        <div class="text-center px-2"><span id="total-count" class="block text-2xl sm:text-3xl font-bold font-mono text-frosted-blue">0</span><span class="text-xs uppercase tracking-wider text-honeydew/70">Termos Técnicos</span></div>
+        <div class="h-8 w-px bg-cerulean/40"></div>
+        <div class="text-center px-2"><span class="block text-2xl sm:text-3xl font-bold font-mono text-punch-red">A–Z</span><span class="text-xs uppercase tracking-wider text-honeydew/70">Indexação</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav aria-label="Navegação Alfabética e Busca" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-frosted-blue shadow-md">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <div class="flex flex-col sm:flex-row gap-3 mb-3">
+      <div class="relative flex-grow">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none"><svg class="h-4 w-4 text-cerulean" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+        <input type="text" id="search-input" placeholder="Buscar termo, sigla ou conceito..." class="w-full pl-10 pr-10 py-2 bg-white border border-frosted-blue text-[#111111] placeholder-cerulean/70 text-sm font-medium rounded-lg shadow-inner focus:outline-none focus:ring-2 focus:ring-punch-red focus:border-transparent transition-all" autocomplete="off">
+        <button id="clear-search" type="button" title="Limpar busca" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-cerulean hover:text-punch-red transition-colors"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sm:w-72 shrink-0"><select id="category-filter" aria-label="Filtrar por categoria" class="w-full px-3.5 py-2 bg-oxford-navy text-white border border-oxford-navy text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-punch-red cursor-pointer transition-all"><option value="all">Todas as Categorias</option></select></div>
+    </div>
+    <div id="alphabet-nav" class="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar px-2 py-1.5 rounded-lg bg-frosted-blue/35 border border-frosted-blue/80"></div>
+  </div>
+</nav>
+<main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-frosted-blue">
+    <p id="results-status" class="text-sm font-medium text-cerulean">Carregando glossário...</p>
+    <button id="reset-filters-btn" type="button" class="hidden text-xs font-semibold text-punch-red hover:underline flex items-center gap-1"><span>Restaurar filtros</span></button>
+  </div>
+  <div id="glossary-container" class="space-y-10"></div>
+  <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-frosted-blue shadow-sm">
+    <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-honeydew border border-frosted-blue text-punch-red mb-4"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+    <h2 class="text-xl font-bold text-oxford-navy mb-2">Nenhum termo encontrado</h2>
+    <p class="text-cerulean max-w-md mx-auto text-sm mb-6">Não encontramos correspondências para os critérios selecionados. Tente outra palavra-chave ou categoria.</p>
+    <button id="empty-reset-btn" type="button" class="px-5 py-2.5 bg-punch-red hover:bg-oxford-navy text-white text-sm font-semibold rounded-lg shadow-sm transition-colors">Limpar Busca e Filtros</button>
+  </div>
+</main>
+<button id="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo" class="fixed bottom-6 right-6 z-50 p-3.5 rounded-full bg-punch-red hover:bg-oxford-navy text-white shadow-lg border-2 border-white opacity-0 pointer-events-none translate-y-4 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-oxford-navy"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg></button>
+<footer class="bg-oxford-navy text-honeydew/80 border-t border-cerulean/40 mt-16"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-punch-red"></span><span class="font-semibold text-white">Glossário de Inteligência Artificial</span></div><p class="text-xs text-frosted-blue/80 text-center sm:text-right">Material de consulta técnica sobre conceitos, métodos e aplicações de IA.</p></div></footer>
+</div>
+<script>
+(function(){
+const glossaryData = [
+{term:"A/B Testing de Prompts",category:"Avaliação e Qualidade",definition:"Experimento que compara duas ou mais versões de um prompt para identificar qual produz resultados melhores segundo critérios definidos, como precisão, relevância ou consistência."},
+{term:"Acurácia (Accuracy)",category:"Avaliação e Qualidade",definition:"Proporção de previsões corretas entre todas as previsões realizadas por um modelo de classificação; deve ser interpretada junto a outras métricas quando as classes são desbalanceadas."},
+{term:"Agente de IA (AI Agent)",category:"Agentes e Automação",definition:"Sistema que utiliza um modelo de IA para interpretar objetivos, decidir próximos passos e, conforme suas permissões, executar ações por meio de ferramentas e serviços externos."},
+{term:"Alinhamento (Alignment)",category:"Segurança e Governança",definition:"Conjunto de métodos destinados a aproximar o comportamento de um sistema de IA das intenções, instruções, valores e limites definidos por seus desenvolvedores e usuários."},
+{term:"Alucinação (Hallucination)",category:"Segurança e Governança",definition:"Resposta na qual um modelo apresenta informação incorreta, inventada ou não sustentada pelas fontes disponíveis como se fosse verdadeira."},
+{term:"Algoritmo",category:"Fundamentos",definition:"Sequência finita e organizada de instruções para resolver um problema ou executar uma tarefa; algoritmos podem compor sistemas de IA, mas nem todo algoritmo é inteligência artificial."},
+{term:"Aprendizado de Máquina (Machine Learning)",category:"Aprendizado de Máquina",definition:"Subárea da IA que desenvolve métodos capazes de identificar padrões em dados e utilizar esses padrões para realizar previsões, classificações ou decisões."},
+{term:"Aprendizado por Reforço (Reinforcement Learning)",category:"Aprendizado de Máquina",definition:"Paradigma de aprendizado em que um agente aprende a escolher ações por meio da interação com um ambiente, recebendo recompensas ou penalidades conforme os resultados."},
+{term:"Aprendizado por Transferência (Transfer Learning)",category:"Aprendizado de Máquina",definition:"Técnica que aproveita conhecimentos adquiridos por um modelo em uma tarefa ou conjunto de dados para facilitar seu desempenho em outra tarefa relacionada."},
+{term:"Aprendizado Supervisionado",category:"Aprendizado de Máquina",definition:"Tipo de aprendizado em que o modelo é treinado com exemplos que contêm entradas e respostas esperadas, aprendendo a prever rótulos ou valores para novos dados."},
+{term:"Aprendizado Não Supervisionado",category:"Aprendizado de Máquina",definition:"Tipo de aprendizado que procura estruturas, agrupamentos ou padrões em dados sem utilizar rótulos de resposta previamente fornecidos."},
+{term:"Arquitetura Transformer",category:"Modelos e Arquiteturas",definition:"Arquitetura de redes neurais baseada em mecanismos de atenção, especialmente eficaz no processamento de sequências e amplamente utilizada em modelos modernos de linguagem."},
+{term:"Atenção (Attention)",category:"Modelos e Arquiteturas",definition:"Mecanismo que permite ao modelo atribuir diferentes pesos a partes de uma entrada, priorizando as informações mais relevantes para a tarefa em execução."},
+{term:"Autoencoder",category:"Modelos e Arquiteturas",definition:"Rede neural treinada para comprimir uma entrada em uma representação interna e reconstruí-la, sendo utilizada em redução de dimensionalidade, representação e detecção de anomalias."},
+{term:"Backpropagation (Retropropagação)",category:"Modelos e Arquiteturas",definition:"Algoritmo que calcula como os parâmetros de uma rede neural contribuíram para o erro e propaga esses gradientes para orientar sua atualização durante o treinamento."},
+{term:"Bancos de Dados Vetoriais",category:"Busca e Recuperação",definition:"Sistemas especializados em armazenar, indexar e pesquisar vetores numéricos, permitindo recuperar conteúdos por proximidade ou similaridade entre suas representações."},
+{term:"Batch (Lote)",category:"Engenharia e Operação",definition:"Conjunto de exemplos processados em uma etapa do treinamento ou inferência; o tamanho do lote influencia consumo de memória, velocidade e estabilidade do aprendizado."},
+{term:"Bias (Viés Algorítmico)",category:"Segurança e Governança",definition:"Tendência sistemática de um modelo produzir resultados distorcidos ou desiguais, que pode decorrer dos dados, das escolhas de modelagem ou do contexto de aplicação."},
+{term:"Busca Híbrida",category:"Busca e Recuperação",definition:"Estratégia de recuperação que combina busca lexical, baseada em termos e palavras, com busca semântica, baseada no significado e na similaridade entre conteúdos."},
+{term:"Busca Semântica",category:"Busca e Recuperação",definition:"Método de pesquisa que procura identificar o significado e a intenção de uma consulta para recuperar conteúdos relevantes mesmo sem coincidência exata de palavras."},
+{term:"Cadeia de Pensamento (Chain-of-Thought)",category:"Uso Prático e Automação",definition:"Abordagem de prompting que orienta o modelo a decompor um problema em etapas intermediárias de raciocínio para apoiar a resolução de tarefas complexas."},
+{term:"Calibração",category:"Avaliação e Qualidade",definition:"Grau em que as probabilidades ou níveis de confiança estimados por um modelo correspondem à frequência real de acertos observada."},
+{term:"Classificação",category:"Aprendizado de Máquina",definition:"Tarefa de aprendizado em que um modelo atribui uma ou mais categorias a uma observação, como identificar uma mensagem como legítima ou spam."},
+{term:"Context Engineering (Engenharia de Contexto)",category:"Uso Prático e Automação",definition:"Prática de selecionar, organizar e fornecer ao modelo instruções, dados, histórico e ferramentas relevantes para que execute uma tarefa com contexto adequado."},
+{term:"Copiloto de IA",category:"Uso Prático e Automação",definition:"Assistente integrado a uma aplicação ou fluxo de trabalho que apoia uma pessoa com sugestões, geração de conteúdo, análise e automação sob orientação humana."},
+{term:"Corpus",category:"Dados e Preparação",definition:"Coleção organizada de textos ou outros dados utilizada para análise, treinamento, avaliação ou adaptação de modelos de IA."},
+{term:"Custo por Token",category:"Engenharia e Operação",definition:"Valor associado ao processamento de tokens de entrada e/ou saída de um modelo, frequentemente utilizado para calcular o custo de chamadas a serviços de IA."},
+{term:"Dados de Treinamento",category:"Dados e Preparação",definition:"Conjunto de exemplos utilizado pelo processo de treinamento para que o modelo ajuste seus parâmetros e aprenda padrões relevantes."},
+{term:"Dados Sintéticos",category:"Dados e Preparação",definition:"Dados produzidos artificialmente por algoritmos, simulações ou modelos para complementar conjuntos reais em treinamento, testes e avaliação."},
+{term:"Data Augmentation (Aumento de Dados)",category:"Dados e Preparação",definition:"Técnica que cria variações de exemplos existentes, preservando características relevantes, para ampliar a diversidade dos dados disponíveis ao treinamento."},
+{term:"Deep Learning (Aprendizado Profundo)",category:"Modelos e Arquiteturas",definition:"Subárea do aprendizado de máquina que utiliza redes neurais com múltiplas camadas para aprender representações complexas a partir de dados."},
+{term:"Destilação de Modelos (Model Distillation)",category:"Adaptação e Eficiência",definition:"Técnica que treina um modelo menor, chamado aluno, para reproduzir parte do comportamento ou conhecimento de um modelo maior, chamado professor."},
+{term:"Embeddings",category:"Busca e Recuperação",definition:"Representações numéricas de textos, imagens ou outros dados que codificam características e relações semânticas, permitindo comparar conteúdos por similaridade."},
+{term:"Engenharia de Prompt (Prompt Engineering)",category:"Uso Prático e Automação",definition:"Prática de elaborar e aperfeiçoar instruções fornecidas a um modelo para orientar sua resposta, formato, contexto e execução da tarefa."},
+{term:"Época (Epoch)",category:"Engenharia e Operação",definition:"Uma passagem completa do algoritmo de treinamento por todos os exemplos do conjunto de treinamento."},
+{term:"Evals (Avaliação de Modelos)",category:"Avaliação e Qualidade",definition:"Conjunto de testes, métricas e procedimentos sistemáticos usados para medir capacidades, limitações, segurança e qualidade das respostas de modelos de IA."},
+{term:"Explicabilidade (XAI)",category:"Segurança e Governança",definition:"Conjunto de métodos que busca tornar compreensíveis os fatores que influenciaram uma previsão ou decisão produzida por um sistema de IA."},
+{term:"Few-Shot Prompting",category:"Uso Prático e Automação",definition:"Técnica de prompting que inclui alguns exemplos de entradas e saídas desejadas para orientar o modelo na execução de uma nova tarefa."},
+{term:"Fine-Tuning (Ajuste Fino)",category:"Adaptação e Eficiência",definition:"Treinamento adicional de um modelo previamente treinado, utilizando dados específicos para adaptar seu comportamento a uma tarefa ou domínio."},
+{term:"Function Calling",category:"Agentes e Automação",definition:"Mecanismo pelo qual um modelo identifica a necessidade de acionar uma função estruturada e fornece os argumentos para que a aplicação a execute."},
+{term:"Geração Aumentada por Recuperação (RAG)",category:"Busca e Recuperação",definition:"Arquitetura que recupera informações de fontes externas e as fornece ao modelo generativo como contexto para produzir respostas mais fundamentadas."},
+{term:"Geração de Texto",category:"IA Generativa",definition:"Tarefa em que um modelo produz sequências de linguagem natural a partir de uma instrução, contexto ou texto inicial."},
+{term:"Generalização",category:"Avaliação e Qualidade",definition:"Capacidade de um modelo manter bom desempenho em dados novos, diferentes daqueles utilizados durante seu treinamento."},
+{term:"GPU (Unidade de Processamento Gráfico)",category:"Engenharia e Operação",definition:"Processador altamente paralelo, frequentemente utilizado para acelerar operações matemáticas intensivas no treinamento e na inferência de modelos de IA."},
+{term:"Guardrails",category:"Segurança e Governança",definition:"Regras e mecanismos técnicos que limitam ou orientam entradas, respostas e ações de um sistema de IA para reduzir comportamentos inadequados ou perigosos."},
+{term:"Human-in-the-Loop",category:"Segurança e Governança",definition:"Abordagem em que pessoas participam da supervisão, validação ou correção de etapas de um sistema de IA, especialmente quando decisões exigem julgamento humano."},
+{term:"IA (Inteligência Artificial)",category:"Fundamentos",definition:"Campo da ciência da computação dedicado ao desenvolvimento de sistemas capazes de executar tarefas associadas a capacidades como percepção, aprendizado, raciocínio e tomada de decisão."},
+{term:"IA Agêntica (Agentic AI)",category:"Agentes e Automação",definition:"Abordagem em que sistemas baseados em IA perseguem objetivos por meio de planejamento, tomada de decisões, uso de ferramentas e execução de ações com algum grau de autonomia."},
+{term:"IA Generativa (GenAI)",category:"IA Generativa",definition:"Categoria de sistemas de IA capaz de produzir novos conteúdos, como textos, imagens, áudio, vídeo e código, a partir de padrões aprendidos."},
+{term:"IA Multimodal",category:"IA Generativa",definition:"Sistemas de IA que processam, relacionam ou geram mais de uma modalidade de informação, como texto, imagem, áudio e vídeo."},
+{term:"Inferência",category:"Adaptação e Eficiência",definition:"Etapa em que um modelo já treinado processa novas entradas para produzir previsões, classificações, conteúdos ou outras saídas."},
+{term:"Janela de Contexto",category:"Modelos e Arquiteturas",definition:"Quantidade máxima de tokens que um modelo consegue considerar em uma única solicitação ou interação, incluindo instruções, histórico e conteúdo fornecido."},
+{term:"Jailbreak",category:"Segurança e Governança",definition:"Tentativa de contornar restrições de segurança de um modelo por meio de instruções manipulativas ou entradas especialmente construídas."},
+{term:"Latência",category:"Adaptação e Eficiência",definition:"Tempo decorrido entre o envio de uma solicitação e a obtenção da resposta, podendo incluir espera inicial e geração dos tokens de saída."},
+{term:"LLM (Large Language Model)",category:"Modelos e Arquiteturas",definition:"Modelo de linguagem de grande escala treinado com grandes volumes de dados para compreender e gerar texto e realizar tarefas relacionadas à linguagem."},
+{term:"LoRA (Low-Rank Adaptation)",category:"Adaptação e Eficiência",definition:"Método de ajuste eficiente que adiciona pequenas matrizes treináveis a determinadas camadas do modelo, reduzindo a quantidade de parâmetros atualizados no fine-tuning."},
+{term:"Machine Learning (Aprendizado de Máquina)",category:"Aprendizado de Máquina",definition:"Área da IA que desenvolve algoritmos capazes de aprender padrões a partir de dados para realizar previsões, classificações ou decisões sem depender apenas de regras explícitas."},
+{term:"Matriz de Confusão",category:"Avaliação e Qualidade",definition:"Tabela que compara classes reais e previstas por um classificador, contabilizando verdadeiros positivos, falsos positivos, verdadeiros negativos e falsos negativos."},
+{term:"Mixture of Experts (MoE)",category:"Modelos e Arquiteturas",definition:"Arquitetura que contém múltiplas redes especializadas e um mecanismo de roteamento que seleciona quais delas serão ativadas para processar cada entrada."},
+{term:"Modelo",category:"Fundamentos",definition:"Representação computacional construída ou ajustada para realizar uma tarefa, como prever valores, classificar dados, reconhecer padrões ou gerar conteúdo."},
+{term:"Modelo de Difusão (Diffusion Model)",category:"IA Generativa",definition:"Modelo generativo que aprende a produzir dados, frequentemente imagens, revertendo gradualmente um processo de adição de ruído aplicado durante o treinamento."},
+{term:"Modelo de Linguagem",category:"Modelos e Arquiteturas",definition:"Modelo que estima ou aprende padrões de sequências linguísticas para tarefas como previsão de tokens, compreensão e geração de texto."},
+{term:"Modelo de Raciocínio (Reasoning Model)",category:"Modelos e Arquiteturas",definition:"Modelo otimizado para resolver problemas que exigem múltiplas etapas de análise, planejamento ou inferência antes de produzir uma resposta."},
+{term:"Modelo Fundacional (Foundation Model)",category:"Modelos e Arquiteturas",definition:"Modelo treinado em dados amplos e em grande escala, que pode ser adaptado ou utilizado como base para diversas tarefas e aplicações."},
+{term:"Multimodalidade",category:"IA Generativa",definition:"Capacidade de um sistema trabalhar com diferentes tipos de dados, como linguagem, imagens, áudio e vídeo, de forma integrada."},
+{term:"NLP (Processamento de Linguagem Natural)",category:"Fundamentos",definition:"Área da IA dedicada a permitir que computadores processem, analisem, interpretem e gerem linguagem humana."},
+{term:"NER (Reconhecimento de Entidades Nomeadas)",category:"Processamento de Linguagem",definition:"Tarefa de identificar e classificar no texto entidades como pessoas, organizações, locais, datas e valores monetários."},
+{term:"Neurônio Artificial",category:"Modelos e Arquiteturas",definition:"Unidade computacional de uma rede neural que combina entradas ponderadas, um viés e uma função de ativação para produzir uma saída."},
+{term:"Open-Source vs. Proprietário",category:"Fundamentos",definition:"Distinção entre modelos cujos componentes são disponibilizados sob licenças que permitem determinados usos e modificações e modelos controlados por fornecedores com acesso restrito."},
+{term:"Overfitting (Sobreajuste)",category:"Avaliação e Qualidade",definition:"Situação em que o modelo se ajusta excessivamente aos dados de treinamento e perde capacidade de generalizar para exemplos novos."},
+{term:"Parâmetros",category:"Modelos e Arquiteturas",definition:"Valores internos aprendidos durante o treinamento, como pesos e vieses, que determinam como o modelo transforma entradas em saídas."},
+{term:"PEFT (Parameter-Efficient Fine-Tuning)",category:"Adaptação e Eficiência",definition:"Família de métodos que adapta modelos pré-treinados atualizando apenas uma pequena parte dos parâmetros ou adicionando componentes treináveis."},
+{term:"Precisão (Precision)",category:"Avaliação e Qualidade",definition:"Métrica de classificação que indica qual proporção das previsões positivas feitas pelo modelo realmente corresponde a casos positivos."},
+{term:"Prompt",category:"Uso Prático e Automação",definition:"Instrução, pergunta ou conjunto de informações fornecido a um modelo de IA para orientar a resposta ou a tarefa que deverá executar."},
+{term:"Prompt Injection",category:"Segurança e Governança",definition:"Ataque que insere instruções maliciosas em entradas ou conteúdos recuperados para tentar alterar o comportamento do modelo ou contornar suas regras."},
+{term:"Prompt Zero-Shot",category:"Uso Prático e Automação",definition:"Técnica em que o modelo recebe uma instrução para realizar uma tarefa sem exemplos específicos de entradas e saídas."},
+{term:"Quantização",category:"Adaptação e Eficiência",definition:"Técnica que representa os parâmetros ou operações de um modelo com menor precisão numérica para reduzir memória e, potencialmente, acelerar a inferência."},
+{term:"RAG (Retrieval-Augmented Generation)",category:"Busca e Recuperação",definition:"Abordagem que combina recuperação de documentos ou dados relevantes com geração de respostas por um modelo de linguagem, fornecendo contexto externo à geração."},
+{term:"Rede Neural Artificial",category:"Modelos e Arquiteturas",definition:"Modelo computacional formado por unidades conectadas em camadas, capaz de aprender relações entre entradas e saídas ajustando pesos durante o treinamento."},
+{term:"Regularização",category:"Aprendizado de Máquina",definition:"Conjunto de técnicas que limita a complexidade efetiva de um modelo para reduzir sobreajuste e melhorar sua capacidade de generalização."},
+{term:"Reinforcement Learning from Human Feedback (RLHF)",category:"Adaptação e Eficiência",definition:"Método de alinhamento que utiliza avaliações ou preferências humanas para orientar o treinamento adicional de um modelo."},
+{term:"Reranking (Reclassificação)",category:"Busca e Recuperação",definition:"Etapa que reordena os resultados inicialmente recuperados, utilizando um modelo ou critério mais elaborado para colocar os itens mais relevantes no topo."},
+{term:"SFT (Supervised Fine-Tuning)",category:"Adaptação e Eficiência",definition:"Etapa de ajuste supervisionado em que um modelo é treinado com exemplos de instruções e respostas desejadas para aprender a seguir tarefas específicas."},
+{term:"Sistemas Multiagentes",category:"Agentes e Automação",definition:"Sistemas compostos por vários agentes que cooperam, coordenam tarefas ou interagem entre si para resolver problemas ou alcançar objetivos."},
+{term:"SLM (Small Language Model)",category:"Modelos e Arquiteturas",definition:"Modelo de linguagem de menor porte, geralmente mais econômico em memória e processamento, adequado a tarefas específicas e ambientes com recursos limitados."},
+{term:"Temperatura",category:"Modelos e Arquiteturas",definition:"Parâmetro de geração que ajusta a distribuição de probabilidade dos próximos tokens; valores maiores tendem a aumentar a diversidade e valores menores a tornar as saídas mais previsíveis."},
+{term:"Token",category:"Modelos e Arquiteturas",definition:"Unidade em que o texto é dividido para processamento por um modelo de linguagem; pode corresponder a uma palavra, parte de palavra, pontuação ou outro fragmento."},
+{term:"Tokenização",category:"Modelos e Arquiteturas",definition:"Processo de dividir uma entrada em tokens segundo o vocabulário e as regras utilizadas pelo modelo."},
+{term:"Tool Use (Uso de Ferramentas)",category:"Agentes e Automação",definition:"Capacidade de um sistema de IA acionar recursos externos, como APIs, bancos de dados, mecanismos de busca ou ferramentas de cálculo, para realizar tarefas."},
+{term:"Treinamento (Training)",category:"Adaptação e Eficiência",definition:"Processo de ajustar os parâmetros de um modelo a partir de dados e de uma função de otimização para que aprenda a executar determinada tarefa."},
+{term:"Underfitting (Subajuste)",category:"Avaliação e Qualidade",definition:"Situação em que um modelo é simples demais ou insuficientemente treinado para capturar os padrões relevantes dos dados, apresentando desempenho fraco."},
+{term:"Validação Cruzada",category:"Avaliação e Qualidade",definition:"Procedimento que divide os dados em partes para treinar e avaliar o modelo em diferentes combinações, estimando sua capacidade de generalização."},
+{term:"Viés (Bias) de Modelo",category:"Modelos e Arquiteturas",definition:"Termo estatístico que pode representar uma tendência sistemática de erro ou um parâmetro aditivo de um modelo; não deve ser confundido automaticamente com viés social ou algorítmico."},
+{term:"VLM (Vision-Language Model)",category:"IA Generativa",definition:"Modelo que relaciona informações visuais e linguísticas, permitindo tarefas como descrever imagens, responder perguntas sobre conteúdo visual e associar texto a imagens."},
+{term:"Vazamento de Dados (Data Leakage)",category:"Dados e Preparação",definition:"Ocorrência em que informações que não deveriam estar disponíveis durante o treinamento ou a avaliação acabam influenciando o modelo, produzindo estimativas de desempenho excessivamente otimistas."},
+{term:"XAI (Explainable Artificial Intelligence)",category:"Segurança e Governança",definition:"Sigla para Inteligência Artificial Explicável: métodos e técnicas que ajudam a compreender como determinados dados e fatores influenciaram as saídas de um modelo."}
+];
+const categoryStyles={
+"Fundamentos":"bg-frosted-blue/40 text-oxford-navy border-cerulean/40",
+"Aprendizado de Máquina":"bg-oxford-navy text-honeydew border-oxford-navy",
+"Modelos e Arquiteturas":"bg-cerulean/15 text-cerulean border-cerulean/40",
+"IA Generativa":"bg-punch-red/10 text-punch-red border-punch-red/30",
+"Busca e Recuperação":"bg-honeydew text-oxford-navy border-oxford-navy/30",
+"Uso Prático e Automação":"bg-frosted-blue/60 text-oxford-navy border-oxford-navy/20",
+"Agentes e Automação":"bg-cerulean text-white border-cerulean",
+"Adaptação e Eficiência":"bg-oxford-navy/10 text-oxford-navy border-oxford-navy/30",
+"Dados e Preparação":"bg-punch-red/10 text-punch-red border-punch-red/30",
+"Engenharia e Operação":"bg-cerulean/15 text-cerulean border-cerulean/40",
+"Avaliação e Qualidade":"bg-frosted-blue/40 text-oxford-navy border-cerulean/40",
+"Segurança e Governança":"bg-punch-red/10 text-punch-red border-punch-red/30",
+"Processamento de Linguagem":"bg-honeydew text-oxford-navy border-oxford-navy/30"
+};
+const container=document.getElementById('glossary-container'),nav=document.getElementById('alphabet-nav'),search=document.getElementById('search-input'),clear=document.getElementById('clear-search'),filter=document.getElementById('category-filter'),status=document.getElementById('results-status'),reset=document.getElementById('reset-filters-btn'),empty=document.getElementById('empty-state'),topBtn=document.getElementById('back-to-top');
+document.getElementById('total-count').textContent=glossaryData.length;
+[...new Set(glossaryData.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;filter.appendChild(o)});
+const sorted=[...glossaryData].sort((a,b)=>a.term.localeCompare(b.term,'pt-BR',{sensitivity:'base'}));
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function highlight(s,q){if(!q)return esc(s);const safe=esc(s),parts=safe.split(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'));return parts.map(p=>norm(p)===norm(q)?'<mark>'+p+'</mark>':p).join('')}
+function render(){
+ const q=search.value.trim(),nq=norm(q),cat=filter.value;
+ clear.classList.toggle('hidden',!q);reset.classList.toggle('hidden',!q&&cat==='all');
+ const results=sorted.filter(x=>(cat==='all'||x.category===cat)&&(!nq||norm(x.term+' '+x.definition+' '+x.category).includes(nq)));
+ status.innerHTML=results.length===sorted.length?`Exibindo todos os <strong class="text-oxford-navy font-bold">${sorted.length}</strong> termos em ordem alfabética.`:`Exibindo <strong class="text-punch-red font-bold">${results.length}</strong> de <strong class="text-oxford-navy">${sorted.length}</strong> termos encontrados.`;
+ const groups={};results.forEach(x=>{const l=x.term.normalize('NFD').replace(/[\u0300-\u036f]/g,'')[0].toUpperCase();(groups[l]??=[]).push(x)});
+ nav.innerHTML=alphabet.map(l=>groups[l]?`<a href="#letra-${l}" data-letter="${l}" class="alpha-link w-7 h-7 sm:w-8 sm:h-8 shrink-0 flex items-center justify-center rounded-md font-mono text-xs sm:text-sm font-bold text-[#111111] hover:bg-punch-red hover:text-white transition-colors">${l}</a>`:`<span class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 flex items-center justify-center rounded-md font-mono text-xs sm:text-sm font-medium text-[#9ca3af] cursor-default">${l}</span>`).join('');
+ if(!results.length){container.innerHTML='';empty.classList.remove('hidden');return}empty.classList.add('hidden');
+ container.innerHTML=Object.keys(groups).sort().map(l=>`<section id="letra-${l}" class="letter-anchor"><div class="flex items-center gap-4 mb-5"><div class="w-11 h-11 rounded-xl bg-oxford-navy text-white font-mono text-xl font-extrabold flex items-center justify-center shadow-sm border-b-2 border-punch-red shrink-0">${l}</div><div class="h-px flex-grow bg-frosted-blue"></div><span class="text-xs font-mono font-semibold text-cerulean uppercase tracking-wider">${groups[l].length} ${groups[l].length===1?'termo':'termos'}</span></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-5">${groups[l].map(x=>`<article class="group bg-white rounded-xl border border-frosted-blue p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-cerulean transition-all duration-200"><div class="flex flex-wrap items-start justify-between gap-3 mb-3"><h3 class="text-lg sm:text-xl font-bold text-oxford-navy group-hover:text-cerulean transition-colors leading-snug">${highlight(x.term,q)}</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border shrink-0 ${categoryStyles[x.category]||'bg-frosted-blue/30 text-oxford-navy border-frosted-blue'}">${esc(x.category)}</span></div><p class="text-sm sm:text-base text-oxford-navy/85 leading-relaxed">${highlight(x.definition,q)}</p></article>`).join('')}</div></section>`).join('');
+}
+function resetAll(){search.value='';filter.value='all';render();search.focus()}
+search.addEventListener('input',render);filter.addEventListener('change',render);
+clear.addEventListener('click',()=>{search.value='';render();search.focus()});
+reset.addEventListener('click',resetAll);document.getElementById('empty-reset-btn').addEventListener('click',resetAll);
+function onScroll(){if(window.scrollY>400){topBtn.classList.remove('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.add('opacity-100','pointer-events-auto','translate-y-0')}else{topBtn.classList.add('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.remove('opacity-100','pointer-events-auto','translate-y-0')}
+let current='';document.querySelectorAll('.letter-anchor').forEach(s=>{if(s.getBoundingClientRect().top<=165)current=s.id.replace('letra-','')});document.querySelectorAll('.alpha-link').forEach(a=>{const active=a.dataset.letter===current;a.classList.toggle('bg-punch-red',active);a.classList.toggle('text-white',active);a.classList.toggle('text-[#111111]',!active)})}
+window.addEventListener('scroll',onScroll,{passive:true});topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));render();
+})();
+</script>
+</div>
+</body>
+</html>

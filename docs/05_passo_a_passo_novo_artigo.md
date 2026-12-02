@@ -1,7 +1,7 @@
 # Passo a passo — gerar um novo artigo
 
-> Os artigos são montados pelo **modelo de artigo** (spec-08). Você escreve só o conteúdo, num arquivo de texto,
-> e o comando `/novo-artigo` cria a página já configurada para a SPA.
+> Os artigos são montados pelo **modelo de artigo** (spec-08). 
+> Você escreve só o conteúdo, num arquivo de texto, e o comando `/novo-artigo` cria a página já configurada para a SPA.
 > Exemplo usado neste guia: o artigo **Séries Temporais**, que foi gerado exatamente assim.
 >
 > | Arquivo | Papel |
@@ -18,12 +18,15 @@
 
 1. Crie uma branch para o artigo a partir da branch principal atualizada:
    ```powershell
-   git switch main; git pull; git switch -c feat/artigo-series-temporais
+   git switch main; 
+   git pull; 
+   git switch -c feat/artigo-series-temporais
    ```
-2. Na página **Artigos**, localize o grupo e o item do artigo (arquivo `pages/artigos/data/artigos.json`).
-   Séries Temporais fica no grupo **Análise de dados e BI**. Os artigos ainda não escritos já estão cadastrados
-   com endereço provisório (ex.: "KPIs" → `/spa/artigos/kpis`), e o comando só troca o endereço. Se o item não
-   existir, ele é criado no fim do grupo.
+2. Na página **Artigos**, localize o grupo e o item do artigo (arquivo `pages/artigos/data/artigos.json`).  
+   Séries Temporais fica no grupo **Análise de dados e BI**.   
+   Os artigos ainda não escritos já estão cadastrados
+   com endereço provisório (ex.: "KPIs" → `/spa/artigos/kpis`), e o comando só troca o endereço.  
+   Se o item não existir, ele é criado no fim do grupo.
 
 ## 2. Escreva o arquivo de entrada
 
@@ -41,18 +44,19 @@ Subpáginas: Glossário → /pages/artigos/artigos_pages/analise_dados/series_te
 
 | Linha | O que é |
 |---|---|
-| `Área` | pasta do assunto em `pages/artigos/artigos_pages/` |
+| `Área` | pasta do assunto em `pages/artigos/artigos_pages/`; se não existir, é criada |
 | `Slug` | identificador do artigo: minúsculas, sem acentos, com `_`. Opcional: se faltar, é derivado do título |
+| `Área` + `Slug` | definem o local da página principal: `pages/artigos/artigos_pages/<Área>/<Slug>/<Slug>.astro` (endereço `/pages/artigos/artigos_pages/<Área>/<Slug>/<Slug>.html`) e dos dados `pages/artigos/data/artigos/<Slug>.json`. As subpáginas ficam na mesma pasta. No exemplo: `analise_dados/series_temporais/series_temporais.astro` |
 | `Título` | aparece no cabeçalho do artigo e nos breadcrumbs |
 | `Catálogo` | grupo (e subgrupo, se houver) → título do item na página Artigos |
 | `Subpáginas` | opcional; `Título → caminho`, uma por linha; entram no fim do menu do artigo |
 
 ### 2.2 Seções
 
-- Cada seção começa com `== Título ==`. Se o rótulo no menu for diferente do título, use
+- Cada seção começa com `== Título ==`.  
+Se o rótulo no menu for diferente do título, use  
   `== Título | Rótulo ==`. No exemplo: `== Estacionariedade e Autocorrelação | Estacionariedade ==`.
-- Escreva o texto normalmente: parágrafos separados por linha em branco, listas numeradas (`1.`), listas com `-`
-  e itens no formato `Termo: explicação`.
+- Escreva o texto normalmente: parágrafos separados por linha em branco, listas numeradas (`1.`), listas com `-` e itens no formato `Termo: explicação`.
 - Uma linha terminada em `:` logo antes de uma lista vira o **rótulo** dela (ex.: `Principais aplicações:`).
 - Quando não há marcação, o comando escolhe a forma:
 
@@ -83,8 +87,8 @@ Subpáginas: Glossário → /pages/artigos/artigos_pages/analise_dados/series_te
   Rótulo do botão: https://endereço         ← última linha; vira o botão "Rótulo do botão →"
   ```
 
-O texto não é reescrito nem resumido. A única mudança é a inicial maiúscula na explicação dos itens que viram
-cartões ("Tempo: o momento…" vira o cartão **1. Tempo** com o texto "O momento…").
+O texto não é reescrito nem resumido.  
+A única mudança é a inicial maiúscula na explicação dos itens que viram cartões ("Tempo: o momento…" vira o cartão **1. Tempo** com o texto "O momento…").
 
 ### 2.3 O arquivo completo do exemplo
 
@@ -241,12 +245,15 @@ No chat do Claude Code, passe o caminho do arquivo:
 
 Também é possível colar o conteúdo do arquivo direto no chat, logo depois de `/novo-artigo`.
 
-> Séries Temporais já existe. Rodar o comando com este arquivo refaz o artigo: o comando mostra o que muda e pede
-> confirmação antes de sobrescrever os arquivos. Para um artigo novo, copie o exemplo, troque o cabeçalho e o texto.
+> Séries Temporais já existe.  
+Rodar o comando com este arquivo refaz o artigo: o comando mostra o que muda e pede
+> confirmação antes de sobrescrever os arquivos.  
+Para um artigo novo, copie o exemplo, troque o cabeçalho e o texto.
 
 ## 4. O que o comando gera
 
-1. **Dados do artigo** — `pages/artigos/data/artigos/series_temporais.json`. Trecho da seção Conceito:
+1. **Dados do artigo** — `pages/artigos/data/artigos/series_temporais.json`.  
+Trecho da seção Conceito:
    ```json
    {
      "ancora": "conceito",
@@ -315,15 +322,21 @@ Também é possível colar o conteúdo do arquivo direto no chat, logo depois de
 
 ## Perguntas frequentes
 
-**Quero mudar a aparência de um artigo só.** O modelo não permite: a aparência é a mesma em todos os artigos.
-Uma mudança visual é feita no catálogo (`.specify/catalog/estilos.md` → `pages/artigos/assets/css/artigo.css`) e vale
-para todos os artigos. Proponha a mudança antes de aplicá-la.
+**Quero mudar a aparência de um artigo só.  
+** O modelo não permite: a aparência é a mesma em todos os artigos.
+Uma mudança visual é feita no catálogo (`.specify/catalog/estilos.md` → `pages/artigos/assets/css/artigo.css`) e vale para todos os artigos.  
+Proponha a mudança antes de aplicá-la.
 
-**Preciso de uma forma de conteúdo que não existe (ex.: tabela, imagem).** É um bloco novo: primeiro ele entra na
-spec-08 (tabela 4.1) e no catálogo; depois no `_ArtigoBloco.astro`. Peça a inclusão antes de criar o artigo.
+**Preciso de uma forma de conteúdo que não existe (ex.: tabela, imagem).  
+** É um bloco novo: primeiro ele entra na
+spec-08 (tabela 4.1) e no catálogo; depois no `_ArtigoBloco.astro`.  
+Peça a inclusão antes de criar o artigo.
 
-**O build falhou com "bloco com tipo desconhecido".** Algum bloco do JSON tem um `tipo` fora da tabela da spec-08 §4.1.
+**O build falhou com "bloco com tipo desconhecido".  
+** Algum bloco do JSON tem um `tipo` fora da tabela da spec-08 §4.1.  
 A mensagem informa o tipo e a seção.
 
-**Como faço um glossário?** Por enquanto, o glossário é uma página HTML estática na pasta do artigo, como em
-Séries Temporais. Informe-o na linha `Subpáginas` do cabeçalho para que ele entre no menu.
+**Como faço um glossário?  
+** Por enquanto, o glossário é uma página HTML estática na pasta do artigo, como em
+Séries Temporais.  
+Informe-o na linha `Subpáginas` do cabeçalho para que ele entre no menu.

@@ -143,7 +143,7 @@ Formato do arquivo de dados:
 }
 ```
 
-Artigos com dados: `series_temporais` (Séries Temporais).
+Artigos com dados: `series_temporais` (Séries Temporais), `conceitos_ia` (Conceitos de IA).
 
 ---
 
