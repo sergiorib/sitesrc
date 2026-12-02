@@ -87,6 +87,10 @@
           "titulo": "IA",
           "artigos": [
             {
+              "titulo": "Conceitos de IA",
+              "url": "/pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia.html"
+            },
+            {
               "titulo": "Agentes",
               "url": "/spa/artigos/agentes"
             },
