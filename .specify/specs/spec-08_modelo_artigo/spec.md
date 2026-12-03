@@ -146,7 +146,7 @@ Formato do arquivo de dados:
 }
 ```
 
-Artigos com dados: `series_temporais` (Séries Temporais), `conceitos_ia` (Conceitos de IA).
+Artigos com dados: `series_temporais` (Séries Temporais), `conceitos_ia` (Conceitos de IA), `sql_overview` (Visão geral de SQL).
 
 ---
 

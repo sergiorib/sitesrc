@@ -1,0 +1,860 @@
+{
+  "id": "artigos-sql-overview",
+  "titulo": "Visão geral de SQL",
+  "secoes": [
+    {
+      "ancora": "conceito",
+      "titulo": "Conceito",
+      "blocos": [
+        {
+          "tipo": "introducao",
+          "texto": "SQL (Structured Query Language) é uma linguagem de consulta estruturada utilizada para definir, consultar, manipular e gerenciar dados armazenados em bancos de dados relacionais."
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Existem subdivisões dentro da linguagem SQL de acordo com a finalidade dos comandos",
+          "itens": [
+            {
+              "titulo": "1. DDL (Data Definition Language)",
+              "texto": "Linguagem de Definição de Dados, utilizada para criar, alterar e excluir estruturas de bancos de dados, como tabelas e índices. Exemplos: CREATE, ALTER, DROP e TRUNCATE."
+            },
+            {
+              "titulo": "2. DML (Data Manipulation Language)",
+              "texto": "Linguagem de Manipulação de Dados, utilizada para inserir, atualizar e excluir registros de tabelas. Exemplos: INSERT, UPDATE e DELETE."
+            },
+            {
+              "titulo": "3. DQL (Data Query Language)",
+              "texto": "Linguagem de Consulta de Dados, utilizada para recuperar informações armazenadas em bancos de dados. Exemplo: SELECT."
+            },
+            {
+              "titulo": "4. DCL (Data Control Language)",
+              "texto": "Linguagem de Controle de Dados, utilizada para gerenciar permissões e privilégios de acesso aos objetos do banco de dados. Exemplos: GRANT e REVOKE."
+            },
+            {
+              "titulo": "5. TCL (Transaction Control Language)",
+              "texto": "Linguagem de Controle de Transações, utilizada para gerenciar transações e garantir a consistência das operações realizadas no banco de dados. Exemplos: COMMIT, ROLLBACK e SAVEPOINT."
+            }
+          ],
+          "colunas": {
+            "768": 2,
+            "1280": 3,
+            "base": 1
+          }
+        },
+        {
+          "tipo": "nota",
+          "texto": "Observação: DQL é frequentemente apresentada como uma categoria separada para consultas, mas alguns materiais a consideram parte da DML. A classificação pode variar conforme o sistema gerenciador de banco de dados e a bibliografia utilizada."
+        }
+      ]
+    },
+    {
+      "ancora": "explicit-joins",
+      "titulo": "Explicit JOINs",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Forma moderna e padronizada de relacionar tabelas em SQL.",
+            "Utiliza a sintaxe JOIN ... ON, separando claramente a lógica de relacionamento dos filtros da consulta, o que melhora a legibilidade e reduz erros."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Sempre que for necessário combinar dados de múltiplas tabelas."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Uso de múltiplas tabelas no FROM com condições no WHERE."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "SELECT * FROM pedidos p LEFT JOIN clientes c ON p.cliente_id = c.id;"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações (ANSI-92)",
+          "itens": [
+            {
+              "titulo": "1. INNER JOIN",
+              "texto": "Retorna apenas correspondências."
+            },
+            {
+              "titulo": "2. LEFT JOIN",
+              "texto": "Mantém todos da esquerda."
+            },
+            {
+              "titulo": "3. RIGHT JOIN",
+              "texto": "Mantém todos da direita."
+            },
+            {
+              "titulo": "4. FULL JOIN",
+              "texto": "Mantém todos de ambas."
+            }
+          ],
+          "colunas": {
+            "768": 2,
+            "1280": 4,
+            "base": 1
+          }
+        }
+      ]
+    },
+    {
+      "ancora": "ctes-with",
+      "titulo": "CTEs (WITH)",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Permitem criar consultas temporárias nomeadas que tornam queries complexas mais organizadas, legíveis e reutilizáveis dentro de uma mesma execução."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Quando há múltiplas etapas de transformação ou lógica complexa."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Subqueries aninhadas difíceis de manter."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "WITH vendas AS (SELECT * FROM pedidos) SELECT * FROM vendas;"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. CTE simples",
+              "texto": "Uma única definição."
+            },
+            {
+              "titulo": "2. CTEs encadeadas",
+              "texto": "Várias dependentes."
+            },
+            {
+              "titulo": "3. CTE recursiva",
+              "texto": "Permite loops."
+            }
+          ],
+          "colunas": {
+            "768": 2,
+            "1280": 3,
+            "base": 1
+          }
+        }
+      ]
+    },
+    {
+      "ancora": "window-functions",
+      "titulo": "Window Functions",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Executam cálculos sobre um conjunto de linhas relacionadas à linha atual, sem agrupar os dados. Muito utilizadas em análises avançadas."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Rankings, análises temporais, acumulados."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Self joins complexos e pouco performáticos."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "ROW_NUMBER() OVER (PARTITION BY cliente ORDER BY data DESC)"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. Ranking",
+              "texto": "ROW_NUMBER, RANK."
+            },
+            {
+              "titulo": "2. Navegação",
+              "texto": "LAG, LEAD."
+            },
+            {
+              "titulo": "3. Agregação",
+              "texto": "SUM OVER."
+            }
+          ],
+          "colunas": {
+            "768": 2,
+            "1280": 3,
+            "base": 1
+          }
+        }
+      ]
+    },
+    {
+      "ancora": "recursive-ctes",
+      "titulo": "Recursive CTEs",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Permitem executar consultas recursivas, úteis para estruturas hierárquicas como organogramas ou árvores de categorias.",
+            "No SQL Server, a palavra RECURSIVE é omitida: basta WITH."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Dados hierárquicos ou sequenciais."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Lógica recursiva fora do banco."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "WITH RECURSIVE t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 10) SELECT * FROM t;"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. Anchor",
+              "texto": "Ponto inicial."
+            },
+            {
+              "titulo": "2. Recursive part",
+              "texto": "Parte iterativa, repetida até a condição de parada."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "window-frames",
+      "titulo": "Window Frames",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Define o subconjunto de linhas dentro da janela que será usado no cálculo."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Acumulados e médias móveis."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Subqueries e joins complexos."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "SUM(valor) OVER (ORDER BY data ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. ROWS",
+              "texto": "Baseado em número de linhas."
+            },
+            {
+              "titulo": "2. RANGE",
+              "texto": "Baseado em valor."
+            },
+            {
+              "titulo": "3. GROUPS",
+              "texto": "Baseado em grupos de valores iguais (PostgreSQL, SQLite, DuckDB)."
+            }
+          ],
+          "colunas": {
+            "768": 2,
+            "1280": 3,
+            "base": 1
+          }
+        }
+      ]
+    },
+    {
+      "ancora": "filter-clause",
+      "titulo": "FILTER Clause",
+      "menu": "FILTER",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Permite aplicar filtros diretamente dentro de funções de agregação, simplificando consultas com múltiplas métricas.",
+            "Disponível em: PostgreSQL, SQLite e DuckDB."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Quando precisar de várias métricas condicionais."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Uso de CASE WHEN dentro da agregação."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "SUM(valor) FILTER (WHERE status = 'pago')"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. Contagem condicional",
+              "texto": "COUNT(*) FILTER (WHERE …)."
+            },
+            {
+              "titulo": "2. Soma e média condicionais",
+              "texto": "SUM e AVG com FILTER (WHERE …)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "lateral-joins",
+      "titulo": "Lateral Joins",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Permitem que uma subquery dependa de cada linha da tabela principal.",
+            "Disponível em: PostgreSQL, MySQL 8+ e Oracle (LATERAL); SQL Server e Oracle (APPLY)."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Top N por grupo, cálculos dinâmicos."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Subqueries correlacionadas."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "SELECT * FROM clientes c CROSS JOIN LATERAL (SELECT * FROM pedidos p WHERE p.cliente_id = c.id ORDER BY p.data DESC LIMIT 1) ultimo;",
+            "SELECT * FROM clientes c CROSS APPLY (SELECT TOP 1 * FROM pedidos p WHERE p.cliente_id = c.id ORDER BY p.data DESC) ultimo;"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. JOIN LATERAL",
+              "texto": "Forma padrão (CROSS JOIN LATERAL ou LEFT JOIN LATERAL … ON true)."
+            },
+            {
+              "titulo": "2. CROSS APPLY",
+              "texto": "Equivalente ao inner, no SQL Server."
+            },
+            {
+              "titulo": "3. OUTER APPLY",
+              "texto": "Equivalente ao left, no SQL Server."
+            }
+          ],
+          "colunas": {
+            "768": 2,
+            "1280": 3,
+            "base": 1
+          }
+        }
+      ]
+    },
+    {
+      "ancora": "string-aggregation",
+      "titulo": "String Aggregation",
+      "menu": "STRING_AGG",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Concatena múltiplas linhas em uma única string, geralmente por grupo."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Gerar listas agregadas."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "FOR XML PATH (SQL Server)."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "STRING_AGG(nome, ', ')"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. STRING_AGG",
+              "texto": "PostgreSQL e SQL Server 2017+."
+            },
+            {
+              "titulo": "2. LISTAGG",
+              "texto": "Oracle e Snowflake."
+            },
+            {
+              "titulo": "3. GROUP_CONCAT",
+              "texto": "MySQL e SQLite."
+            }
+          ],
+          "colunas": {
+            "768": 2,
+            "1280": 3,
+            "base": 1
+          }
+        }
+      ]
+    },
+    {
+      "ancora": "json-parsing",
+      "titulo": "JSON Parsing",
+      "menu": "JSON",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Permite manipular dados JSON diretamente no banco."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "APIs e dados semi-estruturados."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Parsing fora do banco."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "SELECT dados->>'nome' FROM tabela;"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. Operador ->",
+              "texto": "Retorna o valor como JSON (PostgreSQL, MySQL)."
+            },
+            {
+              "titulo": "2. Operador ->>",
+              "texto": "Retorna o valor como texto (PostgreSQL, MySQL)."
+            },
+            {
+              "titulo": "3. Funções JSON_EXTRACT e JSON_VALUE",
+              "texto": "Extraem valores por caminho (MySQL, SQLite, SQL Server, Oracle)."
+            }
+          ],
+          "colunas": {
+            "768": 2,
+            "1280": 3,
+            "base": 1
+          }
+        }
+      ]
+    },
+    {
+      "ancora": "grouping-sets",
+      "titulo": "GROUPING SETS",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Permite múltiplos níveis de agregação em uma única consulta."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Relatórios multidimensionais."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "UNION ALL de várias queries."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "GROUP BY ROLLUP(categoria, produto)"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. GROUPING SETS",
+              "texto": "Combinações de agrupamento escolhidas."
+            },
+            {
+              "titulo": "2. ROLLUP",
+              "texto": "Hierárquico."
+            },
+            {
+              "titulo": "3. CUBE",
+              "texto": "Todas as combinações."
+            }
+          ],
+          "colunas": {
+            "768": 2,
+            "1280": 3,
+            "base": 1
+          }
+        }
+      ]
+    },
+    {
+      "ancora": "merge-upsert",
+      "titulo": "MERGE / UPSERT",
+      "menu": "MERGE",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Permite inserir ou atualizar registros em uma única operação."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "ETL e sincronização de dados."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Lógica separada para INSERT e UPDATE."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "INSERT INTO t VALUES (...) ON CONFLICT (id) DO UPDATE SET ...;"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. MERGE",
+              "texto": "Padrão ANSI."
+            },
+            {
+              "titulo": "2. ON CONFLICT",
+              "texto": "PostgreSQL e SQLite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "qualify",
+      "titulo": "QUALIFY",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Permite filtrar diretamente resultados de window functions.",
+            "Disponível em: Snowflake, BigQuery, DuckDB e Databricks."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Top N por grupo sem subqueries."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Subqueries com WHERE externo."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "SELECT * FROM pedidos QUALIFY ROW_NUMBER() OVER (PARTITION BY cliente ORDER BY data DESC) = 1;"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. Com ROW_NUMBER",
+              "texto": "Exatamente uma linha por grupo."
+            },
+            {
+              "titulo": "2. Com RANK",
+              "texto": "Mantém as linhas empatadas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "asof-join",
+      "titulo": "ASOF JOIN",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Realiza junções baseadas na proximidade temporal.",
+            "Disponível em: DuckDB, ClickHouse e Snowflake (com MATCH_CONDITION)."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Séries temporais e eventos."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Subqueries com MAX(data)."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "SELECT * FROM t1 ASOF JOIN t2 ON t1.data >= t2.data;"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. ASOF JOIN",
+              "texto": "Mantém apenas as linhas com correspondência."
+            },
+            {
+              "titulo": "2. LEFT ASOF JOIN",
+              "texto": "Mantém todas as linhas da esquerda."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "select-exclude",
+      "titulo": "SELECT EXCLUDE",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Permite selecionar todas as colunas exceto algumas.",
+            "Disponível em: DuckDB e Snowflake (no BigQuery, SELECT * EXCEPT)."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Transformações rápidas."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "Listagem manual de colunas."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "SELECT * EXCLUDE (coluna) FROM tabela;"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. EXCLUDE",
+              "texto": "Remove colunas do SELECT *."
+            },
+            {
+              "titulo": "2. REPLACE",
+              "texto": "Substitui o valor de colunas, mantendo o nome."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ancora": "pivot-unpivot",
+      "titulo": "Pivot / Unpivot",
+      "blocos": [
+        {
+          "tipo": "subtema",
+          "titulo": "Visão geral",
+          "paragrafos": [
+            "Transforma dados entre formato linha e coluna.",
+            "Disponível em: SQL Server, Oracle, Snowflake e DuckDB."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Quando utilizar",
+          "paragrafos": [
+            "Relatórios e dashboards."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Como era antigamente",
+          "paragrafos": [
+            "CASE WHEN + agregações."
+          ]
+        },
+        {
+          "tipo": "subtema",
+          "titulo": "Exemplo",
+          "paragrafos": [
+            "PIVOT (SUM(valor) FOR mes IN ('Jan', 'Fev'))"
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "rotulo": "Variações",
+          "itens": [
+            {
+              "titulo": "1. PIVOT",
+              "texto": "Transforma linhas em colunas."
+            },
+            {
+              "titulo": "2. UNPIVOT",
+              "texto": "Transforma colunas em linhas."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

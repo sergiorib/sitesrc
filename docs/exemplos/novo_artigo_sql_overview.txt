@@ -1,0 +1,382 @@
+Pasta: linguagens/sql/overview
+Slug: sql_overview
+Título: Visão geral de SQL
+Catálogo: Linguagens → SQL → Overview
+
+== Conceito ==
+
+SQL (Structured Query Language) é uma linguagem de consulta estruturada utilizada para definir, consultar, manipular e gerenciar dados armazenados em bancos de dados relacionais.
+
+[cartões]
+Existem subdivisões dentro da linguagem SQL de acordo com a finalidade dos comandos:
+1. DDL (Data Definition Language): Linguagem de Definição de Dados, utilizada para criar, alterar e excluir estruturas de bancos de dados, como tabelas e índices. Exemplos: CREATE, ALTER, DROP e TRUNCATE.
+2. DML (Data Manipulation Language): Linguagem de Manipulação de Dados, utilizada para inserir, atualizar e excluir registros de tabelas. Exemplos: INSERT, UPDATE e DELETE.
+3. DQL (Data Query Language): Linguagem de Consulta de Dados, utilizada para recuperar informações armazenadas em bancos de dados. Exemplo: SELECT.
+4. DCL (Data Control Language): Linguagem de Controle de Dados, utilizada para gerenciar permissões e privilégios de acesso aos objetos do banco de dados. Exemplos: GRANT e REVOKE.
+5. TCL (Transaction Control Language): Linguagem de Controle de Transações, utilizada para gerenciar transações e garantir a consistência das operações realizadas no banco de dados. Exemplos: COMMIT, ROLLBACK e SAVEPOINT.
+
+[nota]
+Observação: DQL é frequentemente apresentada como uma categoria separada para consultas, mas alguns materiais a consideram parte da DML. A classificação pode variar conforme o sistema gerenciador de banco de dados e a bibliografia utilizada.
+
+== Explicit JOINs ==
+
+[subtema]
+Visão geral
+Forma moderna e padronizada de relacionar tabelas em SQL.
+Utiliza a sintaxe JOIN ... ON, separando claramente a lógica de relacionamento dos filtros da consulta, o que melhora a legibilidade e reduz erros.
+
+[subtema]
+Quando utilizar
+Sempre que for necessário combinar dados de múltiplas tabelas.
+
+[subtema]
+Como era antigamente
+Uso de múltiplas tabelas no FROM com condições no WHERE.
+
+[subtema]
+Exemplo
+SELECT * FROM pedidos p LEFT JOIN clientes c ON p.cliente_id = c.id;
+
+[cartões]
+Variações (ANSI-92):
+1. INNER JOIN: retorna apenas correspondências.
+2. LEFT JOIN: mantém todos da esquerda.
+3. RIGHT JOIN: mantém todos da direita.
+4. FULL JOIN: mantém todos de ambas.
+
+== CTEs (WITH) ==
+
+[subtema]
+Visão geral
+Permitem criar consultas temporárias nomeadas que tornam queries complexas mais organizadas, legíveis e reutilizáveis dentro de uma mesma execução.
+
+[subtema]
+Quando utilizar
+Quando há múltiplas etapas de transformação ou lógica complexa.
+
+[subtema]
+Como era antigamente
+Subqueries aninhadas difíceis de manter.
+
+[subtema]
+Exemplo
+WITH vendas AS (SELECT * FROM pedidos) SELECT * FROM vendas;
+
+[cartões]
+Variações:
+1. CTE simples: uma única definição.
+2. CTEs encadeadas: várias dependentes.
+3. CTE recursiva: permite loops.
+
+== Window Functions ==
+
+[subtema]
+Visão geral
+Executam cálculos sobre um conjunto de linhas relacionadas à linha atual, sem agrupar os dados. Muito utilizadas em análises avançadas.
+
+[subtema]
+Quando utilizar
+Rankings, análises temporais, acumulados.
+
+[subtema]
+Como era antigamente
+Self joins complexos e pouco performáticos.
+
+[subtema]
+Exemplo
+ROW_NUMBER() OVER (PARTITION BY cliente ORDER BY data DESC)
+
+[cartões]
+Variações:
+1. Ranking: ROW_NUMBER, RANK.
+2. Navegação: LAG, LEAD.
+3. Agregação: SUM OVER.
+
+== Recursive CTEs ==
+
+[subtema]
+Visão geral
+Permitem executar consultas recursivas, úteis para estruturas hierárquicas como organogramas ou árvores de categorias.
+No SQL Server, a palavra RECURSIVE é omitida: basta WITH.
+
+[subtema]
+Quando utilizar
+Dados hierárquicos ou sequenciais.
+
+[subtema]
+Como era antigamente
+Lógica recursiva fora do banco.
+
+[subtema]
+Exemplo
+WITH RECURSIVE t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 10) SELECT * FROM t;
+
+[cartões]
+Variações:
+1. Anchor: ponto inicial.
+2. Recursive part: parte iterativa, repetida até a condição de parada.
+
+== Window Frames ==
+
+[subtema]
+Visão geral
+Define o subconjunto de linhas dentro da janela que será usado no cálculo.
+
+[subtema]
+Quando utilizar
+Acumulados e médias móveis.
+
+[subtema]
+Como era antigamente
+Subqueries e joins complexos.
+
+[subtema]
+Exemplo
+SUM(valor) OVER (ORDER BY data ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+
+[cartões]
+Variações:
+1. ROWS: baseado em número de linhas.
+2. RANGE: baseado em valor.
+3. GROUPS: baseado em grupos de valores iguais (PostgreSQL, SQLite, DuckDB).
+
+== FILTER Clause | FILTER ==
+
+[subtema]
+Visão geral
+Permite aplicar filtros diretamente dentro de funções de agregação, simplificando consultas com múltiplas métricas.
+Disponível em: PostgreSQL, SQLite e DuckDB.
+
+[subtema]
+Quando utilizar
+Quando precisar de várias métricas condicionais.
+
+[subtema]
+Como era antigamente
+Uso de CASE WHEN dentro da agregação.
+
+[subtema]
+Exemplo
+SUM(valor) FILTER (WHERE status = 'pago')
+
+[cartões]
+Variações:
+1. Contagem condicional: COUNT(*) FILTER (WHERE …).
+2. Soma e média condicionais: SUM e AVG com FILTER (WHERE …).
+
+== Lateral Joins ==
+
+[subtema]
+Visão geral
+Permitem que uma subquery dependa de cada linha da tabela principal.
+Disponível em: PostgreSQL, MySQL 8+ e Oracle (LATERAL); SQL Server e Oracle (APPLY).
+
+[subtema]
+Quando utilizar
+Top N por grupo, cálculos dinâmicos.
+
+[subtema]
+Como era antigamente
+Subqueries correlacionadas.
+
+[subtema]
+Exemplo
+SELECT * FROM clientes c CROSS JOIN LATERAL (SELECT * FROM pedidos p WHERE p.cliente_id = c.id ORDER BY p.data DESC LIMIT 1) ultimo;
+SELECT * FROM clientes c CROSS APPLY (SELECT TOP 1 * FROM pedidos p WHERE p.cliente_id = c.id ORDER BY p.data DESC) ultimo;
+
+[cartões]
+Variações:
+1. JOIN LATERAL: forma padrão (CROSS JOIN LATERAL ou LEFT JOIN LATERAL … ON true).
+2. CROSS APPLY: equivalente ao inner, no SQL Server.
+3. OUTER APPLY: equivalente ao left, no SQL Server.
+
+== String Aggregation | STRING_AGG ==
+
+[subtema]
+Visão geral
+Concatena múltiplas linhas em uma única string, geralmente por grupo.
+
+[subtema]
+Quando utilizar
+Gerar listas agregadas.
+
+[subtema]
+Como era antigamente
+FOR XML PATH (SQL Server).
+
+[subtema]
+Exemplo
+STRING_AGG(nome, ', ')
+
+[cartões]
+Variações:
+1. STRING_AGG: PostgreSQL e SQL Server 2017+.
+2. LISTAGG: Oracle e Snowflake.
+3. GROUP_CONCAT: MySQL e SQLite.
+
+== JSON Parsing | JSON ==
+
+[subtema]
+Visão geral
+Permite manipular dados JSON diretamente no banco.
+
+[subtema]
+Quando utilizar
+APIs e dados semi-estruturados.
+
+[subtema]
+Como era antigamente
+Parsing fora do banco.
+
+[subtema]
+Exemplo
+SELECT dados->>'nome' FROM tabela;
+
+[cartões]
+Variações:
+1. Operador ->: retorna o valor como JSON (PostgreSQL, MySQL).
+2. Operador ->>: retorna o valor como texto (PostgreSQL, MySQL).
+3. Funções JSON_EXTRACT e JSON_VALUE: extraem valores por caminho (MySQL, SQLite, SQL Server, Oracle).
+
+== GROUPING SETS ==
+
+[subtema]
+Visão geral
+Permite múltiplos níveis de agregação em uma única consulta.
+
+[subtema]
+Quando utilizar
+Relatórios multidimensionais.
+
+[subtema]
+Como era antigamente
+UNION ALL de várias queries.
+
+[subtema]
+Exemplo
+GROUP BY ROLLUP(categoria, produto)
+
+[cartões]
+Variações:
+1. GROUPING SETS: combinações de agrupamento escolhidas.
+2. ROLLUP: hierárquico.
+3. CUBE: todas as combinações.
+
+== MERGE / UPSERT | MERGE ==
+
+[subtema]
+Visão geral
+Permite inserir ou atualizar registros em uma única operação.
+
+[subtema]
+Quando utilizar
+ETL e sincronização de dados.
+
+[subtema]
+Como era antigamente
+Lógica separada para INSERT e UPDATE.
+
+[subtema]
+Exemplo
+INSERT INTO t VALUES (...) ON CONFLICT (id) DO UPDATE SET ...;
+
+[cartões]
+Variações:
+1. MERGE: padrão ANSI.
+2. ON CONFLICT: PostgreSQL e SQLite.
+
+== QUALIFY ==
+
+[subtema]
+Visão geral
+Permite filtrar diretamente resultados de window functions.
+Disponível em: Snowflake, BigQuery, DuckDB e Databricks.
+
+[subtema]
+Quando utilizar
+Top N por grupo sem subqueries.
+
+[subtema]
+Como era antigamente
+Subqueries com WHERE externo.
+
+[subtema]
+Exemplo
+SELECT * FROM pedidos QUALIFY ROW_NUMBER() OVER (PARTITION BY cliente ORDER BY data DESC) = 1;
+
+[cartões]
+Variações:
+1. Com ROW_NUMBER: exatamente uma linha por grupo.
+2. Com RANK: mantém as linhas empatadas.
+
+== ASOF JOIN ==
+
+[subtema]
+Visão geral
+Realiza junções baseadas na proximidade temporal.
+Disponível em: DuckDB, ClickHouse e Snowflake (com MATCH_CONDITION).
+
+[subtema]
+Quando utilizar
+Séries temporais e eventos.
+
+[subtema]
+Como era antigamente
+Subqueries com MAX(data).
+
+[subtema]
+Exemplo
+SELECT * FROM t1 ASOF JOIN t2 ON t1.data >= t2.data;
+
+[cartões]
+Variações:
+1. ASOF JOIN: mantém apenas as linhas com correspondência.
+2. LEFT ASOF JOIN: mantém todas as linhas da esquerda.
+
+== SELECT EXCLUDE ==
+
+[subtema]
+Visão geral
+Permite selecionar todas as colunas exceto algumas.
+Disponível em: DuckDB e Snowflake (no BigQuery, SELECT * EXCEPT).
+
+[subtema]
+Quando utilizar
+Transformações rápidas.
+
+[subtema]
+Como era antigamente
+Listagem manual de colunas.
+
+[subtema]
+Exemplo
+SELECT * EXCLUDE (coluna) FROM tabela;
+
+[cartões]
+Variações:
+1. EXCLUDE: remove colunas do SELECT *.
+2. REPLACE: substitui o valor de colunas, mantendo o nome.
+
+== Pivot / Unpivot ==
+
+[subtema]
+Visão geral
+Transforma dados entre formato linha e coluna.
+Disponível em: SQL Server, Oracle, Snowflake e DuckDB.
+
+[subtema]
+Quando utilizar
+Relatórios e dashboards.
+
+[subtema]
+Como era antigamente
+CASE WHEN + agregações.
+
+[subtema]
+Exemplo
+PIVOT (SUM(valor) FOR mes IN ('Jan', 'Fev'))
+
+[cartões]
+Variações:
+1. PIVOT: transforma linhas em colunas.
+2. UNPIVOT: transforma colunas em linhas.
