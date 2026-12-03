@@ -20,7 +20,7 @@ Este documento define de forma unificada a página "Artigos técnicos": o roteam
 
 A página "Artigos técnicos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/artigos`, e mantém o item "Artigos" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/artigos.astro` (fonte única; Princípio II); o diretório da feature `pages/artigos/` guarda apenas os recursos dela.
 
-Cada artigo é uma subpágina aberta pelo roteador SPA dentro de `#page-content-host`. Os artigos já escritos ficam em `pages/artigos/artigos_pages/<area>/<slug>/` e são montados pelo **modelo de artigo** ([spec-08](../spec-08_modelo_artigo/spec.md)) a partir de `pages/artigos/data/artigos/<slug>.json`; subpáginas de artigo ainda em HTML estático (ex.: o glossário) seguem a exceção do Princípio VII. Os artigos são referenciados por caminho absoluto com `/pages/` e `.html` (ex.: `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`), normalizado pelo roteador antes do `fetch`; um artigo pode ter subpáginas no mesmo diretório (ex.: o glossário). Os artigos ainda não escritos mantêm o `url` provisório `/spa/artigos/<slug>` e, até serem criados, a navegação exibe o fallback 404 da SPA.
+Cada artigo é uma subpágina aberta pelo roteador SPA dentro de `#page-content-host`. Os artigos já escritos ficam em `pages/artigos/artigos_pages/<area>/<slug>/` (ou numa pasta explícita, spec-08 §2.1) e são montados pelo **modelo de artigo** ([spec-08](../spec-08_modelo_artigo/spec.md)) a partir de `pages/artigos/data/artigos/<slug>.json`; subpáginas de artigo ainda em HTML estático (ex.: o glossário) seguem a exceção do Princípio VII. Os artigos são referenciados por caminho absoluto com `/pages/` e `.html` (ex.: `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`), normalizado pelo roteador antes do `fetch`; um artigo pode ter subpáginas no mesmo diretório (ex.: o glossário). Os artigos ainda não escritos mantêm o `url` provisório `/spa/artigos/<slug>` e, até serem criados, a navegação exibe o fallback 404 da SPA.
 
 Toda página de artigo (e subpágina de artigo) DEVE (no modelo de artigo, o layout já cumpre estes itens):
 - envolver o conteúdo do `<body>` no contêiner do contrato de fragmento da SPA: `id="page-content"`, `data-page-id`, `data-page-title` e `data-parent-route="/artigos"` (mantém "Artigos" ativo no menu);
@@ -184,7 +184,7 @@ A página não possui textos longos.
 | @dados.colunas   | pages/artigos/data/artigos.json#colunas  | grupos[] (icone, titulo, artigos[] (titulo, url), subgrupos[] (icone, titulo, artigos[])) |
 | @dados.rodape    | pages/artigos/data/artigos.json#rodape   | texto, lema[] |
 
-Catálogo (13 grupos, 4 subgrupos, 43 artigos; todos iniciam recolhidos; `url` de cada artigo = `/spa/artigos/<slug>`, exceto os já escritos — "Séries temporais" → `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`; "Conceitos de IA" → `/pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia.html`):
+Catálogo (13 grupos, 5 subgrupos, 43 artigos; todos iniciam recolhidos; `url` de cada artigo = `/spa/artigos/<slug>`, exceto os já escritos — "Séries temporais" → `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`; "Conceitos de IA" → `/pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia.html`; "Overview" (Linguagens → SQL) → `/pages/artigos/artigos_pages/linguagens/sql/overview/sql_overview.html`):
 
 | Coluna | Grupo (ícone) | Artigos | Subgrupos |
 |---|---|---|---|
@@ -196,7 +196,7 @@ Catálogo (13 grupos, 4 subgrupos, 43 artigos; todos iniciam recolhidos; `url` d
 | esq. | Nuvem (☁) | — | GCP · AWS · AZURE: Armazenamento de dados · Integração e processamento · Data warehouse e análise (cada) |
 | dir. | Conceitos (☧) | Arquitetura medalhão · Big Data · ETL/ELT | — |
 | dir. | Apresentação (▥) | Power BI · Tableau | — |
-| dir. | Linguagens (‹›) | Python · R · SQL | — |
+| dir. | Linguagens (‹›) | Python · R | SQL: Overview |
 | dir. | Databases e formatos de dados (▤) | SQL Server · Oracle · MySQL · PostgreSQL · Parquet · Delta Lake | — |
 | dir. | Plataformas (±) | Databricks | — |
 | dir. | Matemática (∑) | Estatística | — |
@@ -213,7 +213,7 @@ Rodapé: texto "© 2026 — Portfólio de Dados"; lema "ANALISAR", "CONSTRUIR", 
 - **FR-001**: O sistema DEVE fornecer a página `pages/spa/artigos.astro`, com a folha `pages/artigos/assets/css/artigos.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/artigos/data/artigos.json` e o script `pages/artigos/assets/js/artigos.js`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
 - **FR-002**: A página DEVE ser injetada em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página. O elemento raiz DEVE conter `id="page-content"`, `data-page-id="artigos"` e `data-page-title="Artigos técnicos"`.
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
-- **FR-004**: O catálogo exibido DEVE corresponder exatamente a `@dados.colunas` (13 grupos, 4 subgrupos, 43 artigos), na ordem do arquivo; todos os grupos e subgrupos iniciam recolhidos (nenhum declara `aberto`).
+- **FR-004**: O catálogo exibido DEVE corresponder exatamente a `@dados.colunas` (13 grupos, 5 subgrupos, 43 artigos), na ordem do arquivo; todos os grupos e subgrupos iniciam recolhidos (nenhum declara `aberto`).
 - **FR-005**: Abrir e fechar grupos e subgrupos é comportamento nativo do `accordion` (sem JavaScript).
 - **FR-006**: **Seleção de artigos** (`artigos.js`):
   - **FR-006.1**: ao clicar num `link-item`, o script DEVE impedir a navegação imediata, desfazer a seleção anterior (classe `is-selecionado` e marca `link-item-check`), aplicar `is-selecionado` ao item clicado e anexar `<span class="link-item-check">✓</span>`;
@@ -237,7 +237,7 @@ Rodapé: texto "© 2026 — Portfólio de Dados"; lema "ANALISAR", "CONSTRUIR", 
 
 - **SC-001**: A página é injetada em `#page-content-host` em menos de 150ms, sem recarregamento completo.
 - **SC-002**: 100% dos elementos da página exibem a aparência do estilo indicado na seção 4, conforme [estilos.md](../../catalog/estilos.md).
-- **SC-003**: 100% dos 13 grupos, 4 subgrupos e 43 artigos de `@dados.colunas` são exibidos, todos recolhidos por padrão.
+- **SC-003**: 100% dos 13 grupos, 5 subgrupos e 43 artigos de `@dados.colunas` são exibidos, todos recolhidos por padrão.
 - **SC-004**: 100% dos cliques em artigos exibem o estado selecionado e `✓` antes da navegação em 150ms, sem duplicação de listeners após várias navegações SPA.
 - **SC-005**: Em larguras efetivas de 1280, 1366, 1536 e 1920 pixels, com o navegador em 100% de zoom e o sistema operacional em escala de 100%, 125% ou 150%, a página exibe textos e espaçamentos equilibrados, sem rolagem horizontal.
 - **SC-006**: Em celular (largura aproximada de 375 pixels) e tablet (largura aproximada de 768 pixels), a página apresenta layout adaptado e legível, sem rolagem horizontal.

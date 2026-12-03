@@ -6,12 +6,17 @@ A entrada pode vir no próprio chat ou num **arquivo de texto**: se `$ARGUMENTS`
 arquivo, leia o arquivo e use o conteúdo dele como entrada. Modelo completo de arquivo:
 `docs/exemplos/novo_artigo_series_temporais.txt`; guia: `docs/05_passo_a_passo_novo_artigo.md`.
 
-No arquivo, o cabeçalho vem antes da primeira seção, uma informação por linha (`Área:`, `Slug:`, `Título:`,
-`Catálogo:`, `Subpáginas:` — esta no formato `Título → caminho`, uma por linha).
+No arquivo, o cabeçalho vem antes da primeira seção, uma informação por linha (`Área:` ou `Pasta:`, `Slug:`,
+`Título:`, `Catálogo:`, `Subpáginas:` — esta no formato `Título → caminho`, uma por linha).
 
 O usuário informa (em qualquer ordem; peça só o que faltar e não puder ser deduzido):
 
 - **Área** — pasta do assunto em `pages/artigos/artigos_pages/` (ex.: `analise_dados`).
+- **Pasta** (opcional; substitui a Área) — caminho completo da pasta do artigo dentro de
+  `pages/artigos/artigos_pages/`, com um ou mais níveis separados por `/` (ex.: `programacao/sql/overview`).
+  Use quando a pasta final não tiver o nome do slug. Com `Pasta:`, a página fica em `<Pasta>/<slug>.astro`;
+  sem ela, em `<Área>/<slug>/<slug>.astro`. Normalize como a área (minúsculas, sem acentos, `_`; aceite `\`
+  como separador e remova barras no início e no fim). Se vierem `Área:` e `Pasta:`, vale a `Pasta:`.
 - **Slug** — identificador do artigo: minúsculas, sem acentos, palavras separadas por `_` (ex.: `kpis`). Se faltar, derive do título.
 - **Título** — título exibido no cabeçalho do artigo e nos breadcrumbs.
 - **Catálogo** — grupo (e subgrupo, se houver) da página Artigos e o título do item no catálogo.
@@ -50,12 +55,17 @@ Exemplo:
      valem para o trecho seguinte (até a próxima linha em branco); `[colunas]` vale para as duas listas
      seguintes, lado a lado; `[etapas]` (itens "N. Título" + descrição na linha de baixo) e `[referências]`
      (referências separadas por linha em branco) vão até a próxima marcação ou o fim da seção. Siga sempre a
-     marcação. Uma linha terminada em ":" logo antes dos itens é o `rotulo` (sem os dois-pontos).
+     marcação.
+   - `[subtema]` → bloco `subtema`: a 1ª linha não vazia depois da marcação é o `titulo`; as linhas seguintes,
+     até a próxima marcação (inclusive outro `[subtema]`) ou o fim da seção, são os `paragrafos` — cada linha
+     de texto é um parágrafo, e linhas em branco são ignoradas. O subtema só tem título e parágrafos: outra
+     marcação encerra o subtema. Ex.: `{ "tipo": "subtema", "titulo": "…", "paragrafos": ["…", "…"] }`. Uma linha terminada em ":" logo antes dos itens é o `rotulo` (sem os dois-pontos).
    Em caso de dúvida real sobre a forma de um trecho, pergunte antes de criar os arquivos.
 3. Crie `pages/artigos/data/artigos/<slug>.json` no formato da spec-08 §6:
    `id` = `artigos-<slug com hífens>`; `ancora` de cada seção = título em minúsculas, sem acentos, com hífens;
    `menu` só quando diferente do título; `paginas` só se houver subpáginas.
-4. Crie `pages/artigos/artigos_pages/<area>/<slug>/<slug>.astro`, idêntico ao de Séries Temporais exceto
+4. Crie a página em `pages/artigos/artigos_pages/<pasta>/<slug>.astro`, onde `<pasta>` = `Pasta:` informada ou
+   `<area>/<slug>` (spec-08 §2.1). O arquivo é idêntico ao de Séries Temporais exceto
    pelo comentário e pelo nome do JSON:
    ```astro
    ---
@@ -65,11 +75,12 @@ Exemplo:
    ---
    <ArtigoLayout artigo={artigo} />
    ```
-   (Ajuste a quantidade de `../` se a área tiver subpastas.)
+   O exemplo vale para `<pasta>` com 2 níveis (`<area>/<slug>`). A quantidade de `../` é o número de níveis
+   de `<pasta>` + 1 (ex.: `programacao/sql/overview` → `../../../../_ArtigoLayout.astro`).
    Se os arquivos do artigo já existirem (ex.: refazer um artigo), mostre ao usuário o que muda e peça
    confirmação antes de sobrescrever.
 5. Em `pages/artigos/data/artigos.json`, localize o item do catálogo no grupo indicado e troque o `url` para
-   `/pages/artigos/artigos_pages/<area>/<slug>/<slug>.html`. Se o item não existir, crie-o no fim do grupo e
+   `/pages/artigos/artigos_pages/<pasta>/<slug>.html`. Se o item não existir, crie-o no fim do grupo e
    avise o usuário. Não altere outros itens.
 6. Atualize as specs (Spec antes do código já está satisfeita pelo modelo; aqui só o registro):
    - spec-08 §6, linha "Artigos com dados": acrescente `<slug>` (<Título>);

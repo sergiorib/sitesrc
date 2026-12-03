@@ -228,6 +228,11 @@ estilos:
     > subsection-title: margin: 0 0 --space-sm 0; padding-bottom: 0;
                         font-family: --fonte-artigo; font-size: --fs-sm;
                         letter-spacing: 0.08em; color: --cor-cerulea
+  subtema:                                  (subdivisão de uma seção do artigo: título + parágrafos)
+    > subsection-title: margin: 0 0 --space-sm 0; padding-bottom: 0;
+                        font-family: --fonte-artigo; font-size: --fs-lg;
+                        text-transform: none; letter-spacing: normal
+                        (negrito da base; um passo acima do texto `paragraph:artigo` (--fs-md); cor herdada do texto)
   (`>`: só o título do próprio elemento; sub-seções aninhadas mantêm o seu)
 
 ### container

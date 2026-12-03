@@ -215,10 +215,18 @@
             {
               "titulo": "R",
               "url": "/spa/artigos/r"
-            },
+            }
+          ],
+          "subgrupos": [
             {
+              "icone": "›",
               "titulo": "SQL",
-              "url": "/spa/artigos/sql"
+              "artigos": [
+                {
+                  "titulo": "Overview",
+                  "url": "/pages/artigos/artigos_pages/linguagens/sql/overview/sql_overview.html"
+                }
+              ]
             }
           ]
         },

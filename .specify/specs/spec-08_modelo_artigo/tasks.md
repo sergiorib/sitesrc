@@ -28,3 +28,13 @@
 - [X] T017 `npm run build` e validação na SPA (375 / painel / 1440px) — registro em `migracao.md` §5
 - [X] T018 Aprovação final do responsável (2026-11-27)
 - [ ] T019 PR da branch `feat/modelo-artigo` (a cargo do responsável)
+
+## Fase 6 — Bloco `subtema` (branch `feat/artigo-sql`)
+- [X] T020 Estilo `subsection:subtema` (equivale a `subsection`: só estilo novo) — `.specify/catalog/estilos.md`, `.specify/catalog/elementos.md`
+- [X] T021 Bloco `subtema` na tabela 4.1 — `.specify/specs/spec-08_modelo_artigo/spec.md`
+- [X] T022 Bloco e CSS — `pages/artigos/_ArtigoBloco.astro`, `pages/artigos/assets/css/artigo.css`
+- [X] T023 Marcação `[subtema]` no comando e no guia — `.claude/commands/novo-artigo.md`, `docs/05_passo_a_passo_novo_artigo.md`
+
+## Fase 7 — Pasta explícita do artigo (branch `feat/artigo-sql`)
+- [X] T024 Pasta explícita opcional (§2.1, FR-002, FR-010) — `.specify/specs/spec-08_modelo_artigo/spec.md`, `.specify/specs/spec-06_artigos/spec.md`
+- [X] T025 Campo `Pasta:` no comando e no guia — `.claude/commands/novo-artigo.md`, `docs/05_passo_a_passo_novo_artigo.md`

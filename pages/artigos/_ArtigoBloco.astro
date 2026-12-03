@@ -11,7 +11,7 @@ import Timeline from '../spa/components/elementos/Timeline.astro';
 import LinkItem from '../spa/components/elementos/LinkItem.astro';
 
 const { bloco, secao } = Astro.props;
-const TIPOS = ['introducao', 'paragrafo', 'nota', 'lista', 'cartoes', 'colunas', 'etapas', 'referencias'];
+const TIPOS = ['introducao', 'paragrafo', 'nota', 'lista', 'cartoes', 'subtema', 'colunas', 'etapas', 'referencias'];
 if (!TIPOS.includes(bloco.tipo)) {
   throw new Error(`[modelo de artigo] bloco com tipo desconhecido "${bloco.tipo}" na seção "${secao}". Tipos: ${TIPOS.join(', ')}.`);
 }
@@ -52,6 +52,12 @@ const colunas = bloco.colunas ?? COLUNAS_PADRAO;
           </Card>
         ))}
       </Grid>
+)}
+
+{bloco.tipo === 'subtema' && (
+  <Subsection estilo="subtema" nivel={3} titulo={bloco.titulo}>
+    {(bloco.paragrafos ?? []).map((texto) => <Paragraph estilo="artigo">{texto}</Paragraph>)}
+  </Subsection>
 )}
 
 {bloco.tipo === 'colunas' && (
