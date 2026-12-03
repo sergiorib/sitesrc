@@ -47,6 +47,7 @@ Subpáginas: Glossário → /pages/artigos/artigos_pages/analise_dados/series_te
 | `Área` | pasta do assunto em `pages/artigos/artigos_pages/`; se não existir, é criada |
 | `Slug` | identificador do artigo: minúsculas, sem acentos, com `_`. Opcional: se faltar, é derivado do título |
 | `Área` + `Slug` | definem o local da página principal: `pages/artigos/artigos_pages/<Área>/<Slug>/<Slug>.astro` (endereço `/pages/artigos/artigos_pages/<Área>/<Slug>/<Slug>.html`) e dos dados `pages/artigos/data/artigos/<Slug>.json`. As subpáginas ficam na mesma pasta. No exemplo: `analise_dados/series_temporais/series_temporais.astro` |
+| `Pasta` | opcional; substitui a `Área` quando a pasta final do artigo não deve ter o nome do slug. É o caminho completo dentro de `pages/artigos/artigos_pages/`, com quantos níveis precisar. Ex.: `Pasta: programacao/sql/overview` + `Slug: sql_overview` → `programacao/sql/overview/sql_overview.astro` (endereço `/pages/artigos/artigos_pages/programacao/sql/overview/sql_overview.html`); os dados continuam em `data/artigos/sql_overview.json` |
 | `Título` | aparece no cabeçalho do artigo e nos breadcrumbs |
 | `Catálogo` | grupo (e subgrupo, se houver) → título do item na página Artigos |
 | `Subpáginas` | opcional; `Título → caminho`, uma por linha; entram no fim do menu do artigo |

@@ -43,6 +43,8 @@ pages/artigos/
 
 `<area>` é a pasta do assunto (ex.: `analise_dados`) e `<slug>` o identificador do artigo em minúsculas, sem acentos, com `_` (ex.: `series_temporais`).
 
+**Pasta explícita (opcional):** em vez de `<area>/<slug>/`, o autor pode informar a pasta completa do artigo dentro de `artigos_pages/`, com qualquer número de níveis e nome final diferente do slug (ex.: pasta `programacao/sql/overview` e slug `sql_overview` → `artigos_pages/programacao/sql/overview/sql_overview.astro`, endereço `/pages/artigos/artigos_pages/programacao/sql/overview/sql_overview.html`). Os dados continuam em `data/artigos/<slug>.json`; o slug segue único entre os artigos. Sem pasta explícita, vale `<area>/<slug>/`.
+
 ---
 
 ## 3. User Scenarios & Testing *(mandatory)*
@@ -153,7 +155,7 @@ Artigos com dados: `series_temporais` (Séries Temporais), `conceitos_ia` (Conce
 ### 7.1 Functional Requirements
 
 - **FR-001**: O modelo DEVE ser o componente `pages/artigos/_ArtigoLayout.astro`, que recebe os dados de um artigo e monta a seção 4 só com componentes de `pages/spa/components/elementos/`, importando `scale.css`, `tokens.css` e `pages/artigos/assets/css/artigo.css`.
-- **FR-002**: Cada artigo DEVE ser a página `pages/artigos/artigos_pages/<area>/<slug>/<slug>.astro`, cujo único conteúdo é importar os dados `pages/artigos/data/artigos/<slug>.json` e renderizar o modelo com eles.
+- **FR-002**: Cada artigo DEVE ser a página `pages/artigos/artigos_pages/<pasta>/<slug>.astro` (`<pasta>` = pasta explícita ou `<area>/<slug>`, §2.1), cujo único conteúdo é importar os dados `pages/artigos/data/artigos/<slug>.json` e renderizar o modelo com eles.
 - **FR-003**: O elemento raiz DEVE seguir o contrato de fragmento da SPA: `id="page-content"`, `data-page-id` = `id` dos dados, `data-page-title` = `titulo`, `data-parent-route="/artigos"` e `data-breadcrumbs` com "Artigos" (`/spa/artigos/`).
 - **FR-004**: `artigo.css` DEVE conter só os elementos e estilos usados na seção 4 (R-S02), gerados de [estilos.md](../../catalog/estilos.md).
 - **FR-005**: **Menu do artigo** (`artigo.js`):
@@ -165,7 +167,7 @@ Artigos com dados: `series_temporais` (Séries Temporais), `conceitos_ia` (Conce
 - **FR-007**: Links externos (http/https) DEVEM abrir em nova aba com `rel="noopener noreferrer"`; links internos são absolutos e abertos pelo roteador SPA.
 - **FR-008**: O cabeçalho fixo DEVE ficar colado no topo de `#page-content-host` (o host zera o próprio `padding-top` para páginas com `page-header`, spec-01).
 - **FR-009**: Textos e espaçamentos DEVEM usar a escala fluida (`scale.css`) e respeitar o tamanho de fonte do navegador, sem rolagem horizontal em 375, 768, 1024 e 1440px.
-- **FR-010**: O comando `/novo-artigo` DEVE, a partir de área, slug, título, grupo do catálogo e texto das seções: criar o arquivo de dados e a página do artigo; criar ou atualizar a entrada em `pages/artigos/data/artigos.json`; acrescentar o artigo à lista da seção 6 desta spec e ao catálogo da spec-06; e executar `npm run build`.
+- **FR-010**: O comando `/novo-artigo` DEVE, a partir de área (ou pasta explícita, §2.1), slug, título, grupo do catálogo e texto das seções: criar o arquivo de dados e a página do artigo; criar ou atualizar a entrada em `pages/artigos/data/artigos.json`; acrescentar o artigo à lista da seção 6 desta spec e ao catálogo da spec-06; e executar `npm run build`.
 
 ### 7.2 Key Entities
 
