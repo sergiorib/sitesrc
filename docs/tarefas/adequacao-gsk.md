@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 feita); próxima: spec-02 Sobre.
+**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 e spec-02 feitas); próxima: spec-03 Histórico.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -55,7 +55,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 
 ### 4. Specs (spec.md × código, tasks.md marcado, plan.md válido)
 - [x] spec-01 SPA (moldura) — primeiro, as outras dependem dela
-- [ ] spec-02 Sobre
+- [x] spec-02 Sobre
 - [ ] spec-03 Histórico
 - [ ] spec-04 Formação
 - [ ] spec-05 Portfólio
@@ -201,6 +201,15 @@ Comparação spec × código (`spa.astro`, `default.astro`, `navegacao.json`, `r
 - **Código, só comentários:** `scale.css` (citava const. v1.1.0 e breakpoints 480/1536/1920) e `astro.config.mjs` (citava a "Convenção de Resolução de Assets, item 5", que saiu na 2.1.0).
 - Achado para as próximas specs: o plan.md delas provavelmente tem o mesmo problema (Constitution Check com princípios antigos); usar a spec-01 como modelo.
 
+**2026-12-03 — etapa 4, spec-02 Sobre**
+Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/sobre.astro`, `sobre.css`, `skills.json` e os componentes usados; build conferido em `dist/` (PDF do CV e 16 ícones publicados). **Sem divergência código × spec**: só texto da spec, no padrão da spec-01; nenhum código mudou.
+- **R12:** FR-017 passa a apontar para o spec-01 FR-014 (fica só `data-page-id`/`data-page-title`).
+- **R17:** FR-019 a FR-021 viram um FR-019 que aponta para a const. VI; US3 e SC-006/SC-007 ficam como testes. SC-002 deixa de citar o FR-020.
+- **R9/R18/D3/D4:** §9 sem versão da constituição, sem stack, sem fontes e sem `spa-layout.css`. **R14/R16/D5:** §10 virou "Assets" com ponteiros + a particularidade do CV (em `data/`, importado com `?url`). `@dados.cv` citava o "Princípio II, item 5" (saiu na 2.1.0) → spec-01 FR-013.
+- FR-003 sem a frase sobre os antigos FR-005 a FR-016; status → "Concluída".
+- **plan.md** reescrito no modelo da spec-01. **Histórico:** `research.md`, `data-model.md`, `quickstart.md`, `checklists/requirements.md` (`ui-contracts.md` já estava). **tasks.md:** nota sobre as fases 1-7 e fase da adequação (T023-T027).
+- Achado para a etapa 5: FR-018 e o plan.md citam `docs/99_lista_habilidades.md` como origem do `skills.json`; se o arquivo for removido, ajustar os dois.
+
 ## Pendências fora do escopo (backlog)
 - Acesso direto ou refresh em `/spa/<pagina>/` (fora de `/` e `/spa`) entrega só o fragmento, sem a moldura (spec-01 §3.5)
 - `router.js`: `ROUTE_PARENT_MAP` repete os ids do menu em vez de ler `navegacao.json` (spec-01 FR-009)
@@ -211,4 +220,4 @@ Comparação spec × código (`spa.astro`, `default.astro`, `navegacao.json`, `r
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da spec-01 (`.specify/specs/spec-01_spa/`, `scale.css`, `astro.config.mjs` e este arquivo). Depois, sessão nova → etapa 4, spec-02 Sobre: spec.md × código, tasks.md marcado, plan.md válido; resolver os itens do mapa da etapa 4 (R9, R14, R16-R18, D3-D5) e trocar o FR do elemento raiz por um ponteiro ao spec-01 FR-014.
+Commit da spec-02 (`.specify/specs/spec-02_sobre/` e este arquivo). Depois, sessão nova → etapa 4, spec-03 Histórico: mesmo roteiro da spec-02 (spec.md × código, tasks.md marcado, plan.md no modelo da spec-01; R9, R14, R16-R18, D3-D5; FR do elemento raiz → ponteiro ao spec-01 FR-014). Lembrar o achado da etapa 2: `spec-03_historico/plan.md` cita o título antigo do Princípio IV.
