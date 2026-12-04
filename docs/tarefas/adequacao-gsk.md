@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1 e 2 concluídas; próxima: etapa 3 (catálogo).
+**Status:** etapas 1 e 2 concluídas; etapa 3 em andamento (arquivos de formato feitos; falta o converge).
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -49,7 +49,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] Remover o que é operacional (→ CLAUDE.md) ou detalhe de camada (→ catálogo)
 
 ### 3. Catálogo
-- [ ] `notacao-estrutura.md`, `formato-elementos.md`, `formato-estilos.md`, `plano-migracao.md`
+- [x] `notacao-estrutura.md`, `formato-elementos.md`, `formato-estilos.md`, `plano-migracao.md`
 - [ ] `elementos.md` × componentes em `pages/spa/components/elementos/` (`/speckit-converge`)
 - [ ] `estilos.md` × CSS das páginas e tokens (`/speckit-converge`)
 
@@ -169,6 +169,15 @@ _(registrar aqui cada decisão tomada, com a data)_
 - **R2/R3:** VII e III remetem a R-E02/R-S01/R-S02/R-S03. **R12 (lado const.):** exceção do VII remete ao contrato de fragmento da spec-01 e ao isolamento da spec-06 §2 — o FR "Contrato de fragmento" da spec-01 ainda precisa ser criado (etapa 4). **R4:** const. II já apontava para o VI; sem mudança.
 - Achado para a etapa 4: `spec-03_historico/plan.md` cita o título antigo do IV ("Regras de Workflow, Versionamento e Automação").
 
+**2026-12-03 — etapa 3, arquivos de formato do catálogo**
+- **R11:** critério de equivalência movido do `plano-migracao.md` §3 para `formato-elementos.md` §5 (novo; "Exemplos" virou §6). R-E04 remete a ele; o plano e o CLAUDE.md (linha "Elemento ou estilo novo") apontam para o novo lugar.
+- **D9:** `formato-elementos.md` §4 deixa de listar categorias e aponta para `elementos.md` (dono; hoje 8 categorias, não 9 como dizia o mapa). Resolvida.
+- **R5:** R-S05 e a notação apontam para a const. VI; os valores `@768/@1024/@1280` ficam só como forma de escrever.
+- **D7:** Etapa 2 do plano inventaria a fonte única `pages/spa/<pagina>.astro`. Resolvida.
+- **D8:** §6 do plano vira "cumprido em 2026-11-20, ver §7"; Etapa 8 deixa de citar `elementos-por-pagina.md` e a nota do CLAUDE.md. Referências a `catalogo-elementos.md`/`elementos-por-pagina.md` passam a ter `arquivo/`. Resolvida.
+- **R13 (lado plano):** a pendência do Tailwind aponta para a spec-06 §2, sem repetir a versão.
+- Removida a "Observação para a etapa 4" do fim de `notacao-estrutura.md` (já cumprida na migração).
+
 ## Pendências fora do escopo (backlog)
 - Marcador `[código]` no `/novo-artigo` para exemplos de SQL
 - Menu do artigo ocupa 3 linhas no desktop em artigos com muitas seções
@@ -176,4 +185,4 @@ _(registrar aqui cada decisão tomada, com a data)_
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Sessão nova → etapa 3 (catálogo): resolver D7, D8, D9, R5 (R-S05 aponta para const. VI), R11 (mover o §3 do `plano-migracao.md` para `formato-elementos.md`), R13 (lado plano) e as referências quebradas de `plano-migracao.md`; depois `/speckit-converge` de `elementos.md` e `estilos.md`. Commit da etapa 2 (constituição + este arquivo) antes.
+Commit da parte 1 da etapa 3 (arquivos de formato do catálogo + este arquivo + linha do CLAUDE.md). Depois, sessão nova → etapa 3, parte 2: `/speckit-converge` de `elementos.md` × `pages/spa/components/elementos/` e de `estilos.md` × CSS das páginas e tokens. Atenção à D1: divergências encontradas são apontadas e perguntadas, não corrigidas direto na spec.

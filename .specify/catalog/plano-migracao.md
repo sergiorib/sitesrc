@@ -7,7 +7,8 @@
 ## 1. Regras da migração
 
 - **M-01 — Reusar antes de criar.** Todo item da página é primeiro comparado com o catálogo.
-  Só vira elemento novo quando nenhum elemento existente serve (ver §3).
+  Só vira elemento novo quando nenhum elemento existente serve (critério de equivalência em
+  [formato-elementos.md](formato-elementos.md) §5).
 - **M-02 — O estilo existente prevalece.** Se um item equivale a um elemento existente mas tem
   aparência diferente (cor, fonte, tamanho, espaçamento), a página passa a usar um estilo que
   já existe no catálogo. A aparência antiga é descartada e registrada como "diferença aceita".
@@ -35,8 +36,8 @@
 
 ### Etapa 2 — Inventário
 Levantar, a partir do código (fonte da verdade do que a página faz hoje) e da spec atual:
-- **Árvore da página** com tags e classes atuais, incluindo as duas cópias
-  (`pages/spa/<pagina>.astro` e `pages/<pagina>/<pagina>.astro`) e componentes próprios.
+- **Árvore da página** com tags e classes atuais, a partir da fonte única
+  (`pages/spa/<pagina>.astro`, constituição, Princípio II) e dos componentes próprios.
 - **Ganchos de JS:** classes, ids e `data-*` usados por `assets/js/*.js` e pelo roteador.
 - **Conteúdo:** textos longos, listas e dados embutidos no markup ou nos componentes.
 - **Divergências spec × código** encontradas (pela Regra de Ouro, apontadas, não corrigidas
@@ -47,7 +48,7 @@ Classificar cada item do inventário em uma categoria:
 
 | Cat. | Situação | Ação |
 |---|---|---|
-| **A** | Equivale a um elemento existente (§3) | Reusar; escolher um estilo existente (M-02) |
+| **A** | Equivale a um elemento existente (critério em `formato-elementos.md` §5) | Reusar; escolher um estilo existente (M-02) |
 | **B** | Equivale, mas falta algo pequeno (parte, filho, configuração) | Propor extensão compatível (M-04) |
 | **C** | Sem equivalente | Propor elemento novo, com ficha completa |
 | **D** | É conteúdo ou dado, não elemento | Seção **Textos** ou **Fontes de dados** |
@@ -77,7 +78,7 @@ Reescrever o `spec.md` seguindo o [spec-template](../templates/spec-template.md)
 
 ### Etapa 6 — Implementação
 - Dados em `pages/<pagina>/data/*.json`; textos longos no frontmatter da página.
-- A página (`pages/spa/<pagina>.astro`, fonte única — constituição 2.0.6) montada só com componentes de `pages/spa/components/elementos/`. (As cópias em `pages/<pagina>/<pagina>.astro`, citadas nos registros de migração, foram removidas em 2026-11-30.)
+- A página (`pages/spa/<pagina>.astro`, fonte única) montada só com componentes de `pages/spa/components/elementos/`. (As cópias em `pages/<pagina>/<pagina>.astro`, citadas nos registros de migração, foram removidas em 2026-11-30.)
 - Componentes novos para elementos novos; componentes próprios antigos removidos.
 - CSS da página reescrito a partir de `estilos.md`, só com os elementos e estilos usados.
 - Importar `scale.css` e `tokens.css`.
@@ -95,23 +96,13 @@ Reescrever o `spec.md` seguindo o [spec-template](../templates/spec-template.md)
 
 ### Etapa 8 — Fechamento
 - Registro da página completo e marcado como concluído (§4).
-- `elementos-por-pagina.md` e a nota de transição do CLAUDE.md atualizados.
+- Linha da página acrescentada ao resultado (§7).
 - Commit e PR da branch da página.
 
 ## 3. Critério de equivalência (anti-redundância)
 
-Um item da página **equivale** a um elemento do catálogo quando as três condições valem:
-1. **Mesma função** na página (ex.: título de container, lista vertical, selo de período).
-2. **Mesmo esqueleto HTML**: mesma tag raiz e mesmas partes, aceitando partes opcionais.
-3. **Mesmos tipos de filho** aceitos.
-
-Diferenças apenas de cor, fonte, tamanho, espaçamento, borda ou sombra **não** criam elemento
-novo: são estilo (aplica-se M-02). Diferença de nome também não: `period-badge` e `badge`,
-`card-title` e `header` são o mesmo elemento.
-
-Quando um item atende 1 e 3 mas o esqueleto difere só por uma parte a mais ou a menos,
-é categoria **B** (extensão). Quando a função é outra, é categoria **C**, mesmo que o HTML
-pareça igual.
+Movido para [formato-elementos.md](formato-elementos.md) §5. A categoria **B** (extensão) é o item
+que atende função e filhos mas difere por uma parte a mais ou a menos; **C**, o de função diferente.
 
 ## 4. Registro da migração
 
@@ -139,11 +130,8 @@ Sugestão de ordem (apenas referência):
 | 5 | Portfólio (spec-05) | Mais complexa: JS próprio, cabeçalho fixo e subpáginas |
 
 ## 6. Encerramento (após a última página)
-- Aposentar `catalogo-elementos.md` e `elementos-por-pagina.md` (ou reescrever este último a
-  partir das seções Estrutura).
-- Remover as cláusulas de transição da constituição (Princípio III) e do CLAUDE.md, com o
-  devido incremento de versão.
-- Revisar `estilos.md` em busca de estilos não usados por nenhuma página.
+
+Cumprido em 2026-11-20; o que foi feito está no §7, em "Encerramento".
 
 ## 7. Resultado (2026-11-20)
 
@@ -159,7 +147,7 @@ Sugestão de ordem (apenas referência):
 | 7 | Modelo de artigo (spec-08) + artigo Séries Temporais (2026-11-27) | [migracao.md](../specs/spec-08_modelo_artigo/migracao.md) | `text-list`, `timeline`; estilos do artigo (M-03) |
 
 Encerramento (§6):
-- `catalogo-elementos.md` e `elementos-por-pagina.md` arquivados em `.specify/catalog/arquivo/`.
+- `arquivo/catalogo-elementos.md` e `arquivo/elementos-por-pagina.md` arquivados em `.specify/catalog/arquivo/`.
 - Cláusula de transição removida da constituição (v2.0.1) e do CLAUDE.md; exceção registrada para as
   subpáginas de projeto do Portfólio em HTML estático legado.
 - Revisão de estilos: 25 elementos e 37 estilos no catálogo; sem uso em nenhuma página: `header:painel`
@@ -173,6 +161,5 @@ Pendências fora do escopo da migração:
   divisória encostada no subtítulo da Artigos.
 - Conversão das subpáginas de projeto do Portfólio (`pages/portfolio/projetos/`) e das páginas de artigo
   (`pages/artigos/artigos_pages/`) quando forem reescritas; até lá seguem a exceção do Princípio VII
-  (constituição v2.0.2), com contrato de fragmento, `data-breadcrumbs` e estilos/scripts restritos à página.
-  `pagina_teste.html` e `series_temporais_glossario.html` ainda usam Tailwind via CDN (Princípio I), com a
-  versão fixada na URL (`https://cdn.tailwindcss.com/3.4.17`).
+  (constituição), com contrato de fragmento, `data-breadcrumbs` e estilos/scripts restritos à página.
+  O uso de Tailwind via CDN nessas páginas segue as regras da spec-06 §2.

@@ -20,8 +20,8 @@ site inteiro; o CSS de cada página é gerado a partir dela.
   de uma vez no SPA não gera conflito. Substitui a regra R-01 do catálogo antigo.
 - **R-S04 — Só tokens.** Cor, fonte, tamanho, espaçamento e ícones vêm de tokens. Valores
   literais apenas para o que não é escala (`700`, `uppercase`, `0.03em`, `flex`).
-- **R-S05 — Breakpoints fixos.** Blocos responsivos usam apenas os breakpoints do `scale.css`:
-  `@768`, `@1024`, `@1280` (mobile-first, `min-width`).
+- **R-S05 — Breakpoints fixos.** Blocos responsivos usam apenas os breakpoints fixados pela
+  constituição (Princípio VI), escritos `@768`, `@1024`, `@1280` (mobile-first, `min-width`).
 - **R-S06 — Configurações da página viram variáveis CSS.** Uma configuração `{chave: …}` da página
   é passada ao HTML como variáveis inline `--<chave>` e `--<chave>-<bp>`; a ficha de estilo do
   elemento lê essas variáveis. Ex.: `{colunas: 1 → 2 @768 → 3 @1280}` →

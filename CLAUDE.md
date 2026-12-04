@@ -26,7 +26,7 @@ Correspondência com o código:
 - Fontes de dados → `pages/<pagina>/data/*.json`.
 
 A moldura da SPA (spec-01), todas as páginas (spec-02 a spec-07) e o **modelo de artigo** (spec-08: `pages/artigos/_ArtigoLayout.astro` + dados em `pages/artigos/data/artigos/<slug>.json`) usam o modelo em camadas. Artigos novos são criados com o comando `/novo-artigo`. Os elementos da moldura têm nomes próprios e seus ids são ganchos estáveis do JS de navegação (spec-01 FR-003). Exceção: as subpáginas de projeto do Portfólio (`pages/portfolio/projetos/`) e as subpáginas de artigo ainda em HTML (ex.: glossários em `pages/artigos/artigos_pages/`) são HTML estático legado e só adotam o modelo quando forem reescritas (Princípio VII); mesmo assim seguem o contrato de fragmento da SPA e têm estilos/scripts restritos à própria página (ver spec-06 §2). Documentos do modelo anterior ficam em `.specify/catalog/arquivo/` (só histórico).
-- **Elemento ou estilo novo:** compare primeiro com o catálogo pelo critério de equivalência de `.specify/catalog/plano-migracao.md` (§3); só crie quando nenhum existente servir.
+- **Elemento ou estilo novo:** compare primeiro com o catálogo pelo critério de equivalência de `.specify/catalog/formato-elementos.md` (§5); só crie quando nenhum existente servir.
 
 ## Stack e Regras Arquiteturais
 - **Framework:** Astro (arquitetura SPA, componentes `.astro`, estilos isolados `.css`, scripts modulares `.js`). `pages/` é o diretório de roteamento: auxiliares que não são páginas têm nome iniciado por `_` (ex.: `_config.js`).
