@@ -25,7 +25,7 @@
   </style>
 </head>
 <body>
-<div id="page-content" class="page-content-wrapper st-glossario" data-page-id="artigos-inteligencia-artificial-glossario" data-page-title="Glossário de Inteligência Artificial" data-parent-route="/artigos">
+<div id="page-content" class="page-content-wrapper st-glossario" data-page-id="artigos-inteligencia-artificial-glossario" data-page-title="Glossário de Inteligência Artificial" data-parent-route="/artigos" data-breadcrumbs='[{"rotulo": "Artigos", "url": "/spa/artigos/"}, {"rotulo": "Conceitos de IA", "url": "/pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia.html"}]'>
 <script>
 (function(){var config={important:'.st-glossario',corePlugins:{preflight:false},theme:{extend:{colors:{'punch-red':'var(--punch-red)','honeydew':'var(--honeydew)','frosted-blue':'var(--frosted-blue)','cerulean':'var(--cerulean)','oxford-navy':'var(--oxford-navy)'},fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','monospace']}}}};if(window.tailwind){setTimeout(function(){window.tailwind.config=config},0);return}var cdn=document.createElement('script');cdn.src='https://cdn.tailwindcss.com/3.4.17';cdn.onload=function(){window.tailwind.config=config};document.head.appendChild(cdn)})();
 </script>
@@ -194,6 +194,9 @@ const categoryStyles={
 "Processamento de Linguagem":"bg-honeydew text-oxford-navy border-oxford-navy/30"
 };
 const container=document.getElementById('glossary-container'),nav=document.getElementById('alphabet-nav'),search=document.getElementById('search-input'),clear=document.getElementById('clear-search'),filter=document.getElementById('category-filter'),status=document.getElementById('results-status'),reset=document.getElementById('reset-filters-btn'),empty=document.getElementById('empty-state'),topBtn=document.getElementById('back-to-top');
+// Na SPA quem rola é o #page-content-host; no acesso direto, a janela (spec-06 §2)
+const pageRoot=document.querySelector('.st-glossario'),scrollHost=document.getElementById('page-content-host'),scroller=scrollHost||window;
+const scrollTop=()=>scrollHost?scrollHost.scrollTop:window.scrollY,scrollerTop=()=>scrollHost?scrollHost.getBoundingClientRect().top:0;
 document.getElementById('total-count').textContent=glossaryData.length;
 [...new Set(glossaryData.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;filter.appendChild(o)});
 const sorted=[...glossaryData].sort((a,b)=>a.term.localeCompare(b.term,'pt-BR',{sensitivity:'base'}));
@@ -215,9 +218,12 @@ function resetAll(){search.value='';filter.value='all';render();search.focus()}
 search.addEventListener('input',render);filter.addEventListener('change',render);
 clear.addEventListener('click',()=>{search.value='';render();search.focus()});
 reset.addEventListener('click',resetAll);document.getElementById('empty-reset-btn').addEventListener('click',resetAll);
-function onScroll(){if(window.scrollY>400){topBtn.classList.remove('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.add('opacity-100','pointer-events-auto','translate-y-0')}else{topBtn.classList.add('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.remove('opacity-100','pointer-events-auto','translate-y-0')}
-let current='';document.querySelectorAll('.letter-anchor').forEach(s=>{if(s.getBoundingClientRect().top<=165)current=s.id.replace('letra-','')});document.querySelectorAll('.alpha-link').forEach(a=>{const active=a.dataset.letter===current;a.classList.toggle('bg-punch-red',active);a.classList.toggle('text-white',active);a.classList.toggle('text-[#111111]',!active)})}
-window.addEventListener('scroll',onScroll,{passive:true});topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));render();
+function onScroll(){
+// Página substituída pela navegação SPA: remove o listener
+if(!pageRoot||!pageRoot.isConnected){scroller.removeEventListener('scroll',onScroll);return}
+if(scrollTop()>400){topBtn.classList.remove('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.add('opacity-100','pointer-events-auto','translate-y-0')}else{topBtn.classList.add('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.remove('opacity-100','pointer-events-auto','translate-y-0')}
+let current='';document.querySelectorAll('.letter-anchor').forEach(s=>{if(s.getBoundingClientRect().top-scrollerTop()<=165)current=s.id.replace('letra-','')});document.querySelectorAll('.alpha-link').forEach(a=>{const active=a.dataset.letter===current;a.classList.toggle('bg-punch-red',active);a.classList.toggle('text-white',active);a.classList.toggle('text-[#111111]',!active)})}
+scroller.addEventListener('scroll',onScroll,{passive:true});topBtn.addEventListener('click',()=>scroller.scrollTo({top:0,behavior:'smooth'}));render();
 })();
 </script>
 </div>

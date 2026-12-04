@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-05 feitas); próxima: spec-06 Artigos.
+**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-06 feitas); próxima: spec-07 Contatos.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -59,7 +59,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] spec-03 Histórico
 - [x] spec-04 Formação
 - [x] spec-05 Portfólio
-- [ ] spec-06 Artigos
+- [x] spec-06 Artigos
 - [ ] spec-07 Contatos
 - [ ] spec-08 Modelo de artigo
 
@@ -238,6 +238,16 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/portf
 - Achado para a etapa spec-06: `spec-06_artigos/plan.md` linha 200 remete ao "R-01" do plano da spec-05, que saiu (resolvido pela spec-01 FR-013). A §2 da spec-06 ainda cita o `ROUTE_PARENT_MAP`.
 - Observação (sem ação): `AES1.html` usa atributos `style` com px, cores fixas e a fonte Inter; é legado (exceção do VII) e só muda quando for reescrita.
 
+**2026-12-04 — etapa 4, spec-06 Artigos**
+Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/artigos.astro`, `artigos.css`, `artigos.json` (13 grupos, 5 subgrupos, 43 artigos, nenhum `aberto`; 3 `url` reais) e `artigos.js` (× FR-006); §2 conferida com os dois glossários. Build conferido (51 páginas).
+- **Divergência (decisão: corrigir o código):** o glossário de IA (criado no `/novo-artigo` do "Conceitos de IA", nunca adaptado como o de Séries temporais na T037/T038) não tinha `data-breadcrumbs` (a trilha mostrava "Artigos pages / Ia / Conceitos") e rolava só pela janela (na SPA o "Voltar ao topo" e a letra ativa não funcionavam; um listener de `scroll` novo a cada visita). Agora segue o padrão do de Séries temporais. Conferido na SPA em 3 revisitas.
+- **Divergência (decisão: mover o arquivo):** o glossário estava em `ia/conceitos/` e o artigo em `ia/conceitos_ia/` (spec-08 §2: mesmo diretório). Virou `ia/conceitos_ia/conceitos_ia_glossario.html`; `url` atualizado em `conceitos_ia.json` e em `docs/exemplos/novo_artigo_ia_conceitos.txt`. A URL antiga deixa de existir.
+- **§2 (dona do isolamento, R12/R13):** item ativo → spec-01 FR-006.3 (sai o `ROUTE_PARENT_MAP`); contêiner e trilha → ponteiro à spec-01 FR-014/FR-008.1; **R21:** local e endereço do artigo → spec-08 §2/§2.1. As regras de isolamento ficam aqui, agora explicitamente para toda subpágina legada (de artigo ou de projeto). Duas regras explicitadas a partir do que o código já fazia (validado na T037/T038): `body:has(> #page-content.<raiz>)` é permitido (só vale no acesso direto) e o script remove o próprio listener de rolagem quando a página sai.
+- §2.1 com os três artigos e os dois glossários; §4 cita a R-N06 (grupo sem artigos).
+- **R12:** FR-002 aponta para o spec-01 FR-014. **R17:** FR-007 a FR-009 viram um FR-007 que aponta para a const. VI. **R9/R18/D3/D4:** §9 sem versão da constituição, sem stack, sem fontes e sem `spa-layout.css`. **R14/R16/D5:** §10 virou "Assets" com ponteiros + a particularidade (sem imagens; `url` absolutos no JSON; script via `?raw`).
+- **plan.md** reescrito no modelo da spec-05 (sai a remissão ao "R-01 da spec-05" e todo o desenho antigo: `.topic-group`, Oswald, 850/540px). Não há `research.md`/`data-model.md`/`quickstart.md`; `ui-contracts.md` já estava marcado; `migracao.md` mantido como registro. **tasks.md:** nota sobre as fases 1-7 e fase da adequação (T043-T050). Status → "Concluída".
+- Achados para a spec-08: o exemplo de pasta explícita da §2.1 usa `programacao/sql/overview`, mas o artigo real está em `linguagens/sql/overview` (sobrou a pasta vazia `programacao/sql`, já no backlog). O `data-page-title` do glossário de IA é "Glossário de Inteligência Artificial" e o de Séries temporais é "Glossário" — avaliar se a spec-08 deve padronizar o título das subpáginas.
+
 ## Pendências fora do escopo (backlog)
 - Acesso direto ou refresh em `/spa/<pagina>/` (fora de `/` e `/spa`) entrega só o fragmento, sem a moldura (spec-01 §3.5)
 - `router.js`: `ROUTE_PARENT_MAP` repete os ids do menu em vez de ler `navegacao.json` (spec-01 FR-009)
@@ -248,4 +258,4 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/portf
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da spec-05 (`.specify/specs/spec-05_portfolio/`, `docs/04_prompt_integracao_paginas_estaticas.md` e este arquivo). Depois, sessão nova → etapa 4, spec-06 Artigos: mesmo roteiro (spec.md × código, tasks.md marcado, plan.md no modelo da spec-05; R9, R14, R16-R18, D3-D5; `ROUTE_PARENT_MAP` → spec-01 FR-006.3). Na spec-06 a §2 é **dona** do isolamento das subpáginas legadas (R12/R13): manter as regras lá, mas tirar o que repete o spec-01 FR-014 (contêiner, `data-breadcrumbs`) e apontar o local do artigo para a spec-08 §2.1 (R21). Corrigir a remissão ao "R-01 da spec-05" no `plan.md` da spec-06.
+Commit da spec-06 (`.specify/specs/spec-06_artigos/`, o glossário movido e corrigido, `pages/artigos/data/artigos/conceitos_ia.json`, `docs/exemplos/novo_artigo_ia_conceitos.txt` e este arquivo). Depois, sessão nova → etapa 4, spec-07 Contatos: mesmo roteiro (spec.md × código, tasks.md marcado, plan.md no modelo da spec-06; R9, R12 no FR do elemento raiz, R14, R16-R18, D3-D5; `ROUTE_PARENT_MAP` → spec-01 FR-006.3).

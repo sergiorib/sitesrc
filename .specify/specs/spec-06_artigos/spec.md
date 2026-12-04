@@ -2,9 +2,9 @@
 
 **Feature Branch**: `06-artigos`
 
-**Created**: 2026-11-04 (Updated: 2026-11-20 — migração para o modelo em camadas)
+**Created**: 2026-11-04 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-12-04 — adequação do GSK, issue #43)
 
-**Status**: Em Execução
+**Status**: Concluída
 
 **Input**: User description: "Página de entrada dos artigos técnicos do portfólio: um catálogo temático em grupos recolhíveis (com subgrupos), em que cada artigo é um link para a página do artigo, integrada à SPA (injetada em '#page-content-host' via History API, sem full reload), com assets isolados por página e caminhos absolutos."
 
@@ -18,16 +18,16 @@ Este documento define de forma unificada a página "Artigos técnicos": o roteam
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Artigos técnicos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/artigos`, e mantém o item "Artigos" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/artigos.astro` (fonte única; Princípio II); o diretório da feature `pages/artigos/` guarda apenas os recursos dela.
+A página "Artigos técnicos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/artigos`, e mantém o item "Artigos" ativo no menu lateral ([spec-01 FR-006.3](../spec-01_spa/spec.md)). A página existe só em `pages/spa/artigos.astro` (fonte única; Princípio II); o diretório da feature `pages/artigos/` guarda apenas os recursos dela.
 
-Cada artigo é uma subpágina aberta pelo roteador SPA dentro de `#page-content-host`. Os artigos já escritos ficam em `pages/artigos/artigos_pages/<area>/<slug>/` (ou numa pasta explícita, spec-08 §2.1) e são montados pelo **modelo de artigo** ([spec-08](../spec-08_modelo_artigo/spec.md)) a partir de `pages/artigos/data/artigos/<slug>.json`; subpáginas de artigo ainda em HTML estático (ex.: o glossário) seguem a exceção do Princípio VII. Os artigos são referenciados por caminho absoluto com `/pages/` e `.html` (ex.: `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`), normalizado pelo roteador antes do `fetch`; um artigo pode ter subpáginas no mesmo diretório (ex.: o glossário). Os artigos ainda não escritos mantêm o `url` provisório `/spa/artigos/<slug>` e, até serem criados, a navegação exibe o fallback 404 da SPA.
+Cada artigo é uma subpágina aberta pelo roteador SPA dentro de `#page-content-host`, montada pelo **modelo de artigo** ([spec-08](../spec-08_modelo_artigo/spec.md)): local do arquivo, endereço (`/pages/…/<slug>.html`, normalizado pelo roteador) e subpáginas do artigo (ex.: o glossário, no mesmo diretório) estão na spec-08 §2 e §2.1. Os artigos ainda não escritos mantêm o `url` provisório `/spa/artigos/<slug>` e, até serem criados, a navegação exibe o fallback 404 da SPA.
 
-Toda página de artigo (e subpágina de artigo) DEVE (no modelo de artigo, o layout já cumpre estes itens):
-- envolver o conteúdo do `<body>` no contêiner do contrato de fragmento da SPA: `id="page-content"`, `data-page-id`, `data-page-title` e `data-parent-route="/artigos"` (mantém "Artigos" ativo no menu);
-- declarar a trilha de breadcrumbs em `data-breadcrumbs` (spec-01 FR-008.1): "Artigos" (`/spa/artigos/`) e, numa subpágina, o artigo pai;
+Toda página e subpágina de artigo cumpre o contrato de fragmento da SPA ([spec-01 FR-014](../spec-01_spa/spec.md)), com `data-parent-route="/artigos"` (mantém "Artigos" ativo no menu) e `data-breadcrumbs` ([spec-01 FR-008.1](../spec-01_spa/spec.md)) com "Artigos" (`/spa/artigos/`) e, numa subpágina, o artigo pai. No modelo de artigo, o layout já cumpre isso (spec-08 FR-003).
+
+**Isolamento das subpáginas em HTML estático legado** (exceção do Princípio VII; esta seção é a dona destas regras, citada pela spec-01 FR-014.3 e pela spec-05 §2.2). Toda subpágina legada — de artigo ou de projeto do Portfólio — DEVE:
 - usar só links internos absolutos;
-- ter estilos restritos à classe raiz da página (nenhum seletor global como `*`, `body`, `header`, `nav`, `p`), pois o roteador copia os `<style>` do `<head>` para o documento da SPA;
-- ter scripts reexecutáveis (encapsulados, sem `const`/`let` no escopo global), que rolem pelo `#page-content-host` quando ele existir (e pela janela no acesso direto) e não alterem a moldura;
+- ter estilos restritos à classe raiz da página (nenhum seletor global como `*`, `body`, `header`, `nav`, `p`), pois o roteador copia os `<style>` do `<head>` para o documento da SPA; a única exceção é `body:has(> #page-content.<raiz>)`, que só vale no acesso direto (na SPA o `#page-content` não é filho do `<body>`);
+- ter scripts reexecutáveis (encapsulados, sem `const`/`let` no escopo global), que rolem pelo `#page-content-host` quando ele existir (e pela janela no acesso direto), removam os próprios listeners de rolagem quando a página sair e não alterem a moldura;
 - se usar Tailwind (CDN), carregá-lo pelo próprio `<body>` (scripts do `<head>` não são executados pelo roteador), com `preflight` desligado e `important` restrito à classe raiz da página, e sempre pela URL com versão fixada — hoje `https://cdn.tailwindcss.com/3.4.17`, nunca `https://cdn.tailwindcss.com` (que redireciona para a versão mais recente e pode mudar a aparência sem alteração no projeto). Todas as páginas usam a mesma versão: na SPA, o primeiro carregamento do Tailwind fica ativo para as páginas seguintes.
 
 ### 2.1 Árvore Hierárquica de Páginas da Artigos
@@ -44,14 +44,21 @@ pages/artigos/
 │       └── artigo.js        (menu do artigo — spec-08 FR-005)
 ├── _ArtigoLayout.astro      (modelo de artigo — spec-08)
 ├── _ArtigoBloco.astro       (blocos do modelo de artigo — spec-08 §4.1)
-├── artigos_pages/
-│   └── analise_dados/series_temporais/
-│       ├── series_temporais.astro           ← artigo "Séries temporais" (modelo de artigo)
-│       └── series_temporais_glossario.html  ← subpágina "Glossário" (HTML estático; exceção do Princípio VII)
+├── artigos_pages/           (artigos escritos; organização na spec-08 §2.1)
+│   ├── analise_dados/series_temporais/
+│   │   ├── series_temporais.astro           ← "Séries temporais" (modelo de artigo)
+│   │   └── series_temporais_glossario.html  ← subpágina "Glossário" (HTML estático legado)
+│   ├── ia/conceitos_ia/
+│   │   ├── conceitos_ia.astro               ← "Conceitos de IA" (modelo de artigo)
+│   │   └── conceitos_ia_glossario.html      ← subpágina "Glossário" (HTML estático legado)
+│   └── linguagens/sql/overview/
+│       └── sql_overview.astro               ← "Overview" de SQL (modelo de artigo; pasta explícita)
 └── data/
-    ├── artigos.json
-    └── artigos/
-        └── series_temporais.json            ← dados do artigo (spec-08 §6)
+    ├── artigos.json                         ← catálogo desta página
+    └── artigos/                             ← dados de cada artigo (spec-08 §6)
+        ├── series_temporais.json
+        ├── conceitos_ia.json
+        └── sql_overview.json
 ```
 
 Recursos compartilhados usados pela página (fora de `pages/artigos/`):
@@ -171,7 +178,7 @@ Como usuário acessando por tablet ou smartphone, desejo que a página se adapte
     [page-footer:ciano] @dados.rodape
 ```
 
-Lista de artigos vazia ou sem subgrupos: o elemento correspondente é omitido.
+Grupo sem artigos (ex.: Nuvem) ou sem subgrupos: o elemento correspondente é omitido (R-N06).
 
 ## 5. Textos
 
@@ -211,7 +218,7 @@ Rodapé: texto "© 2026 — Portfólio de Dados"; lema "ANALISAR", "CONSTRUIR", 
 ### 7.1 Functional Requirements
 
 - **FR-001**: O sistema DEVE fornecer a página `pages/spa/artigos.astro`, com a folha `pages/artigos/assets/css/artigos.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/artigos/data/artigos.json` e o script `pages/artigos/assets/js/artigos.js`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
-- **FR-002**: A página DEVE ser injetada em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página. O elemento raiz DEVE conter `id="page-content"`, `data-page-id="artigos"` e `data-page-title="Artigos técnicos"`.
+- **FR-002**: A página e as páginas de artigo DEVEM ser injetadas em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página, cumprindo o contrato de fragmento ([spec-01 FR-014](../spec-01_spa/spec.md)): a página com `data-page-id="artigos"` e `data-page-title="Artigos técnicos"`; os artigos e suas subpáginas com os valores da seção 2.
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: O catálogo exibido DEVE corresponder exatamente a `@dados.colunas` (13 grupos, 5 subgrupos, 43 artigos), na ordem do arquivo; todos os grupos e subgrupos iniciam recolhidos (nenhum declara `aberto`).
 - **FR-005**: Abrir e fechar grupos e subgrupos é comportamento nativo do `accordion` (sem JavaScript).
@@ -220,9 +227,7 @@ Rodapé: texto "© 2026 — Portfólio de Dados"; lema "ANALISAR", "CONSTRUIR", 
   - **FR-006.2**: após 150ms, o script DEVE navegar para o `href` do item pelo roteador SPA (âncora temporária interceptada pelo listener global), sem recarregar a página; um novo clique antes desse prazo cancela a navegação pendente;
   - **FR-006.3**: o script DEVE ser idempotente entre navegações SPA (marcador `dataset.listenerAttached`), inicializar no carregamento e no evento `spa:page-loaded` (registrado uma única vez) e atuar apenas dentro de `.artigos-page`;
   - **FR-006.4**: o script DEVE ser entregue como `<script is:inline type="module">` dentro de `#page-content` (conteúdo importado via `?raw`), para ser reexecutado pelo roteador a cada injeção, e exportar `GET()` por residir sob `pages/`.
-- **FR-007**: A página DEVE apresentar proporções confortáveis de leitura com o navegador em 100% de zoom, em qualquer escala de exibição do sistema operacional (100%, 125% e 150%).
-- **FR-008**: Os tamanhos de texto e os espaçamentos DEVEM se adaptar à largura disponível pela escala fluida (`scale.css`), respeitando limites mínimos e máximos.
-- **FR-009**: O aumento do tamanho de fonte configurado nas preferências do navegador DEVE ampliar proporcionalmente os textos da página, sem sobreposição ou perda de conteúdo.
+- **FR-007**: A página DEVE cumprir a escala fluida e responsiva da constituição (Princípio VI): zoom e escala do sistema operacional, adaptação à largura e aumento de fonte do navegador. Os testes estão em US4 e em SC-005/SC-006. (Substitui os antigos FR-007 a FR-009.)
 
 ### 7.2 Key Entities
 
@@ -246,16 +251,11 @@ Rodapé: texto "© 2026 — Portfólio de Dados"; lema "ANALISAR", "CONSTRUIR", 
 
 ## 9. Assumptions
 
-- O projeto segue a Constituição v2.0.0: Astro para estruturação estática, CSS3 puro e Vanilla JS.
-- As fontes `Barlow` e `Barlow Condensed` são carregadas do Google Fonts (por `tokens.css` e `spa-layout.css`).
+- Sem premissas próprias de stack, fontes e moldura: constituição (Princípio I), [estilos.md](../../catalog/estilos.md) §1 e [spec-01](../spec-01_spa/spec.md) têm seus próprios donos.
 - Os artigos ainda não escritos são criados com o comando `/novo-artigo` (spec-08 FR-010); até lá, a navegação para eles exibe o fallback 404 da SPA.
+- As subpáginas de artigo em HTML (os glossários) são HTML estático legado (exceção do Princípio VII) e serão convertidas ao modelo quando forem reescritas.
 
----
+## 10. Assets
 
-## 10. Asset Resolution Convention (SPA Pages)
-
-- **Caminhos Absolutos para Assets Estáticos**: ao adicionar imagens ou assets em `pages/artigos/`:
-  1. **NÃO utilize caminhos relativos** (como `./assets/...` ou `../artigos/assets/...`), pois eles falham ao serem resolvidos dinamicamente pelo roteador SPA em rotas aninhadas (ex: `/spa/artigos/`).
-  2. **Utilize SEMPRE o caminho absoluto** (ex: `/pages/artigos/assets/images/<arquivo>`).
-  3. **Garanta que o arquivo exista fisicamente** em `pages/artigos/assets/images/`.
-  4. **Valide a renderização** executando `npm run build` ao finalizar.
+- Caminhos absolutos: constituição, Princípio II. Publicação das imagens no build: spec-01 FR-013.
+- Particularidades da página: não usa imagens (ícones são glifos do campo `icone` de `artigos.json`; `assets/images/` só tem `.gitkeep`); os `url` dos artigos no JSON já têm caminho absoluto; o script da página é importado com `?raw` (FR-006.4).
