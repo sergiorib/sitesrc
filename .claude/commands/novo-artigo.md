@@ -84,7 +84,7 @@ Exemplo:
 7. Rode `npm run build`. Se falhar (ex.: tipo de bloco desconhecido), corrija os dados e rode de novo.
 8. Verifique no navegador (servidor `astro-dev` de `.claude/launch.json`): abra a SPA pela raiz, clique em
    "Artigos" e no item do artigo; confira título, breadcrumbs, menu (clique em 2 itens) e ausência de rolagem
-   horizontal. Pelo acesso direto ao endereço `/pages/….html` o servidor de desenvolvimento responde 404; use a SPA.
+   horizontal. Navegue só pela SPA (ver CLAUDE.md, Ambiente).
 9. Informe ao usuário os arquivos criados/alterados e a forma escolhida para cada trecho que não era óbvio.
    Não faça commit sem pedido.
 

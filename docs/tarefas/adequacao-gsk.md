@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1 a 5 concluídas (etapa 5 sem commit); próxima: etapa 6, CLAUDE.md.
+**Status:** etapas 1 a 6 concluídas (etapa 6 sem commit); próxima: etapa 7, memória.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -71,17 +71,17 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] `docs/04` (D11, R19) e `docs/99`; divergências D1, D12, D13
 
 ### 6. CLAUDE.md (por último)
-- [ ] Remover o que repete a constituição
-- [ ] Manter os ponteiros com a regra de "quando ler"
-- [ ] Acrescentar índice das specs: spec-01 SPA · 02 Sobre · 03 Histórico · 04 Formação · 05 Portfólio · 06 Artigos · 07 Contatos · 08 Modelo de artigo
-- [ ] Acrescentar comandos e ambiente: `npm run build`, `npx astro check`, servidor `astro-dev` (porta 4321, cai para 4322), acesso direto a `/pages/….html` dá 404 no dev (navegar pela SPA)
-- [ ] Acrescentar convenções de git: branch por tarefa (`feat/`, `fix/`, `docs/`, `chore/`), commits em português `tipo(escopo): resumo`, commit só quando pedido, PR para `main`
-- [ ] Acrescentar fluxo de sessão: ler `docs/tarefas/<tarefa>.md` se existir; atualizá-lo ao fim de cada etapa; propor regras novas ao CLAUDE.md
-- [ ] Avaliar `@.specify/memory/constitution.md` (carregar sempre) em vez de só apontar
-- [ ] Absorver as regras de `docs/exemplos/Rotina_Claude_Code.txt` (fluxo de sessão) e então apagar o arquivo
-- [ ] Ao criar a seção de ambiente, avaliar se o "acesso direto a `/pages/….html` dá 404 no dev" sai do passo 8 do `/novo-artigo` (fica o ponteiro) — no `docs/05` §5 fica, por ser guia do autor
-- [ ] Listar os comandos de `.claude/commands/` no índice (agora com `speckit-implement` e `integrar-pagina-estatica`)
-- [ ] Receber o que saiu da const. 2.1.0 (ver Decisões, 2026-12-03): `npm ci` × `npm install` e atualização de Node/npm/dependências no mesmo commit, validada com `npm run build` + `astro preview`; validar imagens com `astro preview` (o dev esconde imagens ausentes do build); git e `gh` para branches, commits e PR
+- [x] Remover o que repete a constituição
+- [x] Manter os ponteiros com a regra de "quando ler"
+- [x] Acrescentar índice das specs: spec-01 SPA · 02 Sobre · 03 Histórico · 04 Formação · 05 Portfólio · 06 Artigos · 07 Contatos · 08 Modelo de artigo
+- [x] Acrescentar comandos e ambiente: `npm run build`, `npx astro check`, servidor `astro-dev` (porta 4321, cai para 4322), acesso direto a `/pages/….html` dá 404 no dev (navegar pela SPA)
+- [x] Acrescentar convenções de git: branch por tarefa (`feat/`, `fix/`, `docs/`, `chore/`), commits em português `tipo(escopo): resumo`, commit só quando pedido, PR para `main`
+- [x] Acrescentar fluxo de sessão: ler `docs/tarefas/<tarefa>.md` se existir; atualizá-lo ao fim de cada etapa; propor regras novas ao CLAUDE.md
+- [x] Avaliar `@.specify/memory/constitution.md` (carregar sempre) em vez de só apontar
+- [x] Absorver as regras de `docs/exemplos/Rotina_Claude_Code.txt` (fluxo de sessão) e então apagar o arquivo
+- [x] Ao criar a seção de ambiente, avaliar se o "acesso direto a `/pages/….html` dá 404 no dev" sai do passo 8 do `/novo-artigo` (fica o ponteiro) — no `docs/05` §5 fica, por ser guia do autor
+- [x] Listar os comandos de `.claude/commands/` no índice (agora com `speckit-implement` e `integrar-pagina-estatica`)
+- [x] Receber o que saiu da const. 2.1.0 (ver Decisões, 2026-12-03): `npm ci` × `npm install` e atualização de Node/npm/dependências no mesmo commit, validada com `npm run build` + `astro preview`; validar imagens com `astro preview` (o dev esconde imagens ausentes do build); git e `gh` para branches, commits e PR
 
 ### 7. Memória
 - [ ] Gravar preferências, aprovadas uma a uma: confirmar entendimento antes de implementar; respostas em português; spec antes do código; commit só quando pedido
@@ -288,6 +288,17 @@ Decisões do responsável (perguntas desta sessão):
 - **Divergência (decisão: corrigir o código):** os dois glossários usavam a mesma classe raiz `st-glossario`; o antigo `docs/04` exigia raiz única. O glossário de IA passou a `art-conceitos-ia-glossario` (estilos, `important` do Tailwind, scripts). A regra "classe raiz única" foi para a spec-06 §2 (dona do isolamento) e o comando aponta para ela; spec-06 tasks T051-T052. Build OK (51 páginas) e SPA conferida: os dois glossários alternados, cada um com as regras do Tailwind só na própria raiz, Voltar/Avançar sem erro.
 - Única mudança de código da etapa: o glossário de IA (acima).
 
+**2026-12-04 — etapa 6, CLAUDE.md**
+Decisões do responsável (perguntas desta sessão):
+- **Constituição:** ponteiro com a regra de quando ler + índice dos princípios I–VII por nome; sem `@` (evita ~4 mil tokens em toda sessão).
+- **Rotina:** dividida. O lado do Claude (ler/atualizar `docs/tarefas/`, planejar antes, subagente, propor regras) virou a seção "Fluxo de sessão" do CLAUDE.md; os hábitos do autor (`/clear`, `/compact`, sessão nova, merge no GitHub) viraram `docs/06_rotina_claude_code.md`. `docs/exemplos/Rotina_Claude_Code.txt` apagado (nunca foi rastreado; a 2ª metade era só o pedido de planejamento).
+- **Passo 8 do `/novo-artigo`:** a explicação do 404 saiu; fica "navegue só pela SPA (ver CLAUDE.md, Ambiente)". `docs/05` §5 mantém a dele.
+Feito:
+- **R1–R10, R14 (lado CLAUDE.md):** saíram a tabela das camadas, a correspondência spec→código, CSS por página, tokens, breakpoints, configurações inline, fonte única, prefixo `_`, stack, exceção do HTML legado e assets absolutos. Ficou a tabela "antes de… leia" (inclui `formato-elementos.md` §5 e spec-06 §2/spec-01 FR-014).
+- **Novas seções:** índice das specs (com o código principal de cada uma), comandos de `.claude/commands/`, Protocolo de execução (5 regras: escuro, spec antes, divergência, nomes, validação), Ambiente (build, `astro check`, `astro-dev` 4321/4322, 404 do acesso direto, `astro-preview` 4330 para imagens, `npm ci` e atualização de Node/npm/dependências num commit só, guia em `docs/02` §2), Git e Fluxo de sessão.
+- O Protocolo foi renumerado (validação 4 → 5): `/integrar-pagina-estatica` e `/speckit-implement` corrigidos; `/speckit-converge` (regra 3) mantém o número.
+- Build OK (51 páginas). Nenhum código mudou.
+
 ## Pendências fora do escopo (backlog)
 - Aplicar o rascunho `docs/99_lista_habilidades.md` (versão 2) ao `pages/sobre/data/skills.json` (spec-02 FR-018)
 - Escrever o artigo "Claude Code" a partir de `docs/rascunhos/artigo_claude_code.txt`
@@ -301,4 +312,4 @@ Decisões do responsável (perguntas desta sessão):
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da etapa 5: `.claude/commands/`, `docs/05`, `docs/99`, `docs/rascunhos/`, remoções de `docs/04` e `docs/prompt.txt`, spec-02, spec-06 (§2 e tasks), o glossário de IA, `temp/roteiro_artigo_ia.md` e este arquivo (`Rotina_Claude_Code.txt` fica fora do commit até a etapa 6). Então, sessão nova → etapa 6, CLAUDE.md.
+Commit da etapa 6: `CLAUDE.md`, `docs/06_rotina_claude_code.md`, `.claude/commands/` (`novo-artigo`, `integrar-pagina-estatica`, `speckit-implement`, `speckit-converge`) e este arquivo. Então, sessão nova → etapa 7, memória (gravar as preferências uma a uma, com aprovação).

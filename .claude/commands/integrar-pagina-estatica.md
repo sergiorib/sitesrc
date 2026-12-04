@@ -102,7 +102,7 @@ globais).
 
 ## Validação (relate cada item)
 
-1. Valide como indica o `CLAUDE.md` (Protocolo de Execução, regra 4).
+1. Valide como indica o `CLAUDE.md` (Protocolo de execução, regra 5).
 2. Na SPA (servidor `astro-dev`, partindo de `/` e navegando pelo menu): item ativo e trilha corretos; cada link entre
    as páginas e cada nível da trilha levam à página certa; Voltar/Avançar restauram conteúdo, menu e trilha; âncoras
    não escondem o título sob o cabeçalho `sticky`; 3 visitas seguidas a cada página sem erro no console e com a mesma
