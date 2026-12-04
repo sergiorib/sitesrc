@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapa 1 concluída; próxima: etapa 2 (constituição).
+**Status:** etapas 1 e 2 concluídas; próxima: etapa 3 (catálogo).
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -45,8 +45,8 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] Registrar abaixo, em "Mapa de redundâncias", a tabela *regra → onde aparece → dono*
 
 ### 2. Constituição
-- [ ] Os princípios refletem o projeto de hoje?
-- [ ] Remover o que é operacional (→ CLAUDE.md) ou detalhe de camada (→ catálogo)
+- [x] Os princípios refletem o projeto de hoje?
+- [x] Remover o que é operacional (→ CLAUDE.md) ou detalhe de camada (→ catálogo)
 
 ### 3. Catálogo
 - [ ] `notacao-estrutura.md`, `formato-elementos.md`, `formato-estilos.md`, `plano-migracao.md`
@@ -77,6 +77,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [ ] Acrescentar convenções de git: branch por tarefa (`feat/`, `fix/`, `docs/`, `chore/`), commits em português `tipo(escopo): resumo`, commit só quando pedido, PR para `main`
 - [ ] Acrescentar fluxo de sessão: ler `docs/tarefas/<tarefa>.md` se existir; atualizá-lo ao fim de cada etapa; propor regras novas ao CLAUDE.md
 - [ ] Avaliar `@.specify/memory/constitution.md` (carregar sempre) em vez de só apontar
+- [ ] Receber o que saiu da const. 2.1.0 (ver Decisões, 2026-12-03): `npm ci` × `npm install` e atualização de Node/npm/dependências no mesmo commit, validada com `npm run build` + `astro preview`; validar imagens com `astro preview` (o dev esconde imagens ausentes do build); git e `gh` para branches, commits e PR
 
 ### 7. Memória
 - [ ] Gravar preferências, aprovadas uma a uma: confirmar entendimento antes de implementar; respostas em português; spec antes do código; commit só quando pedido
@@ -161,6 +162,13 @@ Hoje ele **não tem** comandos, ambiente, git, fluxo de sessão nem índice das 
 ## Decisões
 _(registrar aqui cada decisão tomada, com a data)_
 
+**2026-12-03 — etapa 2, constituição 2.0.6 → 2.1.0**
+- **D2:** registrar a exceção do Tailwind no Princípio I — só nas subpáginas HTML legadas, por CDN com versão fixada, regras na spec-06 §2. Resolvida.
+- **D6:** Princípio V e Governança alinhados à realidade (pasta `spec-NN_<feature>/` com `spec.md`/`plan.md`/`tasks.md`; "comandos `speckit-*` de `.claude/commands/`", sem listar nomes). Resolvida.
+- **Saiu da const. (operacional):** passo a passo do build fixado (`npm ci`), itens 4-5 da convenção de assets (`astro preview` → CLAUDE.md; publicação → spec-01 FR-013), "Versionamento Automatizado" e "Ferramental git/gh" (→ convenções de git do CLAUDE.md), "Conformidade em Revisão" (repetia o I). O IV virou "Integridade do Repositório" (só LF/binários).
+- **R2/R3:** VII e III remetem a R-E02/R-S01/R-S02/R-S03. **R12 (lado const.):** exceção do VII remete ao contrato de fragmento da spec-01 e ao isolamento da spec-06 §2 — o FR "Contrato de fragmento" da spec-01 ainda precisa ser criado (etapa 4). **R4:** const. II já apontava para o VI; sem mudança.
+- Achado para a etapa 4: `spec-03_historico/plan.md` cita o título antigo do IV ("Regras de Workflow, Versionamento e Automação").
+
 ## Pendências fora do escopo (backlog)
 - Marcador `[código]` no `/novo-artigo` para exemplos de SQL
 - Menu do artigo ocupa 3 linhas no desktop em artigos com muitas seções
@@ -168,4 +176,4 @@ _(registrar aqui cada decisão tomada, com a data)_
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Sessão nova → etapa 2 (constituição): decidir D2 (exceção do Tailwind) e D6 (const. V), aplicar R2, R4 e o lado "const." de R12. Commit da etapa 1 (este arquivo) antes.
+Sessão nova → etapa 3 (catálogo): resolver D7, D8, D9, R5 (R-S05 aponta para const. VI), R11 (mover o §3 do `plano-migracao.md` para `formato-elementos.md`), R13 (lado plano) e as referências quebradas de `plano-migracao.md`; depois `/speckit-converge` de `elementos.md` e `estilos.md`. Commit da etapa 2 (constituição + este arquivo) antes.
