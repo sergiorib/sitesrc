@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1 e 2 concluídas; etapa 3 em andamento (arquivos de formato feitos; falta o converge).
+**Status:** etapas 1, 2 e 3 concluídas; próxima: etapa 4 (specs), começando pela spec-01.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -50,8 +50,8 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 
 ### 3. Catálogo
 - [x] `notacao-estrutura.md`, `formato-elementos.md`, `formato-estilos.md`, `plano-migracao.md`
-- [ ] `elementos.md` × componentes em `pages/spa/components/elementos/` (`/speckit-converge`)
-- [ ] `estilos.md` × CSS das páginas e tokens (`/speckit-converge`)
+- [x] `elementos.md` × componentes em `pages/spa/components/elementos/` (converge)
+- [x] `estilos.md` × CSS das páginas e tokens (converge)
 
 ### 4. Specs (spec.md × código, tasks.md marcado, plan.md válido)
 - [ ] spec-01 SPA (moldura) — primeiro, as outras dependem dela
@@ -178,6 +178,18 @@ _(registrar aqui cada decisão tomada, com a data)_
 - **R13 (lado plano):** a pendência do Tailwind aponta para a spec-06 §2, sem repetir a versão.
 - Removida a "Observação para a etapa 4" do fim de `notacao-estrutura.md` (já cumprida na migração).
 
+**2026-12-03 — etapa 3, converge do catálogo × código**
+Feito por comparação ficha a ficha (35 elementos × 34 componentes; `page-root` não tem componente, por regra) e por script que gera o CSS esperado de `estilos.md` e compara com cada CSS de página e com `tokens.css`/`scale.css`. Tokens: sem divergência. Cada página tem no CSS exatamente os elementos que usa. Todas as correções foram na spec (o código já estava certo); no código, só comentários.
+- **E1:** `text-list` e `icon-link` tinham o mesmo ID (EL-33). `icon-link` → **EL-35** (ficha e comentário de `IconLink.astro`); `text-list` fica EL-33 (spec-08 cita).
+- **E2:** ficha do `grid` passa a listar o estilo `artigo` (já existia em `estilos.md`, no CSS e na spec-08).
+- **E3:** atalho de título do `panel` gera `h2` e só vale em panel de página; dentro de `card`, `[header]` explícito (h4). Regra na ficha do `panel`; `Panel.astro` sem mudança.
+- **E4:** comentário de `Card.astro` cita tag-list entre os herdeiros de `--card-alinhamento`.
+- **S1:** `sidebar:escuro` ganha `@1024: border-color` (o `border-right` do @1024 redefine a cor).
+- **S2/S3:** `accordion` com filho direto (`>`) nas linhas dos estilos, para não vazar em accordions aninhados; `-webkit-backdrop-filter` no `vidro`.
+- **S4:** `formato-estilos.md` §3 ganha a tabela de seletores relativos: `&` = o próprio elemento com classe/tag (`&.is-selecionado`, `ol& >`), `>` = filho direto, `@<bp> <seletor>` = estado responsivo; um só bloco `estados:` por ficha. Fichas ajustadas: `link-item`, `text-list`, `timeline`.
+- **S5:** R-S02 permite omitir do CSS da página partes e estados de um recurso que ela não usa (ex.: Formação sem `logo-legenda`, 404 sem `is-selecionado`). Nenhum CSS mudou.
+- Equivalência aceita, sem mudança: `.skill-item[open]` (spec) × `.skill-item-group[open]` (CSS) — só o grupo é `<details>`.
+
 ## Pendências fora do escopo (backlog)
 - Marcador `[código]` no `/novo-artigo` para exemplos de SQL
 - Menu do artigo ocupa 3 linhas no desktop em artigos com muitas seções
@@ -185,4 +197,4 @@ _(registrar aqui cada decisão tomada, com a data)_
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da parte 1 da etapa 3 (arquivos de formato do catálogo + este arquivo + linha do CLAUDE.md). Depois, sessão nova → etapa 3, parte 2: `/speckit-converge` de `elementos.md` × `pages/spa/components/elementos/` e de `estilos.md` × CSS das páginas e tokens. Atenção à D1: divergências encontradas são apontadas e perguntadas, não corrigidas direto na spec.
+Commit da parte 2 da etapa 3 (converge do catálogo: `elementos.md`, `estilos.md`, `formato-estilos.md`, comentários de `IconLink.astro`/`Card.astro` e este arquivo). Depois, sessão nova → etapa 4, spec-01 SPA (moldura): spec.md × código, tasks.md marcado, plan.md válido; criar o FR "Contrato de fragmento" (R12) e resolver na spec-01 os itens do mapa marcados para a etapa 4 (R14-R18, D3-D5).

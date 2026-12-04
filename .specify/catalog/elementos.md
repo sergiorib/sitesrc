@@ -43,7 +43,7 @@ Filhos: card, link-card, media-card, vertical-list, subsection
 Configurações:
   colunas: número, aceita breakpoints (padrão: 1)
     → `--colunas`, `--colunas-<bp>`
-Estilos: padrao (padrão)
+Estilos: padrao (padrão) | artigo
 
 ### vertical-list
 ID: EL-03
@@ -157,6 +157,8 @@ Filhos: header (primeiro, quando não há texto), vertical-list, subsection, tag
 Estilos: escuro (padrão) | claro
 Regras:
   - pode ser filho de [page-root], [container] ou [card]
+  - o atalho de título (texto principal) gera `h2` e só vale para panel filho de [page-root] ou
+    [container]; dentro de [card], o título é um `[header]` explícito com o nível de R-E03 (h4)
 
 ### card
 ID: EL-08
@@ -453,7 +455,7 @@ Regras:
     HTML e a aparência são os mesmos de antes da extensão (M-04)
 
 ### icon-link
-ID: EL-33
+ID: EL-35
 Descrição: Botão-link com ícone e texto curto (ex.: baixar um arquivo), com dica ao passar o mouse.
 HTML:
   <a class="icon-link {estilo}" href="{item.href}" title="{item.rotulo}" {destino}>

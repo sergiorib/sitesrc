@@ -551,33 +551,34 @@ estados:
 estilos:
   vidro:
     background: --cor-vidro
+    -webkit-backdrop-filter: blur(8px)
     backdrop-filter: blur(8px)
     border-color: --cor-ciano-borda-media
     border-radius: --raio-vidro
     box-shadow: --sombra-vidro
     :hover: border-color: --cor-ciano-borda-forte
     [open]: border-color: --cor-ciano-neon; box-shadow: --sombra-vidro-aberto
-    accordion-summary: min-height: calc(--nav-item-height * 1.08); padding: --space-md --space-lg
-    accordion-icon: width: --icon-md; font-size: --fs-md; color: --cor-ciano-neon
-    accordion-title: font-family: --fonte-titulo; font-weight: 500;
-                     font-size: calc(--fs-md * 0.945); color: --cor-texto-azulado
-    accordion-chevron: color: --cor-texto-acinzentado
+    > accordion-summary: min-height: calc(--nav-item-height * 1.08); padding: --space-md --space-lg
+    > .accordion-summary .accordion-icon: width: --icon-md; font-size: --fs-md; color: --cor-ciano-neon
+    > .accordion-summary .accordion-title: font-family: --fonte-titulo; font-weight: 500;
+                                           font-size: calc(--fs-md * 0.945); color: --cor-texto-azulado
+    > .accordion-summary .accordion-chevron: color: --cor-texto-acinzentado
     [open] > .accordion-summary .accordion-chevron: color: --cor-ciano-neon
-    accordion-content: background: --cor-vidro-interno; border-top: 1px solid --cor-ciano-divisoria;
-                       padding: --space-xs --space-md --space-md --space-lg
+    > accordion-content: background: --cor-vidro-interno; border-top: 1px solid --cor-ciano-divisoria;
+                         padding: --space-xs --space-md --space-md --space-lg
   pilula:
     overflow: visible
     margin-top: --space-xs
-    accordion-summary: margin: --space-xs 0; padding: --space-sm --space-lg;
-                       border: 1px solid --cor-ciano-borda-fraca; border-radius: --raio-total;
-                       font-family: --fonte-texto; font-size: --fs-sm; color: --cor-texto-acinzentado;
-                       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease
-    .accordion-summary:hover: background: --cor-vidro-hover; color: --cor-texto-azulado;
-                              border-color: --cor-ciano-borda-media
-    accordion-icon: color: --cor-ciano-neon
+    > accordion-summary: margin: --space-xs 0; padding: --space-sm --space-lg;
+                         border: 1px solid --cor-ciano-borda-fraca; border-radius: --raio-total;
+                         font-family: --fonte-texto; font-size: --fs-sm; color: --cor-texto-acinzentado;
+                         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease
+    > .accordion-summary:hover: background: --cor-vidro-hover; color: --cor-texto-azulado;
+                                border-color: --cor-ciano-borda-media
+    > .accordion-summary .accordion-icon: color: --cor-ciano-neon
     [open] > .accordion-summary .accordion-chevron: color: --cor-ciano-neon
-    accordion-content: margin-top: --space-xs; margin-left: --space-md; padding-left: --space-md;
-                       border-left: 2px solid --cor-ciano-trilho
+    > accordion-content: margin-top: --space-xs; margin-left: --space-md; padding-left: --space-md;
+                         border-left: 2px solid --cor-ciano-trilho
 
 ### link-item
 base:
@@ -606,9 +607,9 @@ estilos:
     color: --cor-texto-ciano-palido
     link-item-bullet: color: --cor-ciano-neon
     :hover: background: --cor-pilula-hover; border-color: --cor-ciano-neon; color: --cor-branco
-    .is-selecionado: background: --cor-selecao; border-color: --cor-branco; color: --cor-texto-selecao;
-                     font-weight: 700; box-shadow: --sombra-selecao
-    .is-selecionado .link-item-bullet: color: --cor-texto-selecao
+    &.is-selecionado: background: --cor-selecao; border-color: --cor-branco; color: --cor-texto-selecao;
+                      font-weight: 700; box-shadow: --sombra-selecao
+    &.is-selecionado .link-item-bullet: color: --cor-texto-selecao
   botao:                                    (botão de ação no fim de um [card])
     align-self: flex-start
     margin-top: auto
@@ -889,21 +890,21 @@ partes:
   text-list-label:
     font-weight: 700
 estados:
-  ol > .text-list-item:            counter-increment: item; padding-left: 2.3em
-  ol > .text-list-item::before:    content: counter(item); position: absolute; left: 0; top: 0.1em;
+  ol& > .text-list-item:           counter-increment: item; padding-left: 2.3em
+  ol& > .text-list-item::before:   content: counter(item); position: absolute; left: 0; top: 0.1em;
                                    width: 1.9em; height: 1.9em; border-radius: 50%;
                                    display: flex; align-items: center; justify-content: center;
                                    font-size: --fs-sm; font-weight: 700
-  ul > .text-list-item:            padding-left: 1.2em
-  ul > .text-list-item::before:    content: '•'; position: absolute; left: 0; font-weight: 700
+  ul& > .text-list-item:           padding-left: 1.2em
+  ul& > .text-list-item::before:   content: '•'; position: absolute; left: 0; font-weight: 700
   :last-child:                     margin-bottom: 0
 estilos:
   artigo:
     font-family: --fonte-artigo
     font-size: --fs-md
     line-height: 1.6
-    ol > .text-list-item::before: background: --cor-azul-gelo; color: --cor-marinho
-    ul > .text-list-item::before: color: --cor-cerulea
+    ol& > .text-list-item::before: background: --cor-azul-gelo; color: --cor-marinho
+    ul& > .text-list-item::before: color: --cor-cerulea
 
 ### timeline
 base:
@@ -911,9 +912,6 @@ base:
   position: relative
   margin: 0
   counter-reset: etapa
-estados:
-  ::before:                        content: ''; position: absolute; left: calc(1em - 1px);
-                                   top: --space-sm; bottom: --space-sm; width: 2px   (linha vertical)
 partes:
   timeline-item:
     counter-increment: etapa
@@ -923,6 +921,8 @@ partes:
     display: block
     padding-top: 0.2em
 estados:
+  ::before:                        content: ''; position: absolute; left: calc(1em - 1px);
+                                   top: --space-sm; bottom: --space-sm; width: 2px   (linha vertical)
   .timeline-item:last-child:       padding-bottom: 0
   .timeline-item::before:          content: counter(etapa); position: absolute; left: 0; top: 0;
                                    width: 2em; height: 2em; border-radius: 50%;
@@ -1055,6 +1055,7 @@ estilos:
   escuro:
     background-color: --cor-fundo-app
     border-color: --cor-borda-moldura
+    @1024: border-color: --cor-borda-moldura     (o `border-right` do @1024 redefine a cor)
 
 ### identity-card
 base:
