@@ -30,7 +30,7 @@ import Badge from './components/elementos/Badge.astro';
           <Card estilo="amarelo" alinhamento="centro">
             <Logo estilo="faixa" item={item.logo} />
             <Header estilo="card" nivel={3} titulo={item.titulo} />
-            <Badge estilo="pilula">{item.badge}</Badge>
+            {item.badge && <Badge estilo="pilula">{item.badge}</Badge>}
           </Card>
         ))}
       </Grid>
@@ -53,7 +53,7 @@ import Badge from './components/elementos/Badge.astro';
           <Card estilo="amarelo" alinhamento="centro">
             <Logo estilo="faixa" item={item.logo} />
             <Header estilo="card" nivel={3} titulo={item.titulo} />
-            <Badge estilo="pilula">{item.badge}</Badge>
+            {item.badge && <Badge estilo="pilula">{item.badge}</Badge>}
           </Card>
         ))}
       </Grid>

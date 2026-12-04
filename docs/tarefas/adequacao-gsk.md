@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-03 feitas); próxima: spec-04 Formação.
+**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-04 feitas); próxima: spec-05 Portfólio.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -57,7 +57,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] spec-01 SPA (moldura) — primeiro, as outras dependem dela
 - [x] spec-02 Sobre
 - [x] spec-03 Histórico
-- [ ] spec-04 Formação
+- [x] spec-04 Formação
 - [ ] spec-05 Portfólio
 - [ ] spec-06 Artigos
 - [ ] spec-07 Contatos
@@ -218,6 +218,15 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/histo
 - §6.1 (pendências de conteúdo) conferido e mantido: stack da CVC difere da versão antiga; stack e descrição da Submarino repetem as da Arezzo; `logo_frete.jpg` sem uso (mas publicado no build).
 - **plan.md** reescrito no modelo da spec-02 (resolve o achado da etapa 2: título antigo do Princípio IV). **Histórico:** `research.md`, `data-model.md`, `quickstart.md` (`ui-contracts.md` já estava; não há `checklists/`). `migracao.md` mantido como registro (o "duas cópias" do §2.1 dele é histórico). **tasks.md:** nota sobre as fases 1-7 e fase da adequação (T028-T032).
 
+**2026-12-04 — etapa 4, spec-04 Formação**
+Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/formacao.astro`, `formacao.css`, `formacao.json` e os componentes usados; build conferido em `dist/` (5 logos publicados, 3 selos).
+- **Divergência (decisão: corrigir o código):** a spec diz que o selo só aparece quando o item tem `badge` (US2, FR-005, caso de borda "Card sem selo"), mas a página renderizava o `<Badge>` sempre nas seções Acadêmica e Treinamentos. Agora `{item.badge && <Badge …>}`. Sem efeito visível hoje (todos esses itens têm `badge`).
+- **R12:** FR-006 aponta para o spec-01 FR-014. §2 aponta para o spec-01 FR-006.3 em vez do `ROUTE_PARENT_MAP`.
+- **R17:** FR-007 a FR-009 viram um FR-007 que aponta para a const. VI; US4 e SC-005/SC-006 ficam como testes.
+- **R9/R18/D3/D4:** §9 sem versão da constituição, sem stack, sem fontes e sem `spa-layout.css`. **R14/R16/D5:** §10 virou "Assets" com ponteiros + a particularidade dos logos (`logo.src` do JSON).
+- **plan.md** reescrito no modelo da spec-03. **Histórico:** `research.md`, `data-model.md`, `quickstart.md` (`ui-contracts.md` já estava; não há `checklists/`). **tasks.md:** nota sobre as fases 1-7 (caixas não marcadas não são pendências) e fase da adequação (T017-T022).
+- Achado para as próximas specs: a notação não tem regra para "campo ausente → elemento omitido" (só R-N06, repetição vazia); a regra ficou na spec da página. Se outra página precisar, avaliar uma R-N09 em `notacao-estrutura.md`.
+
 ## Pendências fora do escopo (backlog)
 - Acesso direto ou refresh em `/spa/<pagina>/` (fora de `/` e `/spa`) entrega só o fragmento, sem a moldura (spec-01 §3.5)
 - `router.js`: `ROUTE_PARENT_MAP` repete os ids do menu em vez de ler `navegacao.json` (spec-01 FR-009)
@@ -228,4 +237,4 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/histo
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da spec-03 (`.specify/specs/spec-03_historico/` e este arquivo). Depois, sessão nova → etapa 4, spec-04 Formação: mesmo roteiro da spec-03 (spec.md × código, tasks.md marcado, plan.md no modelo da spec-02/03; R9, R14, R16-R18, D3-D5; FR do elemento raiz → ponteiro ao spec-01 FR-014; menção ao `ROUTE_PARENT_MAP` → spec-01 FR-006.3).
+Commit da spec-04 (`.specify/specs/spec-04_formacao/`, `pages/spa/formacao.astro` e este arquivo). Depois, sessão nova → etapa 4, spec-05 Portfólio: mesmo roteiro da spec-04 (spec.md × código, tasks.md marcado, plan.md no modelo da spec-03/04; R9, R14, R16-R18, D3-D5; FR do elemento raiz → ponteiro ao spec-01 FR-014; menção ao `ROUTE_PARENT_MAP` → spec-01 FR-006.3). Na spec-05 também: §2.2 itens 1-3 → ponteiro ao spec-01 FR-014 (R12) e Tailwind → ponteiro à spec-06 §2 (R13). Conferir se a renderização condicional de campos opcionais (como o selo da Formação) aparece de novo.

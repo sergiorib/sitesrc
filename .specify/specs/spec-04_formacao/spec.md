@@ -2,9 +2,9 @@
 
 **Feature Branch**: `04-formacao`
 
-**Created**: 2026-11-03 (Updated: 2026-11-20 — migração para o modelo em camadas)
+**Created**: 2026-11-03 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-12-04 — adequação do GSK, issue #43)
 
-**Status**: Em Execução
+**Status**: Concluída
 
 **Input**: User description: "Criar a página de Formação (`formacao.astro`) com título 'Formação', 3 seções ('Acadêmica', 'Idiomas', 'Treinamentos') com títulos correspondentes, cada seção com cards das respectivas formações, contendo um logo centralizado, o título da formação e badges em fonte monoespaçada. A página deve ter design responsivo e estar integrada dinamicamente dentro do Main Container da SPA."
 
@@ -18,7 +18,7 @@ Este documento define de forma unificada a página "Formação": o roteamento e 
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Formação" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/formacao`, e mantém o item "Formação" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/formacao.astro` (fonte única; Princípio II); o diretório da feature `pages/formacao/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
+A página "Formação" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/formacao`, e mantém o item "Formação" ativo no menu lateral ([spec-01 FR-006.3](../spec-01_spa/spec.md)). A página existe só em `pages/spa/formacao.astro` (fonte única; Princípio II); o diretório da feature `pages/formacao/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
 
 ### 2.1 Árvore Hierárquica de Páginas da Formação
 
@@ -192,10 +192,8 @@ Conteúdo (ordem de exibição; logos em `/pages/formacao/assets/images/`):
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: A página DEVE conter exatamente as 3 seções 'Acadêmica', 'Idiomas' e 'Treinamentos', nessa ordem.
 - **FR-005**: Cada seção DEVE renderizar exatamente um card por item da sua fonte de dados, na ordem do arquivo; o selo só aparece quando o item tem `badge`.
-- **FR-006**: O elemento raiz DEVE conter `id="page-content"`, `data-page-id="formacao"` e `data-page-title="Formação"`.
-- **FR-007**: A página DEVE apresentar proporções confortáveis de leitura com o navegador em 100% de zoom, em qualquer escala de exibição do sistema operacional (100%, 125% e 150%).
-- **FR-008**: Os tamanhos de texto e os espaçamentos DEVEM se adaptar à largura disponível pela escala fluida (`scale.css`), respeitando limites mínimos e máximos.
-- **FR-009**: O aumento do tamanho de fonte configurado nas preferências do navegador DEVE ampliar proporcionalmente os textos da página, sem sobreposição ou perda de conteúdo.
+- **FR-006**: A página DEVE cumprir o contrato de fragmento da SPA ([spec-01 FR-014](../spec-01_spa/spec.md)), com `data-page-id="formacao"` e `data-page-title="Formação"`.
+- **FR-007**: A página DEVE cumprir a escala fluida e responsiva da constituição (Princípio VI): zoom e escala do sistema operacional, adaptação à largura e aumento de fonte do navegador. Os testes estão em US4 e em SC-005/SC-006. (Substitui os antigos FR-007 a FR-009.)
 
 ### 7.2 Key Entities
 
@@ -219,16 +217,10 @@ Conteúdo (ordem de exibição; logos em `/pages/formacao/assets/images/`):
 
 ## 9. Assumptions
 
-- O projeto segue a Constituição v2.0.0: Astro para estruturação estática, CSS3 puro e Vanilla JS.
-- As fontes `Barlow Condensed` e `Barlow` são carregadas do Google Fonts (por `spa-layout.css` e `tokens.css`); a fonte monoespaçada de sistema (`Consolas`, `Courier New`, `monospace`) usada nos selos está disponível no navegador.
+- Sem premissas próprias: stack (constituição, Princípio I), fontes ([estilos.md](../../catalog/estilos.md) §1) e moldura ([spec-01](../spec-01_spa/spec.md)) têm seus próprios donos.
 - A página não possui JavaScript próprio.
 
----
+## 10. Assets
 
-## 10. Asset Resolution Convention (SPA Pages)
-
-- **Caminhos Absolutos para Assets Estáticos**: ao adicionar imagens ou logos em `pages/formacao/`:
-  1. **NÃO utilize caminhos relativos** (como `./assets/...` ou `../formacao/assets/...`), pois eles falham ao serem resolvidos dinamicamente pelo roteador SPA em rotas aninhadas (ex: `/spa/formacao/`).
-  2. **Utilize SEMPRE o caminho absoluto** (ex: `/pages/formacao/assets/images/<arquivo>`).
-  3. **Garanta que o arquivo exista fisicamente** em `pages/formacao/assets/images/`.
-  4. **Valide a renderização** executando `npm run build` ao finalizar.
+- Caminhos absolutos: constituição, Princípio II. Publicação das imagens no build: spec-01 FR-013.
+- Particularidade da página: os logos são referenciados pelo campo `logo.src` de `pages/formacao/data/formacao.json`, já com o caminho absoluto (`/pages/formacao/assets/images/<arquivo>`).
