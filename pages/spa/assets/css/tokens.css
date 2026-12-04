@@ -70,6 +70,14 @@
   --raio-tag: 0.75rem;
   --cor-ardosia: #5E718D;
   --cor-turquesa: #3CA296;
+  --cor-card-azul: #DAE9F0;
+  --cor-badge-azul-claro: #CBE8F3;
+  --cor-badge-azul: #BFEFF2;
+  --cor-badge-verde: #D9EFD4;
+  --cor-texto-badge-petroleo: #1F565C;
+  --cor-titulo-grafite: #3D3E3B;
+  --cor-titulo-petroleo: #3A8192;
+  --cor-painel-gelo: #EBF8FB;
 
   --cor-ciano-neon: #00E5FF;
   --cor-ciano-borda-fraca: rgba(0, 229, 255, 0.15);

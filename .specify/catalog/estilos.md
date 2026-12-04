@@ -8,6 +8,7 @@
 ## 1. Tokens
 
 Escala (`--fs-*`, `--space-*`, `--icon-*`, `--page-header-h`): `pages/spa/assets/css/scale.css`.
+`--fs-acrescimo` (`0.25rem` em todas as larguras) é o acréscimo de tamanho dos títulos em destaque: soma-se a um `--fs-*`, inteiro ou multiplicado (ex.: `calc(--fs-hero + --fs-acrescimo)` = +4px; `calc(--fs-lg + --fs-acrescimo * 1.75)` = +7px).
 Os tokens abaixo ficam em `pages/spa/assets/css/tokens.css`, que também carrega as fontes Barlow e Barlow Condensed (pesos 400 e 600) do Google Fonts. Os tokens de imagem usam caminhos relativos a `tokens.css`.
 
 | Token                        | Valor                                                                 | Uso |
@@ -50,9 +51,17 @@ Os tokens abaixo ficam em `pages/spa/assets/css/tokens.css`, que também carrega
 | --gradiente-badge-claro      | linear-gradient(to bottom, #FFFFFF 0%, #EFEFEF 100%)                  | fundo da badge pílula |
 | --sombra-badge               | 0 2px 4px rgba(0, 0, 0, 0.15)                                         | profundidade da badge |
 | --raio-pilula                | 1.25rem                                                               | cantos da badge pílula |
-| --raio-tag                   | 0.75rem                                                               | cantos das badges ardósia e turquesa |
+| --raio-tag                   | 0.75rem                                                               | cantos das badges ardósia, turquesa, azul e verde |
 | --cor-ardosia                | #5E718D                                                               | badge de habilidade hard |
 | --cor-turquesa               | #3CA296                                                               | badge de habilidade soft |
+| --cor-card-azul              | #DAE9F0                                                               | fundo do card azul |
+| --cor-badge-azul-claro       | #CBE8F3                                                               | fundo da badge azul-claro |
+| --cor-badge-azul             | #BFEFF2                                                               | badge de habilidade hard (Histórico) |
+| --cor-badge-verde            | #D9EFD4                                                               | badge de habilidade soft (Histórico) |
+| --cor-texto-badge-petroleo   | #1F565C                                                               | texto das badges azul e verde |
+| --cor-titulo-grafite         | #3D3E3B                                                               | título padrao1 |
+| --cor-titulo-petroleo        | #3A8192                                                               | títulos padrao2 e padrao3 |
+| --cor-painel-gelo            | #EBF8FB                                                               | fundo do painel gelo |
 | --cor-ciano-neon             | #00E5FF                                                               | ciano de destaque (artigos) |
 | --cor-ciano-borda-fraca      | rgba(0, 229, 255, 0.15)                                               | bordas sutis ciano |
 | --cor-ciano-borda-media      | rgba(0, 229, 255, 0.25)                                               | borda do accordion vidro |
@@ -335,6 +344,21 @@ estilos:
     margin-bottom: --space-sm
     header-title: font-size: --fs-lg; color: --cor-titulo-card;
                   letter-spacing: 0.03em; text-transform: uppercase
+  padrao1:                                  (título; ex.: nome da empresa no card)
+    --alinhamento: center
+    margin-bottom: --space-xs
+    header-title: font-size: calc(--fs-hero + --fs-acrescimo); color: --cor-titulo-grafite;
+                  line-height: 1.1; text-align: center
+  padrao2:                                  (subtítulo; ex.: cargo no card)
+    --alinhamento: center
+    margin-bottom: --space-xs
+    header-title: font-size: calc(--fs-lg + --fs-acrescimo * 1.75); color: --cor-titulo-petroleo;
+                  letter-spacing: 0.03em; text-transform: uppercase; text-align: center
+  padrao3:                                  (título à esquerda; ex.: bloco de stack)
+    --alinhamento: flex-start
+    margin-bottom: --space-xs
+    header-title: font-size: --fs-lg; color: --cor-titulo-petroleo;
+                  letter-spacing: 0.03em; text-transform: uppercase; text-align: left
   artigo:
     margin-bottom: --space-xs
     header-title: font-family: --fonte-artigo; font-size: --fs-md; color: --cor-marinho
@@ -355,6 +379,10 @@ estilos:
   claro:
     background: --gradiente-painel-claro
     box-shadow: --sombra-painel-interna
+  gelo:                                     (painel compacto; ex.: bloco de stack no card)
+    background: --cor-painel-gelo
+    box-shadow: --sombra-painel-interna
+    padding: --space-sm --space-lg
 
 ### card
 base:
@@ -368,6 +396,7 @@ base:
 estilos:
   amarelo:  background: --gradiente-card-amarelo
   verde:    background: --gradiente-card-verde
+  azul:     background: --cor-card-azul
   menta:
     background: --cor-menta
     border-color: --cor-azul-gelo
@@ -827,6 +856,33 @@ estilos:
     font-size: calc(--fs-lg * 0.91)
     text-transform: none
     @768: padding: --space-xs --space-md
+  azul-claro:
+    padding: --space-sm --space-md
+    background: --cor-badge-azul-claro
+    border-color: --cor-destaque
+    border-radius: --raio-pilula
+    box-shadow: --sombra-badge
+    color: --cor-preto
+    font-size: calc(--fs-base + --fs-acrescimo * 0.5)
+    @768: padding: --space-sm --space-lg
+  azul:
+    padding: calc(--space-xs * 0.5) --space-sm
+    background: --cor-badge-azul
+    border-color: --cor-preto
+    border-radius: --raio-tag
+    color: --cor-texto-badge-petroleo
+    font-size: calc(--fs-lg * 0.91)
+    text-transform: none
+    @768: padding: calc(--space-xs * 0.5) --space-sm
+  verde:
+    padding: calc(--space-xs * 0.5) --space-sm
+    background: --cor-badge-verde
+    border-color: --cor-preto
+    border-radius: --raio-tag
+    color: --cor-texto-badge-petroleo
+    font-size: calc(--fs-lg * 0.91)
+    text-transform: none
+    @768: padding: calc(--space-xs * 0.5) --space-sm
 
 ### anchor-nav
 base:

@@ -9,8 +9,12 @@ const DIRECOES = {
   linha: { direcao: 'row', alinhamento: 'center' },
 };
 const style = cssVars('direcao', direcao, (v) => DIRECOES[v] ?? DIRECOES.coluna);
+// R-N09: título vazio (vindo de um campo do item) omite o header inteiro.
+const visivel = String(titulo ?? '').trim() !== '';
 ---
-<header class={`header header--${estilo}`} style={style}>
-  <Titulo class="header-title">{titulo}</Titulo>
-  <slot />
-</header>
+{visivel && (
+  <header class={`header header--${estilo}`} style={style}>
+    <Titulo class="header-title">{titulo}</Titulo>
+    <slot />
+  </header>
+)}

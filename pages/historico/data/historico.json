@@ -3,9 +3,9 @@
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_frete.png",
-        "alt": "Frete.com",
-        "legenda": "Frete.com"
+        "alt": "Frete.com"
       },
+      "empresa": "",
       "cargo": "Analista de BI",
       "badges": [
         "maio 2025 a março 2026",
@@ -18,60 +18,60 @@
       "stack": [
         {
           "nome": "Microsoft SQL Server",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Python",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "DuckDB",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "n8n",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "dbt",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "API REST (Consumo)",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Postman",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Swagger",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Microsoft Excel",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Drawio",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "SCRUM",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Github",
-          "estilo": "ardosia"
+          "estilo": "azul"
         }
       ]
     },
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_verity.png",
-        "alt": "Verity Consultoria em Tecnologia",
-        "legenda": "Verity Consultoria em Tecnologia"
+        "alt": "Verity Consultoria em Tecnologia"
       },
+      "empresa": "Verity Consultoria em Tecnologia",
       "cargo": "Analista de BI",
       "badges": [
         "março 2023 a março 2025",
@@ -84,64 +84,64 @@
       "stack": [
         {
           "nome": "Progress 4GL",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "SQL",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Excel",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Integração com APIS",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Swagger",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Postman",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "DrawIO",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Jira",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Scrum",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Bitbucket",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Service Now",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Análise de Sistema",
-          "estilo": "turquesa"
+          "estilo": "verde"
         },
         {
           "nome": "Modelagem de dados",
-          "estilo": "turquesa"
+          "estilo": "verde"
         }
       ]
     },
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_arezzo.png",
-        "alt": "Arezzo&Co",
-        "legenda": "Arezzo&Co"
+        "alt": "Arezzo&Co"
       },
+      "empresa": "Arezzo&Co",
       "cargo": "Analista de dados",
       "badges": [
         "janeiro 2021 a outubro 2022",
@@ -154,44 +154,44 @@
       "stack": [
         {
           "nome": "Databricks",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "SQL",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "PySpark",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Delta Lake",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Power BI",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Python",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Excel",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Git",
-          "estilo": "ardosia"
+          "estilo": "azul"
         }
       ]
     },
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_cvc.png",
-        "alt": "CVC Viagens e Turismo",
-        "legenda": "CVC Viagens e Turismo"
+        "alt": "CVC Viagens e Turismo"
       },
+      "empresa": "CVC Viagens e Turismo",
       "cargo": "Especialista em TI",
       "badges": [
         "janeiro 2018 a janeiro 2021",
@@ -204,32 +204,32 @@
       "stack": [
         {
           "nome": "SQL Server",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Oracle",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Excel",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "C#",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Databricks",
-          "estilo": "ardosia"
+          "estilo": "azul"
         }
       ]
     },
     {
       "logo": {
         "src": "/pages/historico/assets/images/logo_submarino.png",
-        "alt": "Submarino e B2W Digital",
-        "legenda": "Submarino e B2W Digital"
+        "alt": "Submarino e B2W Digital"
       },
+      "empresa": "Submarino e B2W Digital",
       "cargo": "Analista de dados",
       "badges": [
         "janeiro 2015 a dezembro 2017",
@@ -242,35 +242,35 @@
       "stack": [
         {
           "nome": "Databricks",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "SQL",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "PySpark",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Delta Lake",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Power BI",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Python",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Excel",
-          "estilo": "ardosia"
+          "estilo": "azul"
         },
         {
           "nome": "Git",
-          "estilo": "ardosia"
+          "estilo": "azul"
         }
       ]
     }
