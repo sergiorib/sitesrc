@@ -166,3 +166,5 @@
 - [X] T048 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
 - [X] T049 Reescrever o plano para a implementação atual (Constitution Check 2.1.0; sai a remissão ao R-01 da spec-05, resolvido pela spec-01 FR-013) — `plan.md`
 - [X] T050 Executar `npm run build` sem erros e conferir o glossário de IA na SPA (3 revisitas) — raiz do projeto
+- [X] T051 Classe raiz única por subpágina legada: o glossário de IA deixa de reutilizar `st-glossario` e passa a `art-conceitos-ia-glossario` (estilos, `important` do Tailwind e scripts); regra registrada na §2 — `pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia_glossario.html`, `spec.md`
+- [X] T052 Executar `npm run build` sem erros e conferir na SPA os dois glossários alternados (regras do Tailwind restritas a cada raiz; Voltar/Avançar) — raiz do projeto

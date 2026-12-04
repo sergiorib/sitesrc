@@ -64,5 +64,5 @@ A árvore de `pages/sobre/` está na spec §2.1. Correspondência com a spec:
 
 ## Pendências conhecidas
 
-- Destino de `docs/99_lista_habilidades.md` (origem do `skills.json`, FR-018): decidido na etapa 5 da adequação
-  (`docs/tarefas/adequacao-gsk.md`).
+- `docs/99_lista_habilidades.md` é o rascunho da versão 2 da taxonomia (148 itens, notas revistas), ainda não
+  aplicado ao `skills.json` (FR-018). Aplicá-lo é uma alteração de dados da página, a fazer numa tarefa própria.

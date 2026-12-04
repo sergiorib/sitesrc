@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1 a 4 concluídas; próxima: etapa 5, arquivos fora do GSK.
+**Status:** etapas 1 a 5 concluídas (etapa 5 sem commit); próxima: etapa 6, CLAUDE.md.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -64,10 +64,11 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] spec-08 Modelo de artigo
 
 ### 5. Arquivos fora do GSK
-- [ ] `docs/05_passo_a_passo_novo_artigo.md`: tirar regras que repetem a spec-08, apontar para ela
-- [ ] `.claude/commands/novo-artigo.md`: idem
-- [ ] Decidir o destino de `.claude/speckit-implement.md` (solto, fora de `commands/`)
-- [ ] Decidir o destino de `docs/prompt.txt` e `docs/exemplos/Claude_Code_*.txt`
+- [x] `docs/05_passo_a_passo_novo_artigo.md`: tirar regras que repetem a spec-08, apontar para ela
+- [x] `.claude/commands/novo-artigo.md`: idem
+- [x] Decidir o destino de `.claude/speckit-implement.md` (solto, fora de `commands/`)
+- [x] Decidir o destino de `docs/prompt.txt` e `docs/exemplos/Claude_Code_*.txt`
+- [x] `docs/04` (D11, R19) e `docs/99`; divergências D1, D12, D13
 
 ### 6. CLAUDE.md (por último)
 - [ ] Remover o que repete a constituição
@@ -77,6 +78,9 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [ ] Acrescentar convenções de git: branch por tarefa (`feat/`, `fix/`, `docs/`, `chore/`), commits em português `tipo(escopo): resumo`, commit só quando pedido, PR para `main`
 - [ ] Acrescentar fluxo de sessão: ler `docs/tarefas/<tarefa>.md` se existir; atualizá-lo ao fim de cada etapa; propor regras novas ao CLAUDE.md
 - [ ] Avaliar `@.specify/memory/constitution.md` (carregar sempre) em vez de só apontar
+- [ ] Absorver as regras de `docs/exemplos/Rotina_Claude_Code.txt` (fluxo de sessão) e então apagar o arquivo
+- [ ] Ao criar a seção de ambiente, avaliar se o "acesso direto a `/pages/….html` dá 404 no dev" sai do passo 8 do `/novo-artigo` (fica o ponteiro) — no `docs/05` §5 fica, por ser guia do autor
+- [ ] Listar os comandos de `.claude/commands/` no índice (agora com `speckit-implement` e `integrar-pagina-estatica`)
 - [ ] Receber o que saiu da const. 2.1.0 (ver Decisões, 2026-12-03): `npm ci` × `npm install` e atualização de Node/npm/dependências no mesmo commit, validada com `npm run build` + `astro preview`; validar imagens com `astro preview` (o dev esconde imagens ausentes do build); git e `gh` para branches, commits e PR
 
 ### 7. Memória
@@ -268,7 +272,26 @@ Comparação da Estrutura, da tabela de Blocos e das Fontes de dados com `_Artig
 - **plan.md** reescrito no modelo da spec-07. Não há `research.md`/`data-model.md`/`quickstart.md`/`contracts/`; `migracao.md` mantido como registro. **tasks.md:** T019 marcada (PR #37/#39) e fase da adequação (T026-T031).
 - Achados para a etapa 5: `docs/05` e `novo-artigo.md` devem apontar para a regra de subpáginas da spec-08 §2 ao falar de glossário.
 
+**2026-12-04 — etapa 5, arquivos fora do GSK**
+Decisões do responsável (perguntas desta sessão):
+- **D10:** `[etapas]` e `[referências]` valem até a próxima marcação ou o fim da seção (regra do comando); `docs/05` §2.2 corrigido. Resolvida.
+- **R20:** `docs/05` §2.2 é o dono das marcações; o passo 2 do `/novo-artigo` remete a ele e fica só com o mapeamento para o JSON. Conferido com `series_temporais.json`: o título das `etapas` vai **sem** a numeração e `autores` guarda a linha inteira, com o prefixo "Autores:" — o comando dizia o contrário/ambíguo e foi corrigido.
+- **R21:** `docs/05` §2.1 e a entrada do `/novo-artigo` apontam para a spec-08 §2.1 (local e endereço); o exemplo de `Pasta:` passa a ser o real `linguagens/sql/overview`.
+- **Subpáginas (achado da spec-08):** `docs/05` (FAQ do glossário) e o `/novo-artigo` remetem à regra da spec-08 §2 e ao novo `/integrar-pagina-estatica`; o `/novo-artigo` não cria nem adapta subpáginas.
+- **`docs/04` → comando `.claude/commands/integrar-pagina-estatica.md`** (`docs/04` removido). **D11:** só subpáginas de artigo e projetos (a principal do artigo é do `/novo-artigo`); caminhos com a pasta do artigo da spec-08 §2.1. **R12/R13:** tabela "onde estão as regras" (spec-01 FR-014/FR-008.1/FR-013, spec-06 §2, spec-08 §2, spec-05 §2.2); o comando guarda só o *como* (receitas de CSS, carregador do Tailwind, rolagem). **R19:** binários → `.gitattributes`/const. IV, sem a lista. Validação remete ao CLAUDE.md, regra 4. `temp/roteiro_artigo_ia.md` passou a citar o comando.
+- **`.claude/speckit-implement.md` → `.claude/commands/`** (agora `/speckit-implement`): `pages/` em vez de `src/` (D12), pergunta antes em divergência, elemento novo nasce no catálogo, validação pelo CLAUDE.md, sem commit sem pedido.
+- **D1:** `/speckit-converge` lista as divergências e pergunta, para cada uma, se corrige a spec ou o código, antes de alterar. Resolvida.
+- **D12:** `/speckit-plan` inspeciona `pages/` (moldura, componentes dos elementos, tokens) e usa um `plan.md` concluído como modelo. Resolvida.
+- **D13:** `/speckit-specify` pede Estrutura/Textos/Fontes de dados na notação (const. VII), elementos do catálogo e nada de valores visuais ou classes escritas à mão. Resolvida.
+- **`docs/prompt.txt`:** removido (fica no histórico do git). **`Claude_Code_Article_Planning.txt`** → `docs/rascunhos/artigo_claude_code.txt` (roteiro de artigo futuro; backlog). **`Rotina_Claude_Code.txt`:** fica até a etapa 6, que absorve as regras e o apaga.
+- **`docs/99_lista_habilidades.md`:** rascunho da versão 2 da taxonomia (148 itens × 124 do `skills.json`, 19 notas diferentes), não aplicado. Ganhou título de rascunho; spec-02 FR-018 e plan.md deixam de chamá-lo de origem. Aplicar → backlog.
+- **Divergência (decisão: corrigir o código):** os dois glossários usavam a mesma classe raiz `st-glossario`; o antigo `docs/04` exigia raiz única. O glossário de IA passou a `art-conceitos-ia-glossario` (estilos, `important` do Tailwind, scripts). A regra "classe raiz única" foi para a spec-06 §2 (dona do isolamento) e o comando aponta para ela; spec-06 tasks T051-T052. Build OK (51 páginas) e SPA conferida: os dois glossários alternados, cada um com as regras do Tailwind só na própria raiz, Voltar/Avançar sem erro.
+- Única mudança de código da etapa: o glossário de IA (acima).
+
 ## Pendências fora do escopo (backlog)
+- Aplicar o rascunho `docs/99_lista_habilidades.md` (versão 2) ao `pages/sobre/data/skills.json` (spec-02 FR-018)
+- Escrever o artigo "Claude Code" a partir de `docs/rascunhos/artigo_claude_code.txt`
+- Destino da pasta `temp/` (rastreada: `prompt_conteudo_artigo.md`, `roteiro_artigo_ia.md`)
 - Acesso direto ou refresh em `/spa/<pagina>/` (fora de `/` e `/spa`) entrega só o fragmento, sem a moldura (spec-01 §3.5)
 - `router.js`: `ROUTE_PARENT_MAP` repete os ids do menu em vez de ler `navegacao.json` (spec-01 FR-009)
 - `router.js`: mensagem de emergência com cores e px fixos, fora dos tokens (spec-01 FR-006.5)
@@ -278,4 +301,4 @@ Comparação da Estrutura, da tabela de Blocos e das Fontes de dados com `_Artig
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da spec-08 (`.specify/specs/spec-08_modelo_artigo/`, os dois glossários e este arquivo). Depois, sessão nova → etapa 5, arquivos fora do GSK: `docs/05` e `novo-artigo.md` (R20, D10, regra de subpáginas da spec-08 §2), destino de `.claude/speckit-implement.md`, `docs/prompt.txt`, `docs/exemplos/Claude_Code_*.txt`, `docs/04` (D11, R19), `docs/99_lista_habilidades.md`, e as divergências D1, D12, D13.
+Commit da etapa 5: `.claude/commands/`, `docs/05`, `docs/99`, `docs/rascunhos/`, remoções de `docs/04` e `docs/prompt.txt`, spec-02, spec-06 (§2 e tasks), o glossário de IA, `temp/roteiro_artigo_ia.md` e este arquivo (`Rotina_Claude_Code.txt` fica fora do commit até a etapa 6). Então, sessão nova → etapa 6, CLAUDE.md.

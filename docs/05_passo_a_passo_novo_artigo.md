@@ -44,13 +44,14 @@ Subpáginas: Glossário → /pages/artigos/artigos_pages/analise_dados/series_te
 
 | Linha | O que é |
 |---|---|
-| `Área` | pasta do assunto em `pages/artigos/artigos_pages/`; se não existir, é criada |
+| `Área` | pasta do assunto em `pages/artigos/artigos_pages/`; se não existir, é criada. Com o `Slug`, define a pasta do artigo: `<Área>/<Slug>/` (no exemplo, `analise_dados/series_temporais/`) |
 | `Slug` | identificador do artigo: minúsculas, sem acentos, com `_`. Opcional: se faltar, é derivado do título |
-| `Área` + `Slug` | definem o local da página principal: `pages/artigos/artigos_pages/<Área>/<Slug>/<Slug>.astro` (endereço `/pages/artigos/artigos_pages/<Área>/<Slug>/<Slug>.html`) e dos dados `pages/artigos/data/artigos/<Slug>.json`. As subpáginas ficam na mesma pasta. No exemplo: `analise_dados/series_temporais/series_temporais.astro` |
-| `Pasta` | opcional; substitui a `Área` quando a pasta final do artigo não deve ter o nome do slug. É o caminho completo dentro de `pages/artigos/artigos_pages/`, com quantos níveis precisar. Ex.: `Pasta: programacao/sql/overview` + `Slug: sql_overview` → `programacao/sql/overview/sql_overview.astro` (endereço `/pages/artigos/artigos_pages/programacao/sql/overview/sql_overview.html`); os dados continuam em `data/artigos/sql_overview.json` |
+| `Pasta` | opcional; substitui a `Área` quando a pasta final do artigo não deve ter o nome do slug: caminho completo dentro de `pages/artigos/artigos_pages/`, com quantos níveis precisar (ex.: `Pasta: linguagens/sql/overview` + `Slug: sql_overview`) |
 | `Título` | aparece no cabeçalho do artigo e nos breadcrumbs |
 | `Catálogo` | grupo (e subgrupo, se houver) → título do item na página Artigos |
 | `Subpáginas` | opcional; `Título → caminho`, uma por linha; entram no fim do menu do artigo |
+
+Onde ficam a página, os dados e as subpáginas, e qual é o endereço do artigo: [spec-08 §2.1](../.specify/specs/spec-08_modelo_artigo/spec.md).
 
 ### 2.2 Seções
 
@@ -76,8 +77,8 @@ Se o rótulo no menu for diferente do título, use
 | `[subtema]` | até a próxima marcação (outro `[subtema]`, por exemplo) ou o fim da seção; 1ª linha = título, demais linhas = parágrafos (um por linha) | subdivisão da seção: título em negrito, um pouco maior que o texto, seguido dos parágrafos | — |
 | `[colunas]` | as duas listas seguintes | duas listas lado a lado | Análise |
 | `[nota]` | a frase seguinte | caixa em destaque, em itálico | fecho da seção Conceito |
-| `[etapas]` | até o fim da seção; itens `N. Título` com a descrição na linha de baixo | linha do tempo numerada | Roteiro |
-| `[referências]` | até o fim da seção; referências separadas por linha em branco | cartões com o botão "Acessar →" | Referências |
+| `[etapas]` | até a próxima marcação ou o fim da seção; itens `N. Título` com a descrição na linha de baixo | linha do tempo numerada | Roteiro |
+| `[referências]` | até a próxima marcação ou o fim da seção; referências separadas por linha em branco | cartões com o botão "Acessar →" | Referências |
 | `[lista]` / `[marcadores]` | o trecho seguinte | força lista numerada / com marcadores | — |
 
 - Formato de cada subtema:
@@ -351,4 +352,6 @@ A mensagem informa o tipo e a seção.
 **Como faço um glossário?  
 ** Por enquanto, o glossário é uma página HTML estática na pasta do artigo, como em
 Séries Temporais.  
-Informe-o na linha `Subpáginas` do cabeçalho para que ele entre no menu.
+Informe-o na linha `Subpáginas` do cabeçalho para que ele entre no menu.  
+O `/novo-artigo` não cria nem adapta o glossário: para integrá-lo à SPA, use o comando `/integrar-pagina-estatica`,
+que aplica a regra de subpáginas da [spec-08 §2](../.specify/specs/spec-08_modelo_artigo/spec.md) (id, título e trilha).

@@ -12,15 +12,15 @@ No arquivo, o cabeçalho vem antes da primeira seção, uma informação por lin
 O usuário informa (em qualquer ordem; peça só o que faltar e não puder ser deduzido):
 
 - **Área** — pasta do assunto em `pages/artigos/artigos_pages/` (ex.: `analise_dados`).
-- **Pasta** (opcional; substitui a Área) — caminho completo da pasta do artigo dentro de
-  `pages/artigos/artigos_pages/`, com um ou mais níveis separados por `/` (ex.: `programacao/sql/overview`).
-  Use quando a pasta final não tiver o nome do slug. Com `Pasta:`, a página fica em `<Pasta>/<slug>.astro`;
-  sem ela, em `<Área>/<slug>/<slug>.astro`. Normalize como a área (minúsculas, sem acentos, `_`; aceite `\`
-  como separador e remova barras no início e no fim). Se vierem `Área:` e `Pasta:`, vale a `Pasta:`.
+- **Pasta** (opcional; substitui a Área) — pasta explícita do artigo (spec-08 §2.1; ex.: `linguagens/sql/overview`).
+  Normalize como a área (minúsculas, sem acentos, `_`; aceite `\` como separador e remova barras no início e
+  no fim). Se vierem `Área:` e `Pasta:`, vale a `Pasta:`.
 - **Slug** — identificador do artigo: minúsculas, sem acentos, palavras separadas por `_` (ex.: `kpis`). Se faltar, derive do título.
 - **Título** — título exibido no cabeçalho do artigo e nos breadcrumbs.
 - **Catálogo** — grupo (e subgrupo, se houver) da página Artigos e o título do item no catálogo.
-- **Subpáginas** (opcional) — ex.: glossário, com título e caminho; entram no fim do menu.
+- **Subpáginas** (opcional) — ex.: glossário, com título e caminho; entram no fim do menu. Este comando não
+  cria nem adapta a subpágina; se ela ainda não seguir a regra de subpáginas da spec-08 §2, avise o usuário e
+  sugira `/integrar-pagina-estatica`.
 - **Seções** — para cada uma: título, rótulo no menu (opcional; padrão = título) e o texto. Seções podem vir
   em texto livre, como `== Título | Rótulo do menu ==` seguido do conteúdo, ou separadas por linhas `-----`.
 
@@ -38,34 +38,30 @@ Exemplo:
 
 1. Leia `.specify/specs/spec-08_modelo_artigo/spec.md` (seções 4, 4.1 e 6) e use como referência os dados
    do artigo existente `pages/artigos/data/artigos/series_temporais.json`.
-2. Converta o texto de cada seção em **blocos** da tabela 4.1, sem mudar o texto do autor:
-   - primeiro parágrafo da seção → `introducao`; demais parágrafos → `paragrafo`;
-   - frase de fecho ou destaque isolada → `nota`;
-   - lista numerada ou com marcadores → `lista` (o cabeçalho da lista, sem os dois-pontos finais, vira `rotulo`;
-     itens no formato "Termo: explicação" viram `{ "rotulo", "texto" }`; lista com "-" → `"marcador": "marcadores"`);
-   - lista de conceitos ou abordagens com "Nome: explicação" e 2 a 5 itens → `cartoes`
-     (`titulo` = nome, com a numeração se houver; `texto` = explicação com inicial maiúscula). Colunas:
-     2 itens → padrão; 3 → `{"base":1,"768":2,"1280":3}`; 4 → `{"base":1,"768":2,"1280":4}`; 5 → `{"base":1,"768":2,"1280":3}`;
-   - duas listas curtas seguidas na mesma seção → `colunas` com as duas;
-   - passos de um processo (título + descrição) → `etapas`;
-   - referências bibliográficas ou links → `referencias`. Em cada referência: 1ª linha (sem a numeração inicial
-     mantida no título) → `titulo`; linha "Autores: …" → `autores`; linhas "- …" → `topicos`; linha final
-     "Rótulo: URL" → `link` (`titulo` = rótulo + " →", `url` = URL); demais linhas → `texto` (unidas por espaço);
-   - **marcações do autor** — uma linha sozinha antes do trecho: `[cartões]`, `[lista]`, `[marcadores]`, `[nota]`
-     valem para o trecho seguinte (até a próxima linha em branco); `[colunas]` vale para as duas listas
-     seguintes, lado a lado; `[etapas]` (itens "N. Título" + descrição na linha de baixo) e `[referências]`
-     (referências separadas por linha em branco) vão até a próxima marcação ou o fim da seção. Siga sempre a
-     marcação.
-   - `[subtema]` → bloco `subtema`: a 1ª linha não vazia depois da marcação é o `titulo`; as linhas seguintes,
-     até a próxima marcação (inclusive outro `[subtema]`) ou o fim da seção, são os `paragrafos` — cada linha
-     de texto é um parágrafo, e linhas em branco são ignoradas. O subtema só tem título e parágrafos: outra
-     marcação encerra o subtema. Ex.: `{ "tipo": "subtema", "titulo": "…", "paragrafos": ["…", "…"] }`. Uma linha terminada em ":" logo antes dos itens é o `rotulo` (sem os dois-pontos).
+2. Converta o texto de cada seção em **blocos** da tabela 4.1, sem mudar o texto do autor. As marcações
+   (`[cartões]`, `[subtema]`, `[colunas]`, `[nota]`, `[etapas]`, `[referências]`, `[lista]`, `[marcadores]`),
+   o trecho que cada uma alcança e a forma padrão sem marcação estão em `docs/05_passo_a_passo_novo_artigo.md`
+   §2.2 — leia e siga sempre a marcação. Mapeamento para o JSON:
+   - parágrafos → `introducao` (o primeiro da seção) e `paragrafo`; `[nota]` ou frase de fecho isolada → `nota`;
+   - lista → `lista`: a linha terminada em ":" logo antes dos itens vira `rotulo` (sem os dois-pontos); itens
+     "Termo: explicação" viram `{ "rotulo", "texto" }`; lista com "-" ou `[marcadores]` → `"marcador": "marcadores"`;
+   - `[cartões]` (ou lista de 2 a 5 conceitos "Nome: explicação") → `cartoes`: `titulo` = nome, com a numeração
+     se houver; `texto` = explicação com inicial maiúscula. Colunas: 2 itens → padrão;
+     3 → `{"base":1,"768":2,"1280":3}`; 4 → `{"base":1,"768":2,"1280":4}`; 5 → `{"base":1,"768":2,"1280":3}`;
+   - `[colunas]` (ou duas listas curtas seguidas) → `colunas` com os dois blocos `lista`;
+   - `[subtema]` → `subtema`: 1ª linha não vazia = `titulo`; cada linha de texto seguinte = um item de
+     `paragrafos` (linhas em branco ignoradas);
+   - `[etapas]` → `etapas`: "N. Título" → `titulo` sem a numeração (a linha do tempo numera), linha de
+     baixo → `texto`;
+   - `[referências]` → `referencias`. Em cada referência: 1ª linha (com a numeração) → `titulo`; linha
+     "Autores: …" → `autores` (a linha inteira, com o prefixo); linhas "- …" → `topicos`; linha final "Rótulo: URL" → `link`
+     (`titulo` = rótulo + " →", `url` = URL); demais linhas → `texto` (unidas por espaço).
    Em caso de dúvida real sobre a forma de um trecho, pergunte antes de criar os arquivos.
 3. Crie `pages/artigos/data/artigos/<slug>.json` no formato da spec-08 §6:
    `id` = `artigos-<slug com hífens>`; `ancora` de cada seção = título em minúsculas, sem acentos, com hífens;
    `menu` só quando diferente do título; `paginas` só se houver subpáginas.
-4. Crie a página em `pages/artigos/artigos_pages/<pasta>/<slug>.astro`, onde `<pasta>` = `Pasta:` informada ou
-   `<area>/<slug>` (spec-08 §2.1). O arquivo é idêntico ao de Séries Temporais exceto
+4. Crie a página no local da spec-08 §2.1: `pages/artigos/artigos_pages/<pasta>/<slug>.astro`, onde `<pasta>` =
+   `Pasta:` informada ou `<area>/<slug>`. O arquivo é idêntico ao de Séries Temporais exceto
    pelo comentário e pelo nome do JSON:
    ```astro
    ---

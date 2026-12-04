@@ -1,4 +1,4 @@
-# Habilidades profissionais Versao 2
+# Habilidades profissionais — rascunho da versão 2 (ainda não aplicado ao pages/sobre/data/skills.json; ver spec-02 FR-018)
 
 Escala de proficiência: **1 a 5 estrelas**
 Formato:  <nome_habilidade>,<qtde_estrelas>
