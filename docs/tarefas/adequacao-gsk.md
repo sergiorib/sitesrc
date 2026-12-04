@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 e spec-02 feitas); próxima: spec-03 Histórico.
+**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-03 feitas); próxima: spec-04 Formação.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -56,7 +56,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 ### 4. Specs (spec.md × código, tasks.md marcado, plan.md válido)
 - [x] spec-01 SPA (moldura) — primeiro, as outras dependem dela
 - [x] spec-02 Sobre
-- [ ] spec-03 Histórico
+- [x] spec-03 Histórico
 - [ ] spec-04 Formação
 - [ ] spec-05 Portfólio
 - [ ] spec-06 Artigos
@@ -210,6 +210,14 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/sobre
 - **plan.md** reescrito no modelo da spec-01. **Histórico:** `research.md`, `data-model.md`, `quickstart.md`, `checklists/requirements.md` (`ui-contracts.md` já estava). **tasks.md:** nota sobre as fases 1-7 e fase da adequação (T023-T027).
 - Achado para a etapa 5: FR-018 e o plan.md citam `docs/99_lista_habilidades.md` como origem do `skills.json`; se o arquivo for removido, ajustar os dois.
 
+**2026-12-03 — etapa 4, spec-03 Histórico**
+Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/historico.astro`, `historico.css`, `historico.json` e os componentes usados (níveis h3/h4 do `header` conferidos com R-E03 e a regra do `panel` dentro de `card`); build conferido em `dist/` (6 logos publicados). **Sem divergência código × spec**: só texto da spec, no padrão da spec-02; nenhum código mudou.
+- **R12:** FR-006 passa a apontar para o spec-01 FR-014. §2 deixa de citar o `ROUTE_PARENT_MAP` e aponta para o spec-01 FR-006.3 (item ativo do menu).
+- **R17:** FR-007 a FR-009 viram um FR-007 que aponta para a const. VI; US4 e SC-004/SC-005 ficam como testes.
+- **R9/R18/D3/D4:** §9 sem versão da constituição, sem stack, sem fontes e sem `spa-layout.css` (fica só "sem JS próprio"). **R14/R16/D5:** §10 virou "Assets" com ponteiros + a particularidade dos logos (caminho absoluto no `logo.src` do JSON).
+- §6.1 (pendências de conteúdo) conferido e mantido: stack da CVC difere da versão antiga; stack e descrição da Submarino repetem as da Arezzo; `logo_frete.jpg` sem uso (mas publicado no build).
+- **plan.md** reescrito no modelo da spec-02 (resolve o achado da etapa 2: título antigo do Princípio IV). **Histórico:** `research.md`, `data-model.md`, `quickstart.md` (`ui-contracts.md` já estava; não há `checklists/`). `migracao.md` mantido como registro (o "duas cópias" do §2.1 dele é histórico). **tasks.md:** nota sobre as fases 1-7 e fase da adequação (T028-T032).
+
 ## Pendências fora do escopo (backlog)
 - Acesso direto ou refresh em `/spa/<pagina>/` (fora de `/` e `/spa`) entrega só o fragmento, sem a moldura (spec-01 §3.5)
 - `router.js`: `ROUTE_PARENT_MAP` repete os ids do menu em vez de ler `navegacao.json` (spec-01 FR-009)
@@ -220,4 +228,4 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/sobre
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da spec-02 (`.specify/specs/spec-02_sobre/` e este arquivo). Depois, sessão nova → etapa 4, spec-03 Histórico: mesmo roteiro da spec-02 (spec.md × código, tasks.md marcado, plan.md no modelo da spec-01; R9, R14, R16-R18, D3-D5; FR do elemento raiz → ponteiro ao spec-01 FR-014). Lembrar o achado da etapa 2: `spec-03_historico/plan.md` cita o título antigo do Princípio IV.
+Commit da spec-03 (`.specify/specs/spec-03_historico/` e este arquivo). Depois, sessão nova → etapa 4, spec-04 Formação: mesmo roteiro da spec-03 (spec.md × código, tasks.md marcado, plan.md no modelo da spec-02/03; R9, R14, R16-R18, D3-D5; FR do elemento raiz → ponteiro ao spec-01 FR-014; menção ao `ROUTE_PARENT_MAP` → spec-01 FR-006.3).

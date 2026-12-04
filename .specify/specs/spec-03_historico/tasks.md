@@ -12,6 +12,10 @@
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3, US4)
 - Include exact file paths in descriptions
 
+> **Nota (2026-12-03):** as fases 1 a 7 registram a implementação anterior, com classes próprias da página e
+> medidas fixas; a página foi depois migrada para o modelo em camadas (ver [migracao.md](./migracao.md) e
+> [plan.md](./plan.md)). Os nomes e valores citados nelas são históricos.
+
 ---
 
 ## Phase 1: Setup (Shared Infrastructure)
@@ -133,3 +137,15 @@
 ## Remoção de Página Avulsa (2026-11-26)
 
 - [X] T027 Excluir `pages/historico.md` (criado pela T005): publicava em `/historico/` um texto cru, fora da SPA, com cargos fictícios que não correspondem a `@dados`; a página real é `pages/historico/historico.astro` (rota SPA `/spa/historico/`). Nenhum link, script ou build dependia dele — `pages/`
+
+---
+
+## Adequação do GSK (issue #43 — 2026-12-03)
+
+**Objetivo**: spec, plan e tasks coerentes com o código e com a constituição 2.1.0, sem regras repetidas. Andamento em `docs/tarefas/adequacao-gsk.md`.
+
+- [X] T028 Conferir a seção Estrutura, os textos e as fontes de dados contra `pages/spa/historico.astro`, `historico.css` e `historico.json` (sem divergências; pendências de conteúdo do §6.1 confirmadas) — `spec.md`
+- [X] T029 FR-006 passa a apontar para o contrato de fragmento (spec-01 FR-014); FR-007 a FR-009 viram um ponteiro para a constituição (Princípio VI); §2 aponta para a spec-01 FR-006.3 em vez de citar o `ROUTE_PARENT_MAP` — `spec.md`
+- [X] T030 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
+- [X] T031 Reescrever o plano para a implementação atual (Constitution Check 2.1.0, com o título novo do Princípio IV) e marcar como histórico `research.md`, `data-model.md` e `quickstart.md` — `plan.md`
+- [X] T032 Executar `npm run build` sem erros — raiz do projeto

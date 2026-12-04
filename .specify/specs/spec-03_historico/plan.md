@@ -1,42 +1,39 @@
-# Implementation Plan: Estrutura e Conteúdo Integral da Página "Histórico"
+# Implementation Plan: Página "Histórico" (`historico.astro`)
 
-**Branch**: `spec-03_historico` | **Date**: 2026-11-09 | **Spec**: [spec.md](./spec.md)
+**Branch**: `spec-03_historico` | **Date**: 2026-11-09 (Updated: 2026-12-03 — adequação do GSK, issue #43) | **Spec**: [spec.md](./spec.md)
 
-**Input**: Feature specification from `.specify/specs/spec-03_historico/spec.md`
+> Este plano descreve a implementação **atual** (página no modelo em camadas). A versão anterior, com classes
+> próprias da página (`.experience-card`, `.job-title`, `.info-badges`, `.tech-stack-block`, `.tech-shield`),
+> experiências escritas na marcação e medidas fixas, está no histórico do git e no [registro de migração](migracao.md).
 
 ## Summary
 
-Implementação e refinamento integral da página "Histórico Profissional" (`historico.astro` e versão SPA `spa/historico.astro`), exibindo 5 experiências profissionais estruturadas com cards estilizados, badges informativas, descrições detalhadas e stack tecnológica em conformidade estrita com a Constituição do projeto e a arquitetura SPA.
+A página é o documento `pages/spa/historico.astro`: monta, com componentes do catálogo, o título "Histórico
+Profissional" e a lista de cards de experiência (logo com o nome da empresa, cargo, selos, descrição e bloco de
+stack), um card por item de `historico.json`, conforme a seção **Estrutura** da spec. É carregada pelo roteador
+da moldura (spec-01).
 
 ## Technical Context
 
-**Language/Version**: JavaScript (ES6+), HTML5, CSS3 / Astro 5+
+**Language/Version**: Astro (componentes `.astro`, SSG), HTML5, CSS3 puro. Sem JavaScript próprio.
+**Primary Dependencies**: Astro (build). Nenhuma dependência de runtime no cliente.
+**Storage**: N/A — experiências em `pages/historico/data/historico.json`, lidas no build.
+**Testing**: cenários de aceitação da spec (§3) e critérios de sucesso (§8), conferidos no navegador; `npm run build`.
+**Target Platform**: navegadores modernos, do celular (~375px) a 1920px+.
+**Project Type**: página de conteúdo da SPA (fragmento injetado pelo roteador).
+**Performance Goals**: renderização em < 150ms (SC-001).
 
-**Primary Dependencies**: Astro, Vanilla CSS, Vanilla JavaScript
+## Constitution Check (v2.1.0)
 
-**Storage**: N/A (Static structured data)
-
-**Testing**: Build validation (`npm run build`) and SPA integration test
-
-**Target Platform**: Web browsers (SPA client-side router)
-
-**Project Type**: Static web application (Astro SSG + SPA)
-
-**Performance Goals**: Page render time < 150ms
-
-**Constraints**: Pure CSS3 / Vanilla JS (No Tailwind, no external UI frameworks)
-
-**Scale/Scope**: 1 page component + 1 SPA component + isolated CSS/assets + 5 professional experience records
-
-## Constitution Check
-
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
-
-- **I. Stack Tecnológica Mandatória (Astro + Vanilla)**: PASS. Utiliza Astro para SSG/componentes, CSS puro e Vanilla JS. Sem Tailwind ou frameworks reativos.
-- **II. Estrutura de Páginas e Separação de Preocupações**: PASS. Organizado estritamente em `pages/historico/` com assets isolados e `pages/spa/historico.astro` com contêiner `#page-content`.
-- **III. Arquitetura de Design e UI**: PASS. Estética Dark Tech Dashboard respeitada com CSS3 puro.
-- **IV. Regras de Workflow, Versionamento e Automação**: PASS. Conforme com especificações Spec-Kit.
-- **V. Convenção de Nomenclatura de Especificações**: PASS. Nomenclatura correta em `.specify/specs/spec-03_historico/`.
+| Princípio | Como a página cumpre | Status |
+|---|---|---|
+| I. Stack mandatória | Astro só para componentes e build; CSS puro; sem JS próprio. | PASS |
+| II. Estrutura de páginas | Fonte única `pages/spa/historico.astro`; `pages/historico/` só com `assets/` e `data/`; CSS importado no frontmatter; logos por caminho absoluto. | PASS |
+| III. Design e UI | Aparência só pelos estilos de `estilos.md`; `historico.css` contém apenas os elementos e estilos que a página usa. | PASS |
+| IV. Integridade do repositório | Texto em LF; os logos (PNG/JPG) marcados como binários pelo `.gitattributes`. | PASS |
+| V. Nomenclatura de specs | `.specify/specs/spec-03_historico/` com `spec.md`, `plan.md`, `tasks.md`. | PASS |
+| VI. Responsiva e fluida | Tamanhos só pelos tokens de `scale.css`; selos quebram linha (`tag-list`). | PASS |
+| VII. Especificação em camadas | Estrutura na spec (§4), elementos em `elementos.md`, estilos em `estilos.md`. | PASS |
 
 ## Project Structure
 
@@ -44,39 +41,27 @@ Implementação e refinamento integral da página "Histórico Profissional" (`hi
 
 ```text
 .specify/specs/spec-03_historico/
-├── plan.md              # This file
-├── research.md          # Phase 0 output
-├── data-model.md        # Phase 1 output
-├── quickstart.md        # Phase 1 output
-├── contracts/           # Phase 1 output (ui-contracts.md)
-└── tasks.md             # Phase 2 output
+├── spec.md            # o quê (vigente)
+├── plan.md            # como (este arquivo)
+├── tasks.md           # andamento
+├── migracao.md        # registro da migração para o modelo em camadas (2026-11-20)
+└── research.md · data-model.md · quickstart.md · contracts/ui-contracts.md
+                       # histórico da implementação anterior (marcados como substituídos)
 ```
 
-### Source Code (repository root)
+### Source Code
 
-```text
-pages/
-├── historico.md
-├── historico/
-│   ├── historico.astro
-│   └── assets/
-│       ├── css/
-│       │   └── historico.css
-│       └── images/
-│           ├── logo_frete.png
-│           ├── logo_verity.png
-│           ├── logo_arezzo.png
-│           └── logo_cvc.png
-└── spa/
-    └── historico.astro
-```
+A árvore de `pages/historico/` está na spec §2.1. Correspondência com a spec:
 
-**Structure Decision**: Single-project web application adhering to the page isolation pattern `pages/<modulo>/` and `pages/spa/<modulo>.astro`.
+| Parte | Arquivo(s) | Requisitos |
+|---|---|---|
+| Página | `pages/spa/historico.astro` | FR-001, FR-003, FR-006 |
+| Elementos | `pages/spa/components/elementos/` — `Container`, `PageTitle`, `VerticalList`, `Card`, `Logo`, `Header`, `TagList`, `Badge`, `Paragraph`, `Panel` (o `page-root` é marcação direta, por regra) | FR-003, FR-010 |
+| CSS | `pages/historico/assets/css/historico.css` (+ `scale.css`, `tokens.css`) | FR-001, FR-007 |
+| Dados | `pages/historico/data/historico.json` | FR-004, FR-005, FR-010 |
+| Logos | `pages/historico/assets/images/` | spec §10 |
 
-## Complexity Tracking
+## Pendências conhecidas
 
-> **Fill ONLY if Constitution Check has violations that must be justified**
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| N/A | N/A | N/A |
+- Revisão de conteúdo das experiências (stack da CVC e da Submarino, descrição da Submarino, `logo_frete.jpg`
+  sem uso): spec §6.1.
