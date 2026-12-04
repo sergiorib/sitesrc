@@ -1,5 +1,10 @@
 # Specification Quality Checklist: Estrutura da Página Principal SPA (Layout Base, Sidebar e Main Container)
 
+> **Substituído (2026-12-03).** Descreve a implementação anterior à migração para o modelo em camadas e é mantido
+> apenas como histórico. Vigentes: [spec.md](../spec.md) (requisitos, cenários e contrato de fragmento),
+> [plan.md](../plan.md) e o catálogo [elementos.md](../../../catalog/elementos.md).
+
+
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-10-29
 **Feature**: [.specify/specs/spec-01_spa/spec.md](../spec.md)

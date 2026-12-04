@@ -4,6 +4,9 @@ description: "Lista de tarefas executáveis para a implementação da Página Pr
 
 # Tasks: Estrutura da Página Principal SPA (Layout Base, Sidebar e Main Container)
 
+> As fases 1 a 8 usam os nomes de arquivo da implementação anterior (`IdentityHeader.astro`, `spa-layout.css`,
+> `sidebar.css`…), substituídos na migração para o modelo em camadas (fase 11). Ficam como registro.
+
 **Input**: Documentos de design de `.specify/specs/spec-01_spa/`  
 **Prerequisites**: [spec.md](./spec.md), [plan.md](./plan.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/router-contract.md](./contracts/router-contract.md), [contracts/ui-contracts.md](./contracts/ui-contracts.md), [quickstart.md](./quickstart.md)  
 **Tests**: Validação guiada por cenários de aceitação em [quickstart.md](./quickstart.md)  
@@ -251,3 +254,29 @@ Task T013: "Criar a página de conteúdo inicial padrão em pages/spa/sobre.astr
 - [X] T059 Criar a integração `copiar-imagens-das-paginas` (hook `astro:build:done`) que copia cada `pages/<modulo>/assets/images/` para `dist/pages/<modulo>/assets/images/`, sem arquivos ocultos — `astro.config.mjs`
 - [X] T060 [P] Adicionar a configuração `astro-preview` (porta 4330) para servir o `dist/` — `.claude/launch.json`
 - [X] T061 Executar `npm run build` e, com `astro preview`, confirmar que todas as imagens das páginas carregam (nenhum 404 em `/pages/...`) — `dist/`
+
+---
+
+## Phase 11: Migração para o Modelo em Camadas (2026-11-20)
+
+**Objetivo**: moldura montada com elementos do catálogo, CSS gerado de `estilos.md` e menu com fonte única. Etapas, decisões e validação em [migracao.md](./migracao.md).
+
+- [X] T062 Linha de base, inventário e mapeamento da moldura — `migracao.md` §1 a §4
+- [X] T063 Elementos da moldura (cat. 8) e estilos da moldura no catálogo — `.specify/catalog/elementos.md`, `.specify/catalog/estilos.md`
+- [X] T064 Reescrever a spec no modelo (seções 1 a 10) — `spec.md`
+- [X] T065 Implementar: `navegacao.json`, componentes em `components/elementos/`, `spa.css`, `nav.js`, `breadcrumbs.js`, `default.astro` + `default.css` — `pages/spa/`
+- [X] T066 Validar contra a linha de base e `npm run build` — `migracao.md` §9
+
+---
+
+## Phase 12: Adequação do GSK (issue #43 — 2026-12-03)
+
+**Objetivo**: spec, plan e tasks coerentes com o código e com a constituição 2.1.0, sem regras repetidas. Andamento em `docs/tarefas/adequacao-gsk.md`.
+
+- [X] T067 Criar o FR-014 "Contrato de fragmento" (dono da regra; as outras specs passam a apontar para ele) — `spec.md`
+- [X] T068 Alinhar a spec ao código: links `javascript:` (FR-006.1), `popstate` sem âncora volta ao topo (FR-006.4), mensagem de emergência (FR-006.5), trilha só "Início" na raiz (FR-008, US3) — `spec.md`
+- [X] T069 Registrar as limitações conhecidas: acesso direto/refresh fora da raiz (§3.5), mapa de rotas repetindo os ids do menu (FR-009) — `spec.md`
+- [X] T070 Remover da spec o que tem outro dono: versão da constituição e stack (§9), fontes (§9), caminhos absolutos, validação com build e `astro preview` (§10) — `spec.md`
+- [X] T071 Reescrever o plano para a implementação atual e marcar como histórico `research.md`, `data-model.md`, `quickstart.md`, `checklists/requirements.md` e `contracts/router-contract.md` — `plan.md`
+- [X] T072 Atualizar comentários de código que citavam regras antigas da constituição — `pages/spa/assets/css/scale.css`, `astro.config.mjs`
+- [X] T073 Executar `npm run build` sem erros — raiz do projeto

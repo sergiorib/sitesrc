@@ -2,9 +2,9 @@
 
 **Feature Branch**: `01-pagina-spa`
 
-**Created**: 2026-10-29 (Updated: 2026-11-20 — migração para o modelo em camadas)
+**Created**: 2026-10-29 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-12-03 — adequação do GSK, issue #43)
 
-**Status**: Em Execução
+**Status**: Concluída
 
 **Input**: User description: "Criar a estrutura da Página Principal SPA (Layout Base, Sidebar e Main Container) com Sidebar fixa à esquerda com identidade profissional e navegação, e Área de Conteúdo Principal (Main Container) dinâmica à direita, capaz de carregar páginas primárias e subpáginas em cascata de forma transparente, com suporte a navegação por Breadcrumbs."
 
@@ -100,7 +100,7 @@ Como usuário em páginas profundas, desejo ver a trilha hierárquica no topo da
 
 **Acceptance Scenarios**:
 
-1. **Given** uma página do menu, **When** carregada, **Then** a trilha mostra "Início / <data-page-title da página>".
+1. **Given** uma página do menu, **When** aberta pela navegação, **Then** a trilha mostra "Início / <data-page-title da página>"; na carga inicial em `/` ou `/spa`, a trilha é só "Início".
 2. **Given** uma subpágina (ex.: projeto do Portfólio), **When** carregada, **Then** a trilha mostra todos os níveis da rota, com os anteriores clicáveis (rótulos do menu quando existirem) e o último igual ao `data-page-title`.
 3. **Given** o clique num nível anterior, **When** acionado, **Then** a SPA navega para ele e sincroniza menu e histórico; "Início" leva a `/spa` (página "Sobre").
 4. **Given** uma subpágina com `data-breadcrumbs` (ex.: glossário do artigo "Séries temporais"), **When** carregada, **Then** a trilha mostra "Início", os níveis declarados (clicáveis) e o `data-page-title`.
@@ -130,8 +130,8 @@ Como visitante ou desenvolvedor, desejo que qualquer link interno sob `pages/` a
 - **Links externos**: não são interceptados (comportamento nativo do navegador).
 - **Links de download** (atributo `download`, ex.: o CV na página Sobre): não são interceptados; o navegador baixa o arquivo em vez de o roteador tentar injetá-lo no `[content-host]`.
 - **Redimensionamento**: a moldura alterna entre os arranjos < 1024px e ≥ 1024px sem perder o item ativo nem o conteúdo.
-- **Acesso direto por URL ou refresh**: o estado inicial (item ativo, breadcrumbs) é coerente com a rota.
-- **`popstate` só de âncora** (mesmo `pathname`): mantém o conteúdo e só rola até a âncora.
+- **Acesso direto por URL ou refresh** em `/` ou `/spa`: o estado inicial (item ativo, breadcrumbs) é coerente com a rota. **Limitação conhecida**: em qualquer outra rota (ex.: `/spa/portfolio/`), o servidor entrega só o fragmento da página, sem a moldura.
+- **`popstate` sem mudança de `pathname`**: mantém o conteúdo e rola até a âncora; sem âncora, volta ao topo do `[content-host]`.
 
 ---
 
@@ -205,20 +205,24 @@ Menu (ordem de exibição; ícones em `/pages/spa/assets/images/`):
 - **FR-004**: O item do menu com `padrao: true` DEVE estar ativo na inicialização.
 - **FR-005**: O `[content-host]` DEVE ser o alvo único de injeção de conteúdo para todas as páginas e subpáginas, preservando a moldura sem recarregamento.
 - **FR-006**: **Roteador** (`router.js`):
-  - **FR-006.1**: delegação global de cliques (`document.addEventListener('click', …)`) para links internos, cancelando o reload (`preventDefault()`); links com `#`, `target="_blank"`, `download`, externos (`http(s)`, `mailto:`, `tel:`) ou `data-native` não são interceptados;
+  - **FR-006.1**: delegação global de cliques (`document.addEventListener('click', …)`) para links internos, cancelando o reload (`preventDefault()`); links com `#`, `target="_blank"`, `download`, externos (`http(s)` de outra origem, `mailto:`, `tel:`), `javascript:` ou `data-native` não são interceptados;
   - **FR-006.2**: carregamento assíncrono de qualquer página ou subpágina sob `pages/`, sem lista fixa de rotas; URLs internas com `.html`/`.htm` são normalizadas antes do `fetch`;
-  - **FR-006.3**: o item de menu ativo é o da rota (mapa de rotas) ou o de `data-parent-route` do fragmento injetado; subpáginas mantêm o item pai ativo;
-  - **FR-006.4**: sincronização com a History API (`pushState` e `popstate`); `popstate` sem mudança de `pathname` NÃO recarrega o conteúdo nem volta ao topo, apenas rola até a âncora (folga = altura do `.page-header` + 35px, quando houver);
-  - **FR-006.5**: rota inválida ou erro de carregamento exibe `pages/spa/default.astro` no `[content-host]`;
-  - **FR-006.6**: scripts presentes no fragmento injetado são reexecutados (`executeIncomingScripts`) e o evento `spa:page-loaded` é disparado após a injeção; estilos dinâmicos da página anterior são removidos.
+  - **FR-006.3**: o item de menu ativo é o de `data-parent-route` do fragmento injetado ou, sem ele, o da rota (mapa de rotas do `router.js`, com "Sobre" como padrão); subpáginas mantêm o item pai ativo;
+  - **FR-006.4**: sincronização com a History API (`pushState` e `popstate`); `popstate` sem mudança de `pathname` NÃO recarrega o conteúdo: rola até a âncora (folga = altura do `.page-header` + 35px, quando houver) ou, sem âncora, volta ao topo do `[content-host]`;
+  - **FR-006.5**: rota inválida ou erro de carregamento exibe `pages/spa/default.astro` no `[content-host]`; se nem ela carregar, o roteador exibe uma mensagem de emergência embutida no próprio `router.js`;
+  - **FR-006.6**: o fragmento é injetado conforme o contrato de fragmento (FR-014) e o evento `spa:page-loaded` é disparado após a injeção.
 - **FR-007**: **Menu** (`nav.js`): ao trocar de rota, move `is-ativo` e `aria-current="page"` para o `nav-menu-item` da seção (por `data-menu-id`) e, abaixo de 1024px, rola apenas a faixa do menu para manter o item ativo visível.
-- **FR-008**: **Breadcrumbs** (`breadcrumbs.js`): monta a trilha em `#breadcrumbs-list` a cada navegação — "Início" (→ `/spa`), um nível por segmento da rota (ignorando `pages` e `spa`), com rótulos do menu de `navegacao.json` quando existirem, e o último nível igual ao `data-page-title` da página.
+- **FR-008**: **Breadcrumbs** (`breadcrumbs.js`): monta a trilha em `#breadcrumbs-list` a cada navegação — "Início" (→ `/spa`), um nível por segmento da rota (ignorando `pages` e `spa`), com rótulos do menu de `navegacao.json` quando existirem, e o último nível igual ao `data-page-title` da página. Na raiz (`/` ou `/spa`), a trilha é só "Início", sem link.
   - **FR-008.1**: **Trilha declarada**: se o `#page-content` injetado declarar `data-breadcrumbs` (JSON: lista de `{"rotulo", "url"}` dos níveis anteriores, do mais alto ao pai), a trilha é "Início" + esses níveis (clicáveis) + o `data-page-title`, em vez dos segmentos da rota. Usado por subpáginas cuja rota de arquivo tem diretórios que não são páginas (ex.: `pages/artigos/artigos_pages/…`).
-- **FR-009**: Os dados do menu e da identidade DEVEM ter uma única fonte (`navegacao.json`), lida pelo menu e pelos breadcrumbs.
+- **FR-009**: Os dados do menu e da identidade DEVEM ter uma única fonte (`navegacao.json`), lida pelo menu e pelos breadcrumbs. Pendência: o mapa de rotas do `router.js` (FR-006.3) ainda repete os ids do menu.
 - **FR-010**: A aplicação DEVE apresentar proporções confortáveis de leitura com o navegador em 100% de zoom, em qualquer escala de exibição do sistema operacional (100%, 125% e 150%).
 - **FR-011**: Os tamanhos de texto e os espaçamentos DEVEM se adaptar à largura disponível pela escala fluida (`scale.css`), com limites mínimos e máximos, de forma uniforme em toda a aplicação.
 - **FR-012**: O aumento do tamanho de fonte configurado no navegador DEVE ampliar proporcionalmente os textos de toda a aplicação, sem sobreposição ou perda de conteúdo.
 - **FR-013**: **Publicação das imagens no build**: o `npm run build` DEVE copiar cada `pages/<modulo>/assets/images/` para `dist/pages/<modulo>/assets/images/` (integração `copiar-imagens-das-paginas` em `astro.config.mjs`, hook `astro:build:done`), ignorando arquivos ocultos (ex.: `.gitkeep`), para que os caminhos absolutos `/pages/<modulo>/assets/images/<arquivo>` funcionem no site publicado como funcionam no servidor de desenvolvimento. Uma pasta `assets/images` nova em qualquer página é incluída sem alterar a configuração.
+- **FR-014**: **Contrato de fragmento** — regra única para toda página ou subpágina carregada pelo roteador, do modelo em camadas ou em HTML estático legado (constituição, exceção do Princípio VII):
+  - **FR-014.1**: o documento DEVE expor um único contêiner raiz `id="page-content"` com `data-page-id` (identificador da página) e `data-page-title` (último nível dos breadcrumbs) e, quando for o caso, `data-parent-route` (FR-006.3) e `data-breadcrumbs` (FR-008.1). Nas páginas do modelo, quem gera esse contêiner é o elemento `page-root` de [elementos.md](../../catalog/elementos.md).
+  - **FR-014.2**: o roteador injeta no `[content-host]` só o `#page-content` (ou o `<body>` inteiro, se ele faltar), copia para o documento da SPA os `<link rel="stylesheet">` e `<style>` do `<head>` da página (removidos na navegação seguinte) e reexecuta os `<script>` do fragmento (`executeIncomingScripts`); scripts do `<head>` não são executados.
+  - **FR-014.3**: o fragmento NÃO DEVE alterar a moldura. Nas subpáginas em HTML estático legado, estilos e scripts ficam restritos à própria página, conforme a [spec-06 §2](../spec-06_artigos/spec.md).
 
 ### 7.2 Key Entities
 
@@ -244,15 +248,13 @@ Menu (ordem de exibição; ícones em `/pages/spa/assets/images/`):
 
 ## 9. Assumptions
 
-- O projeto segue a Constituição v2.0.5: Astro para estruturação estática, CSS3 puro e Vanilla JS.
-- As fontes `Barlow` e `Barlow Condensed` são carregadas do Google Fonts por `tokens.css`.
 - `subpagina-demo.astro` é uma página de demonstração do roteamento aninhado e fica fora do modelo em camadas.
-- As subpáginas de projeto do Portfólio (`pages/portfolio/projetos/`) e as páginas de artigo (`pages/artigos/artigos_pages/`), em HTML estático legado, seguem a exceção do Princípio VII; mesmo assim cumprem o contrato de fragmento (`#page-content`, `data-page-id`, `data-page-title`, `data-parent-route`), declaram a trilha em `data-breadcrumbs` (FR-008.1) e não alteram a moldura.
+- As subpáginas de projeto do Portfólio (`pages/portfolio/projetos/`) e as páginas de artigo em HTML (`pages/artigos/artigos_pages/`) seguem a exceção do Princípio VII e cumprem o contrato de fragmento (FR-014).
+- A mensagem de emergência do roteador (FR-006.5) usa cores e medidas fixas, fora dos tokens; fica como está até ser revista.
 
 ---
 
-## 10. Asset Resolution Convention (SPA Pages)
+## 10. Assets
 
-- **Caminhos Absolutos para Assets Estáticos**: imagens e ícones referenciados no markup DEVEM usar caminhos absolutos (ex.: `/pages/spa/assets/images/<arquivo>`), pois caminhos relativos falham nas rotas aninhadas da SPA. Imagens de fundo referenciadas em CSS usam caminhos relativos ao arquivo CSS (resolvidos no build).
-- **Garanta que os arquivos existam fisicamente** em `pages/spa/assets/images/` e **valide** executando `npm run build` ao finalizar.
-- **Publicação**: as imagens referenciadas por caminho absoluto não são importadas pelo código; o build as copia para `dist/pages/...` (FR-013). Confira o site compilado com `astro preview` (configuração `astro-preview` em `.claude/launch.json`), pois o servidor de desenvolvimento encontra qualquer arquivo do projeto e esconde imagens ausentes do build.
+- Caminhos absolutos: constituição, Princípio II. Publicação no build: FR-013.
+- Particularidade da moldura: as imagens de fundo da identidade e do menu (tokens `--imagem-identidade` e `--imagem-menu` de `tokens.css`) são referenciadas no CSS por caminho relativo ao arquivo e resolvidas pelo build.

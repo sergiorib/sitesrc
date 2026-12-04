@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 const PAGES_DIR = fileURLToPath(new URL('./pages/', import.meta.url));
 
 /**
- * Publicação das imagens das páginas no build (spec-01 FR-013; constituição, Convenção de
- * Resolução de Assets, item 5).
+ * Publicação das imagens das páginas no build (spec-01 FR-013; caminhos absolutos: constituição,
+ * Princípio II).
  *
  * As imagens são referenciadas por caminho absoluto (`/pages/<modulo>/assets/images/<arquivo>`)
  * e não são importadas pelo código, então o Astro não as leva para `dist/`. Ao fim do build,

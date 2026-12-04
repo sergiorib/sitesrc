@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1, 2 e 3 concluídas; próxima: etapa 4 (specs), começando pela spec-01.
+**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 feita); próxima: spec-02 Sobre.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -54,7 +54,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] `estilos.md` × CSS das páginas e tokens (converge)
 
 ### 4. Specs (spec.md × código, tasks.md marcado, plan.md válido)
-- [ ] spec-01 SPA (moldura) — primeiro, as outras dependem dela
+- [x] spec-01 SPA (moldura) — primeiro, as outras dependem dela
 - [ ] spec-02 Sobre
 - [ ] spec-03 Histórico
 - [ ] spec-04 Formação
@@ -190,11 +190,25 @@ Feito por comparação ficha a ficha (35 elementos × 34 componentes; `page-root
 - **S5:** R-S02 permite omitir do CSS da página partes e estados de um recurso que ela não usa (ex.: Formação sem `logo-legenda`, 404 sem `is-selecionado`). Nenhum CSS mudou.
 - Equivalência aceita, sem mudança: `.skill-item[open]` (spec) × `.skill-item-group[open]` (CSS) — só o grupo é `<details>`.
 
+**2026-12-03 — etapa 4, spec-01 SPA (moldura)**
+Comparação spec × código (`spa.astro`, `default.astro`, `navegacao.json`, `router.js`, `nav.js`, `breadcrumbs.js`, `astro.config.mjs`) e build conferido em `dist/`. Decisões do responsável, todas pela spec (o código fica como está):
+- **Spec alinhada ao código:** FR-006.1 cita `javascript:` e "http(s) de outra origem"; FR-006.4 e §3.5: `popstate` sem âncora volta ao topo do `[content-host]`; FR-008 e US3: na raiz a trilha é só "Início"; FR-006.5 registra a mensagem de emergência do roteador.
+- **Limitações registradas + backlog:** refresh fora da raiz sem moldura (§3.5); `ROUTE_PARENT_MAP` repetindo os ids do menu (FR-009); mensagem de emergência fora dos tokens (§9).
+- **R12 (lado spec-01):** criado o **FR-014 "Contrato de fragmento"** (14.1 atributos do `#page-content`; 14.2 o que o roteador injeta, copia e reexecuta; 14.3 não alterar a moldura, isolamento → spec-06 §2). FR-006.6 e §9 apontam para ele. Falta as specs 02-08 e `docs/04` apontarem (spec-05 §2.2 itens 1-3, spec-06 §2, spec-08 FR-003, FR "elemento raiz" de 02/03/04/07).
+- **R9/R18/D3:** §9 sem versão da constituição, sem a frase da stack e sem as fontes. **R14/R15/R16:** §10 virou "Assets" com dois ponteiros (const. II, FR-013) e a particularidade das imagens de fundo da moldura; saíram "valide com `npm run build`" e o `astro preview` (já marcado para o CLAUDE.md, etapa 6). **R17:** FR-010 a FR-012 mantidos (a spec-01 é dona da moldura; o mapa só pede o ponteiro nas specs 02-08).
+- **plan.md** reescrito curto para a implementação atual (Constitution Check 2.1.0, tabela parte → arquivo → FR, pendências). **Histórico** (aviso "Substituído"): `research.md`, `data-model.md`, `quickstart.md`, `checklists/requirements.md` e também `contracts/router-contract.md` (métodos inexistentes, URL de fallback errada; o vigente é FR-006/FR-014). `ui-contracts.md` já estava marcado.
+- **tasks.md:** nota de que as fases 1-8 usam nomes antigos; fases 11 (migração, aponta `migracao.md`) e 12 (esta adequação). Status da spec → "Concluída".
+- **Código, só comentários:** `scale.css` (citava const. v1.1.0 e breakpoints 480/1536/1920) e `astro.config.mjs` (citava a "Convenção de Resolução de Assets, item 5", que saiu na 2.1.0).
+- Achado para as próximas specs: o plan.md delas provavelmente tem o mesmo problema (Constitution Check com princípios antigos); usar a spec-01 como modelo.
+
 ## Pendências fora do escopo (backlog)
+- Acesso direto ou refresh em `/spa/<pagina>/` (fora de `/` e `/spa`) entrega só o fragmento, sem a moldura (spec-01 §3.5)
+- `router.js`: `ROUTE_PARENT_MAP` repete os ids do menu em vez de ler `navegacao.json` (spec-01 FR-009)
+- `router.js`: mensagem de emergência com cores e px fixos, fora dos tokens (spec-01 FR-006.5)
 - Marcador `[código]` no `/novo-artigo` para exemplos de SQL
 - Menu do artigo ocupa 3 linhas no desktop em artigos com muitas seções
 - Apagar a pasta vazia `pages/artigos/artigos_pages/programacao/`
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da parte 2 da etapa 3 (converge do catálogo: `elementos.md`, `estilos.md`, `formato-estilos.md`, comentários de `IconLink.astro`/`Card.astro` e este arquivo). Depois, sessão nova → etapa 4, spec-01 SPA (moldura): spec.md × código, tasks.md marcado, plan.md válido; criar o FR "Contrato de fragmento" (R12) e resolver na spec-01 os itens do mapa marcados para a etapa 4 (R14-R18, D3-D5).
+Commit da spec-01 (`.specify/specs/spec-01_spa/`, `scale.css`, `astro.config.mjs` e este arquivo). Depois, sessão nova → etapa 4, spec-02 Sobre: spec.md × código, tasks.md marcado, plan.md válido; resolver os itens do mapa da etapa 4 (R9, R14, R16-R18, D3-D5) e trocar o FR do elemento raiz por um ponteiro ao spec-01 FR-014.
