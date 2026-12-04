@@ -14,14 +14,16 @@ site inteiro; o CSS de cada página é gerado a partir dela.
   recebe a classe do estilo escolhido na página, ou a do estilo padrão quando a página não indica.
   A classe base (`.page-title`) leva o bloco `base`.
 - **R-S02 — CSS por página.** O CSS de cada página contém só os elementos e estilos que ela usa,
-  gerados desta spec única. Uma página não sobrescreve estilos do catálogo.
+  gerados desta spec única. Uma página não sobrescreve estilos do catálogo. Partes e estados de
+  um recurso que a página não usa podem ser omitidos (ex.: `logo-legenda` numa página cujos logos
+  não têm legenda); quando a página passa a usá-lo, as regras dele entram no CSS dela.
 - **R-S03 — Sem prefixo de página.** As regras de elementos do catálogo não são prefixadas pela
   raiz da página (`.sobre-page …`): elas são idênticas em todas as páginas, então carregá-las mais
   de uma vez no SPA não gera conflito. Substitui a regra R-01 do catálogo antigo.
 - **R-S04 — Só tokens.** Cor, fonte, tamanho, espaçamento e ícones vêm de tokens. Valores
   literais apenas para o que não é escala (`700`, `uppercase`, `0.03em`, `flex`).
-- **R-S05 — Breakpoints fixos.** Blocos responsivos usam apenas os breakpoints do `scale.css`:
-  `@768`, `@1024`, `@1280` (mobile-first, `min-width`).
+- **R-S05 — Breakpoints fixos.** Blocos responsivos usam apenas os breakpoints fixados pela
+  constituição (Princípio VI), escritos `@768`, `@1024`, `@1280` (mobile-first, `min-width`).
 - **R-S06 — Configurações da página viram variáveis CSS.** Uma configuração `{chave: …}` da página
   é passada ao HTML como variáveis inline `--<chave>` e `--<chave>-<bp>`; a ficha de estilo do
   elemento lê essas variáveis. Ex.: `{colunas: 1 → 2 @768 → 3 @1280}` →
@@ -74,6 +76,17 @@ estilos:
 
 Um estilo sem diferenças em relação à base é escrito `padrao: (sem alterações)`; a classe
 existe no HTML, mas não gera regra no CSS.
+
+Cada ficha tem no máximo um bloco `estados:`. Os seletores de `estados` e das linhas de um estilo
+são relativos ao elemento (`.link-item`) ou ao estilo (`.link-item--ciano`):
+
+| Escrita | Significa | Exemplo → CSS |
+|---|---|---|
+| começa com `:`, `::` ou `[` | o próprio elemento | `:hover` → `.link-item:hover` |
+| `&` | o próprio elemento, com classe ou tag | `&.is-selecionado` → `.link-item--ciano.is-selecionado`; `ol& > .text-list-item` → `ol.text-list > .text-list-item` |
+| nome de parte ou `.classe` | descendente | `accordion-icon` → `.accordion--vidro .accordion-icon` |
+| `>` no início | filho direto (não atinge elementos aninhados do mesmo tipo) | `> accordion-content` → `.accordion--vidro > .accordion-content` |
+| `@<bp> <seletor>` | o estado só a partir do breakpoint | `@1024 .nav-menu-item:hover` → `@media (min-width: 1024px) { .nav-menu-item:hover }` |
 
 ## 4. Exemplos
 

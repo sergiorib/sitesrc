@@ -1,46 +1,39 @@
-# Implementation Plan: Estrutura e Estilização da Página "Formação" (`formacao.astro`)
+# Implementation Plan: Página "Formação" (`formacao.astro`)
 
-**Branch**: `spec-04_formacao` | **Date**: 2026-11-09 | **Spec**: [.specify/specs/spec-04_formacao/spec.md](./spec.md)
+**Branch**: `spec-04_formacao` | **Date**: 2026-11-09 (Updated: 2026-12-04 — adequação do GSK, issue #43) | **Spec**: [spec.md](./spec.md)
 
-**Input**: Feature specification from `.specify/specs/spec-04_formacao/spec.md`
-
----
+> Este plano descreve a implementação **atual** (página no modelo em camadas). A versão anterior, com classes
+> próprias da página (`.panel-container`, `.section-group`, `.formacao-card`, `.course-title`), formações escritas
+> na marcação e medidas fixas, está no histórico do git e no [registro de migração](migracao.md).
 
 ## Summary
 
-Implementar a página "Formação" (`pages/formacao/formacao.astro`), estruturada com título principal "Formação" em Barlow Condensed, contendo 3 seções distintas ('Acadêmica', 'Idiomas' e 'Treinamentos'), cada uma com seu título correspondente e cards contendo logos institucionais centralizados, título da formação e badges em fonte monoespaçada. A estilização utiliza CSS3 puro seguindo o Design System do portfólio. A página é rigorosamente desacoplada e modular, integrada dinamicamente dentro do Main Container da SPA Astro.
-
----
+A página é o documento `pages/spa/formacao.astro`: monta, com componentes do catálogo, o título "Formação" e as
+três seções ('Acadêmica', 'Idiomas', 'Treinamentos'), cada uma com um grid de cards (logo, título e, quando o item
+tem `badge`, o selo), um card por item de `formacao.json`, conforme a seção **Estrutura** da spec. É carregada
+pelo roteador da moldura (spec-01).
 
 ## Technical Context
 
-**Language/Version**: Astro (componentes `.astro`), HTML5 Semântico, CSS3 Puro / Vanilla CSS.  
-**Primary Dependencies**: Astro (apenas para build estático e estrutura de componentes). Zero dependências de UI externas (sem React, Vue, Svelte, Tailwind, Bootstrap ou CSS-in-JS).  
-**Storage**: N/A (conteúdo e dados de formação estáticos).  
-**Testing**: Cenários de validação end-to-end descritos em [quickstart.md](./quickstart.md), validação de build e responsividade.  
-**Target Platform**: Navegadores Web Modernos (Evergreen Browsers).  
-**Project Type**: Submódulo de Página de SPA em Astro SSG.  
-**Performance Goals**: Tempo de renderização/injeção < 150ms; zero layout shift na injeção; zero dependências pesadas de runtime.  
-**Constraints**: Gradiente global `#16222A` a `#3A6073`; gradiente dos cards `#FFF8D6` a `#FFFFFF`; borda `#0381B0`; tipografia Barlow Condensed e fontes monoespaçadas (`Consolas`/`Courier New`); rotas absolutas para assets em `/pages/formacao/assets/images/`.  
-**Scale/Scope**: 1 página principal (`formacao.astro`), 3 seções estruturadas, cards modulares, 1 folha de estilo CSS pura (`formacao.css`) e 5 imagens institucionais.
+**Language/Version**: Astro (componentes `.astro`, SSG), HTML5, CSS3 puro. Sem JavaScript próprio.
+**Primary Dependencies**: Astro (build). Nenhuma dependência de runtime no cliente.
+**Storage**: N/A — formações em `pages/formacao/data/formacao.json`, lidas no build.
+**Testing**: cenários de aceitação da spec (§3) e critérios de sucesso (§8), conferidos no navegador; `npm run build`.
+**Target Platform**: navegadores modernos, do celular (~375px) a 1920px+.
+**Project Type**: página de conteúdo da SPA (fragmento injetado pelo roteador).
+**Performance Goals**: renderização em < 150ms (SC-001).
 
----
+## Constitution Check (v2.1.0)
 
-## Constitution Check
-
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
-
-| Princípio Constitucional | Exigência | Conformidade no Plano | Status |
-|---|---|---|---|
-| **I. Stack Tecnológica Mandatória** | Astro exclusivo para `.astro`/SSG; CSS3 puro; Vanilla JS nativo | Componentes `.astro` sem scripts desnecessários; CSS puro nativo com variáveis e gradientes. | **PASS** |
-| **II. Estrutura e Separação de Preocupações** | Páginas em `pages/`; cada página com subdiretórios próprios de `css/`, `images/`, `js/` | Todo o código reside em `pages/formacao/`, com estilos em `pages/formacao/assets/css/` e imagens em `pages/formacao/assets/images/`. | **PASS** |
-| **III. Arquitetura de Design e UI** | Cada página define sua arquitetura de design em CSS puro | Paleta, gradientes e layout implementados autonomamente em `pages/formacao/assets/css/formacao.css`. | **PASS** |
-| **IV. Workflow e Automação** | Git e GitHub CLI (`gh`) para versionamento e automação | Branch `spec-04_formacao` e commits atômicos estruturados. | **PASS** |
-| **V. Convenção de Nomenclatura Spec-Kit** | Padrão `spec-[numero]_[nome].md` salvo em `.specify/specs/` | Especificação registrada em `.specify/specs/spec-04_formacao/` e `.specify/specs/spec-04_formacao.md`. | **PASS** |
-
-*Resultado do Gate*: **TODOS OS GATES CONSTITUCIONAIS APROVADOS (5/5)**.
-
----
+| Princípio | Como a página cumpre | Status |
+|---|---|---|
+| I. Stack mandatória | Astro só para componentes e build; CSS puro; sem JS próprio. | PASS |
+| II. Estrutura de páginas | Fonte única `pages/spa/formacao.astro`; `pages/formacao/` só com `assets/` e `data/`; CSS importado no frontmatter; logos por caminho absoluto. | PASS |
+| III. Design e UI | Aparência só pelos estilos de `estilos.md`; `formacao.css` contém apenas os elementos e estilos que a página usa. | PASS |
+| IV. Integridade do repositório | Texto em LF; os logos (PNG) marcados como binários pelo `.gitattributes`. | PASS |
+| V. Nomenclatura de specs | `.specify/specs/spec-04_formacao/` com `spec.md`, `plan.md`, `tasks.md`. | PASS |
+| VI. Responsiva e fluida | Tamanhos só pelos tokens de `scale.css`; colunas dos grids por variáveis inline (`--colunas-768`, `--colunas-1024`). | PASS |
+| VII. Especificação em camadas | Estrutura na spec (§4), elementos em `elementos.md`, estilos em `estilos.md`. | PASS |
 
 ## Project Structure
 
@@ -48,39 +41,26 @@ Implementar a página "Formação" (`pages/formacao/formacao.astro`), estruturad
 
 ```text
 .specify/specs/spec-04_formacao/
-├── spec.md              # Especificação funcional completa
-├── plan.md              # Este plano de arquitetura técnica
-├── research.md          # Pesquisa e fundamentação de decisões técnicas
-├── data-model.md        # Modelo de dados e entidades visuais
-├── quickstart.md        # Roteiro de validação end-to-end
-├── contracts/           # Contratos formais da arquitetura
-│   └── ui-contracts.md
-└── checklists/          # Checklist de qualidade de requisitos
-    └── requirements.md
+├── spec.md            # o quê (vigente)
+├── plan.md            # como (este arquivo)
+├── tasks.md           # andamento
+├── migracao.md        # registro da migração para o modelo em camadas (2026-11-20)
+└── research.md · data-model.md · quickstart.md · contracts/ui-contracts.md
+                       # histórico da implementação anterior (marcados como substituídos)
 ```
 
-### Source Code (repository root)
+### Source Code
 
-```text
-pages/
-└── formacao/
-    ├── formacao.astro                  # Página principal exportando #page-content
-    └── assets/
-        ├── css/
-        │   └── formacao.css            # Estilos CSS3 puros isolados da página
-        └── images/                     # Logos institucionais e de idiomas
-            ├── logo-estacio.png
-            ├── logo-estacio-uniradial.png
-            ├── logo_ingles.png
-            ├── logo_espanhol.png
-            └── logo_enap.png
-```
+A árvore de `pages/formacao/` está na spec §2.1. Correspondência com a spec:
 
-**Structure Decision**:
-A organização modular em `pages/formacao/` assegura o isolamento de escopo sem poluir arquivos globais do projeto. A página principal `formacao.astro` orquestra as três seções ('Acadêmica', 'Idiomas', 'Treinamentos') e a injeção na SPA ocorre por meio do nó `#page-content`, mantendo a estabilidade do layout mestre.
+| Parte | Arquivo(s) | Requisitos |
+|---|---|---|
+| Página | `pages/spa/formacao.astro` | FR-001, FR-003, FR-004, FR-006 |
+| Elementos | `pages/spa/components/elementos/` — `Container`, `PageTitle`, `Subsection`, `Grid`, `Card`, `Logo`, `Header`, `Badge` (o `page-root` é marcação direta, por regra) | FR-003 |
+| CSS | `pages/formacao/assets/css/formacao.css` (+ `scale.css`, `tokens.css`) | FR-001, FR-007 |
+| Dados | `pages/formacao/data/formacao.json` | FR-004, FR-005 |
+| Logos | `pages/formacao/assets/images/` | spec §10 |
 
----
+## Pendências conhecidas
 
-## Complexity Tracking
-
-> *Nenhuma complexidade adicional ou violação constitucional identificada.*
+Nenhuma.

@@ -16,7 +16,8 @@ A spec da página só referencia elementos pelo nome; tudo o que está aqui vale
 - **R-E03 — Nível de heading pelo contexto.** O nível de um título é definido pelo container
   onde o elemento está (ex.: `header` em `panel` → `h2`; em `card` → `h3`), não pela página.
 - **R-E04 — Um elemento por estrutura.** Elementos com a mesma estrutura são unificados; o que
-  muda entre eles vira estilo. (Ex.: `card-title` foi unificado em `header`.)
+  muda entre eles vira estilo. (Ex.: `card-title` foi unificado em `header`.) Antes de criar um
+  elemento, aplica-se o critério de equivalência (§5).
 - **R-E05 — Uma ficha por elemento**, agrupadas por categoria. Campos sem conteúdo ficam fora.
 - **R-E06 — Estados usam `is-<estado>`.** Estados de uma parte (ex.: estrela ativa) usam a classe
   `is-<estado>` (`.star-rating-star.is-ativa`), nunca `--`, que é reservado para estilos (R-S01).
@@ -57,15 +58,26 @@ Regras:
 
 ## 4. Categorias
 
-1. Layout — `page-root`, `grid`, `vertical-list`, `subsection`
-2. Títulos — `page-title`, `header`
-3. Containers — `panel`, `card`
-4. Texto — `paragraph`
-5. Listas e itens — `legend`, `legend-item`, `skill-item`
-6. Separadores — `divider`
-7. Mídia — ícones e logos
+As fichas são agrupadas por categoria em [elementos.md](elementos.md), que é o dono da lista de
+categorias. Um elemento novo entra numa categoria existente; uma categoria nova só quando nenhuma serve.
 
-## 5. Exemplos de fichas
+## 5. Critério de equivalência (reusar antes de criar)
+
+Um item de página **equivale** a um elemento do catálogo quando as três condições valem:
+1. **Mesma função** na página (ex.: título de container, lista vertical, selo de período).
+2. **Mesmo esqueleto HTML**: mesma tag raiz e mesmas partes, aceitando partes opcionais.
+3. **Mesmos tipos de filho** aceitos.
+
+Diferenças apenas de cor, fonte, tamanho, espaçamento, borda ou sombra **não** criam elemento
+novo: são estilo, escolhido entre os existentes em [estilos.md](estilos.md). Diferença de nome também
+não: `period-badge` e `badge`, `card-title` e `header` são o mesmo elemento.
+
+Quando um item atende 1 e 3 mas o esqueleto difere só por uma parte a mais ou a menos, o caminho é
+**estender** o elemento existente, de forma compatível (parte, filho ou configuração opcional que, por
+padrão, mantém o HTML e a aparência das páginas que já o usam). Quando a função é outra, é **elemento
+novo**, mesmo que o HTML pareça igual.
+
+## 6. Exemplos de fichas
 
 ```
 ### page-title

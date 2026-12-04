@@ -9,6 +9,12 @@ description: "Lista de tarefas executáveis para a implementação da Página 'M
 **Tests**: Validação visual e de integração guiada por [quickstart.md](./quickstart.md)  
 **Organization**: Tarefas agrupadas por fases de infraestrutura, fundamentação e User Stories para execução e validação incrementais.
 
+> **Nota (2026-12-04):** as fases 1 a 7 registram a implementação anterior, com classes próprias da página
+> (`.contacts-page`, `.contact-grid`, `.contact-card`), dados no frontmatter e medidas fixas; a página foi depois
+> migrada para o modelo em camadas (ver [migracao.md](./migracao.md) e [plan.md](./plan.md)). Os nomes, valores,
+> caminhos e números de requisito citados nas fases 1 a 9 são históricos: `pages/contatos/contatos.astro` não existe
+> mais (fonte única `pages/spa/contatos.astro`), o FR-007 de T008 é hoje a seção 6 da spec e o FR-010.3 virou FR-010.2.
+
 ## Formato: `- [x] [ID] [P?] [Story?] Descrição com caminho de arquivo`
 
 - **[P]**: Tarefa executável em paralelo (arquivos distintos, sem dependências de bloqueio)
@@ -119,3 +125,16 @@ description: "Lista de tarefas executáveis para a implementação da Página 'M
 - [x] T022 [US2] CSS gerado a partir de estilos.md — `pages/contatos/assets/css/contatos.css`
 - [x] T023 [US2] Script de cópia (delegação idempotente, Clipboard API + fallback, feedback de 1,8s) — `pages/contatos/assets/js/contatos.js`
 - [x] T024 Executar `npm run build` e validar na SPA: cópia, feedback, nenhum destino aberto ao copiar, clique no cartão ainda abre o destino, revisitas sem listener duplicado, 375px e 1366px sem rolagem horizontal
+
+---
+
+## Adequação do GSK (issue #43 — 2026-12-04)
+
+**Objetivo**: spec, plan e tasks coerentes com o código e com a constituição 2.1.0, sem regras repetidas. Andamento em `docs/tarefas/adequacao-gsk.md`.
+
+- [X] T025 Conferir a seção Estrutura, os textos e as fontes de dados contra `pages/spa/contatos.astro`, `contatos.css`, `contatos.json`, `contatos.js` e `LinkCard.astro`; sem divergência código × spec — `spec.md`
+- [X] T026 FR-002 passa a apontar para o contrato de fragmento (spec-01 FR-014); §2 aponta para a spec-01 FR-006.3 em vez de citar o `ROUTE_PARENT_MAP`; FR-007 a FR-009 viram um ponteiro para a constituição (Princípio VI) — `spec.md`
+- [X] T027 FR-006 e FR-010.1/FR-010.2 repetiam a ficha de `link-card` (destino e comportamento "copiar"): viram ponteiros; o antigo FR-010.3 (específico da página) vira FR-010.2 — `spec.md`
+- [X] T028 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9, que também dizia "sem JavaScript próprio", contrariando o FR-010); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
+- [X] T029 Reescrever o plano para a implementação atual (Constitution Check 2.1.0) e marcar como histórico `research.md`, `data-model.md` e `quickstart.md` — `plan.md`
+- [X] T030 Executar `npm run build` sem erros — raiz do projeto

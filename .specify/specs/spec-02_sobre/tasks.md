@@ -9,6 +9,10 @@ description: "Lista de tarefas executáveis para a implementação da Página 'S
 **Tests**: Validação visual e de integração guiada por [quickstart.md](./quickstart.md)  
 **Organization**: Tarefas agrupadas por fases de infraestrutura, fundamentação e User Stories para execução e validação incrementais.
 
+> **Nota (2026-12-03):** as fases 1 a 7 registram a implementação anterior, com componentes próprios em
+> `pages/sobre/components/` e medidas fixas; a página foi depois migrada para o modelo em camadas
+> (`pages/spa/sobre.astro`, ver [plan.md](./plan.md)). Os nomes e valores citados nelas são históricos.
+
 ## Formato: `- [x] [ID] [P?] [Story?] Descrição com caminho de arquivo`
 
 - **[P]**: Tarefa executável em paralelo (arquivos distintos, sem dependências de bloqueio)
@@ -109,3 +113,15 @@ description: "Lista de tarefas executáveis para a implementação da Página 'S
 
 - [X] T021 Apagar as 13 imagens que nenhum arquivo do site usa: `git.svg` (a habilidade "GIT" usa `conceito.svg`), `icon-dax.png`, `icon-javascript.png`, `icon-python.png`, `icon-pytorch.png`, `icon-r.png`, `icon-scikit-learn.png`, `icon-sql.png`, `icon-tensorflow.png`, `icon-xgboost.png`, `math.svg`, `python-plain.svg` e `python.svg`; retirar `git.svg` da árvore da §2 — `pages/sobre/assets/images/`
 - [X] T022 Executar `npm run build` e confirmar que todas as imagens referenciadas pela página existem em `dist/pages/sobre/assets/images/`
+
+---
+
+## Adequação do GSK (issue #43 — 2026-12-03)
+
+**Objetivo**: spec, plan e tasks coerentes com o código e com a constituição 2.1.0, sem regras repetidas. Andamento em `docs/tarefas/adequacao-gsk.md`.
+
+- [X] T023 Conferir a seção Estrutura, os textos e as fontes de dados contra `pages/spa/sobre.astro` e `sobre.css` (sem divergências) — `spec.md`
+- [X] T024 FR-017 passa a apontar para o contrato de fragmento (spec-01 FR-014); FR-019 a FR-021 viram um ponteiro para a constituição (Princípio VI) — `spec.md`
+- [X] T025 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros); referência ao antigo "Princípio II, item 5" (@dados.cv) — `spec.md`
+- [X] T026 Reescrever o plano para a implementação atual e marcar como histórico `research.md`, `data-model.md`, `quickstart.md` e `checklists/requirements.md` — `plan.md`
+- [X] T027 Executar `npm run build` sem erros — raiz do projeto

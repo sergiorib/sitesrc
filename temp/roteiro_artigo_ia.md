@@ -2,7 +2,7 @@
 
 A página de resumo é gerada pelo modelo de artigo (spec-08) com o comando `/novo-artigo`.
 As páginas de cada conceito são HTML estáticos feitos fora do GSK, copiados para o projeto e adaptados à SPA
-com o roteiro [docs/04_prompt_integracao_paginas_estaticas.md](../docs/04_prompt_integracao_paginas_estaticas.md),
+com o comando [`/integrar-pagina-estatica`](../.claude/commands/integrar-pagina-estatica.md),
 que monta a trilha "Artigos / <Resumo> / <Conceito>".
 
 1. **Abra a branch.** Parta da `main` atualizada e crie `feat/artigo-ia`.
@@ -22,9 +22,8 @@ que monta a trilha "Artigos / <Resumo> / <Conceito>".
 5. **Gere a página de resumo.** Rode `/novo-artigo docs/exemplos/novo_artigo_<slug>.txt`.
    O comando cria a página, coloca os conceitos no menu dela e troca o link no catálogo de Artigos.
 
-6. **Adapte os HTML à SPA.** Copie `docs/04_prompt_integracao_paginas_estaticas.md` para o chat e preencha
-   só a Parte A:
-   - **tipo:** artigo;
+6. **Adapte os HTML à SPA.** Rode `/integrar-pagina-estatica` com a ficha:
+   - **tipo:** subpágina de artigo;
    - **páginas:** uma linha para cada HTML de conceito, com a página de resumo como pai;
    - **onde é chamada:** a página de resumo;
    - **outros campos:** links entre as páginas e imagens.

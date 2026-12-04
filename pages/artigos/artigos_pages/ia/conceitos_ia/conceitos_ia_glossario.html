@@ -9,25 +9,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    body:has(> #page-content.st-glossario){margin:0}
-    .st-glossario{--punch-red:#e63946;--honeydew:#f1faee;--frosted-blue:#a8dadc;--cerulean:#457b9d;--oxford-navy:#1d3557;background:var(--honeydew);color:var(--oxford-navy);font-family:Inter,sans-serif;line-height:1.5}
-    .st-glossario *,.st-glossario *::before,.st-glossario *::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
-    .st-glossario h1,.st-glossario h2,.st-glossario h3,.st-glossario p{margin:0;font-size:inherit;font-weight:inherit}
-    .st-glossario a{color:inherit;text-decoration:inherit}
-    .st-glossario button,.st-glossario input,.st-glossario select{font:inherit;color:inherit;margin:0}
-    .st-glossario button{background:transparent;cursor:pointer}
-    .st-glossario svg{display:block}
-    .st-glossario .no-scrollbar::-webkit-scrollbar{display:none}
-    .st-glossario .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
-    .st-glossario mark{background:var(--frosted-blue);color:var(--oxford-navy);padding:.1rem .25rem;border-radius:.25rem;font-weight:600}
-    .st-glossario .letter-anchor{scroll-margin-top:135px}
-    @media(min-width:768px){.st-glossario .letter-anchor{scroll-margin-top:115px}}
+    body:has(> #page-content.art-conceitos-ia-glossario){margin:0}
+    .art-conceitos-ia-glossario{--punch-red:#e63946;--honeydew:#f1faee;--frosted-blue:#a8dadc;--cerulean:#457b9d;--oxford-navy:#1d3557;background:var(--honeydew);color:var(--oxford-navy);font-family:Inter,sans-serif;line-height:1.5}
+    .art-conceitos-ia-glossario *,.art-conceitos-ia-glossario *::before,.art-conceitos-ia-glossario *::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+    .art-conceitos-ia-glossario h1,.art-conceitos-ia-glossario h2,.art-conceitos-ia-glossario h3,.art-conceitos-ia-glossario p{margin:0;font-size:inherit;font-weight:inherit}
+    .art-conceitos-ia-glossario a{color:inherit;text-decoration:inherit}
+    .art-conceitos-ia-glossario button,.art-conceitos-ia-glossario input,.art-conceitos-ia-glossario select{font:inherit;color:inherit;margin:0}
+    .art-conceitos-ia-glossario button{background:transparent;cursor:pointer}
+    .art-conceitos-ia-glossario svg{display:block}
+    .art-conceitos-ia-glossario .no-scrollbar::-webkit-scrollbar{display:none}
+    .art-conceitos-ia-glossario .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+    .art-conceitos-ia-glossario mark{background:var(--frosted-blue);color:var(--oxford-navy);padding:.1rem .25rem;border-radius:.25rem;font-weight:600}
+    .art-conceitos-ia-glossario .letter-anchor{scroll-margin-top:135px}
+    @media(min-width:768px){.art-conceitos-ia-glossario .letter-anchor{scroll-margin-top:115px}}
   </style>
 </head>
 <body>
-<div id="page-content" class="page-content-wrapper st-glossario" data-page-id="artigos-inteligencia-artificial-glossario" data-page-title="Glossário de Inteligência Artificial" data-parent-route="/artigos">
+<div id="page-content" class="page-content-wrapper art-conceitos-ia-glossario" data-page-id="artigos-conceitos-ia-glossario" data-page-title="Glossário" data-parent-route="/artigos" data-breadcrumbs='[{"rotulo": "Artigos", "url": "/spa/artigos/"}, {"rotulo": "Conceitos de IA", "url": "/pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia.html"}]'>
 <script>
-(function(){var config={important:'.st-glossario',corePlugins:{preflight:false},theme:{extend:{colors:{'punch-red':'var(--punch-red)','honeydew':'var(--honeydew)','frosted-blue':'var(--frosted-blue)','cerulean':'var(--cerulean)','oxford-navy':'var(--oxford-navy)'},fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','monospace']}}}};if(window.tailwind){setTimeout(function(){window.tailwind.config=config},0);return}var cdn=document.createElement('script');cdn.src='https://cdn.tailwindcss.com/3.4.17';cdn.onload=function(){window.tailwind.config=config};document.head.appendChild(cdn)})();
+(function(){var config={important:'.art-conceitos-ia-glossario',corePlugins:{preflight:false},theme:{extend:{colors:{'punch-red':'var(--punch-red)','honeydew':'var(--honeydew)','frosted-blue':'var(--frosted-blue)','cerulean':'var(--cerulean)','oxford-navy':'var(--oxford-navy)'},fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','monospace']}}}};if(window.tailwind){setTimeout(function(){window.tailwind.config=config},0);return}var cdn=document.createElement('script');cdn.src='https://cdn.tailwindcss.com/3.4.17';cdn.onload=function(){window.tailwind.config=config};document.head.appendChild(cdn)})();
 </script>
 <div class="min-h-screen flex flex-col antialiased selection:bg-punch-red selection:text-white">
 <header class="bg-oxford-navy text-honeydew border-b-4 border-punch-red">
@@ -194,6 +194,9 @@ const categoryStyles={
 "Processamento de Linguagem":"bg-honeydew text-oxford-navy border-oxford-navy/30"
 };
 const container=document.getElementById('glossary-container'),nav=document.getElementById('alphabet-nav'),search=document.getElementById('search-input'),clear=document.getElementById('clear-search'),filter=document.getElementById('category-filter'),status=document.getElementById('results-status'),reset=document.getElementById('reset-filters-btn'),empty=document.getElementById('empty-state'),topBtn=document.getElementById('back-to-top');
+// Na SPA quem rola é o #page-content-host; no acesso direto, a janela (spec-06 §2)
+const pageRoot=document.querySelector('.art-conceitos-ia-glossario'),scrollHost=document.getElementById('page-content-host'),scroller=scrollHost||window;
+const scrollTop=()=>scrollHost?scrollHost.scrollTop:window.scrollY,scrollerTop=()=>scrollHost?scrollHost.getBoundingClientRect().top:0;
 document.getElementById('total-count').textContent=glossaryData.length;
 [...new Set(glossaryData.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;filter.appendChild(o)});
 const sorted=[...glossaryData].sort((a,b)=>a.term.localeCompare(b.term,'pt-BR',{sensitivity:'base'}));
@@ -215,9 +218,12 @@ function resetAll(){search.value='';filter.value='all';render();search.focus()}
 search.addEventListener('input',render);filter.addEventListener('change',render);
 clear.addEventListener('click',()=>{search.value='';render();search.focus()});
 reset.addEventListener('click',resetAll);document.getElementById('empty-reset-btn').addEventListener('click',resetAll);
-function onScroll(){if(window.scrollY>400){topBtn.classList.remove('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.add('opacity-100','pointer-events-auto','translate-y-0')}else{topBtn.classList.add('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.remove('opacity-100','pointer-events-auto','translate-y-0')}
-let current='';document.querySelectorAll('.letter-anchor').forEach(s=>{if(s.getBoundingClientRect().top<=165)current=s.id.replace('letra-','')});document.querySelectorAll('.alpha-link').forEach(a=>{const active=a.dataset.letter===current;a.classList.toggle('bg-punch-red',active);a.classList.toggle('text-white',active);a.classList.toggle('text-[#111111]',!active)})}
-window.addEventListener('scroll',onScroll,{passive:true});topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));render();
+function onScroll(){
+// Página substituída pela navegação SPA: remove o listener
+if(!pageRoot||!pageRoot.isConnected){scroller.removeEventListener('scroll',onScroll);return}
+if(scrollTop()>400){topBtn.classList.remove('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.add('opacity-100','pointer-events-auto','translate-y-0')}else{topBtn.classList.add('opacity-0','pointer-events-none','translate-y-4');topBtn.classList.remove('opacity-100','pointer-events-auto','translate-y-0')}
+let current='';document.querySelectorAll('.letter-anchor').forEach(s=>{if(s.getBoundingClientRect().top-scrollerTop()<=165)current=s.id.replace('letra-','')});document.querySelectorAll('.alpha-link').forEach(a=>{const active=a.dataset.letter===current;a.classList.toggle('bg-punch-red',active);a.classList.toggle('text-white',active);a.classList.toggle('text-[#111111]',!active)})}
+scroller.addEventListener('scroll',onScroll,{passive:true});topBtn.addEventListener('click',()=>scroller.scrollTo({top:0,behavior:'smooth'}));render();
 })();
 </script>
 </div>

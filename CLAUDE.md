@@ -1,43 +1,75 @@
-# Constituição Técnica e Fluxo Google Spec Kit (GSK)
+# CLAUDE.md — sitesrc
 
-## Fonte de Verdade (Single Source of Truth)
-Este projeto segue rigorosamente o fluxo **Specification-Driven Development** via Google Spec Kit.
-- Antes de escrever ou modificar qualquer código em `pages/`, leia obrigatoriamente:
-  1. A constituição do projeto: `.specify/memory/constitution.md`.
-  2. A especificação da página/feature em foco: `.specify/specs/spec-XX_<feature>/` (`spec.md`, `plan.md`, `tasks.md`).
-  3. As specs transversais do modelo em camadas em `.specify/catalog/` (ver abaixo).
+Site-portfólio em Astro (SPA), desenvolvido por **Specification-Driven Development** com o Google Spec Kit (GSK, pasta `.specify/`).
+Cada regra tem um único dono; este arquivo diz **onde ler** e guarda só o que é operacional: comandos, ambiente, git e fluxo de sessão.
 
-## Especificação em Camadas (Princípio VII da constituição)
-As páginas são especificadas em três camadas, cada uma com uma única responsabilidade:
+## Onde está cada regra (ler antes de agir)
 
-| Camada | Arquivo | Define | Formato |
-|---|---|---|---|
-| **Página** | seções **Estrutura**, **Textos** e **Fontes de dados** do `spec.md` da feature | *o que* a página monta: elementos, hierarquia, textos, configurações e estilos escolhidos | `.specify/catalog/notacao-estrutura.md` |
-| **Elementos** | `.specify/catalog/elementos.md` | *o que cada elemento é*: HTML completo, filhos, configurações, estilos disponíveis, comportamento | `.specify/catalog/formato-elementos.md` |
-| **Estilos** | `.specify/catalog/estilos.md` | *como cada estilo aparece*, só com tokens | `.specify/catalog/formato-estilos.md` |
+| Antes de… | Leia |
+|---|---|
+| alterar código em `pages/` ou qualquer spec | a constituição, `.specify/memory/constitution.md` |
+| mexer numa página ou feature | a pasta da spec (`spec.md`, `plan.md`, `tasks.md`), ver índice abaixo |
+| mexer em elemento, estilo ou na Estrutura de uma página | `.specify/catalog/elementos.md`, `estilos.md` e o formato de cada um (`notacao-estrutura.md`, `formato-elementos.md`, `formato-estilos.md`) |
+| criar elemento ou estilo novo | o critério de equivalência, `formato-elementos.md` §5 (só criar se nenhum existente servir) |
+| mexer em subpágina HTML legada (projeto do Portfólio, glossário) | spec-06 §2 (isolamento) e spec-01 FR-014 (contrato de fragmento) |
 
-Correspondência com o código:
-- Página → `pages/spa/<pagina>.astro`, fonte única (constituição, Princípio II); `pages/<pagina>/` guarda só `assets/` e `data/`, sem cópia da página.
-- Elemento → componente `pages/spa/components/elementos/<Elemento>.astro`; classe CSS = nome do elemento (`.grid`).
-- Estilo → classe `.<elemento>--<estilo>` (`.page-title--claro`), escolhida conforme a spec da página.
-- Estilos → CSS da página (`pages/<pagina>/assets/css/<pagina>.css`), contendo só os elementos e estilos que a página usa; sem prefixo de página e sem sobrescrever o catálogo.
-- Tokens → `pages/spa/assets/css/scale.css` (escala) e `pages/spa/assets/css/tokens.css` (cores, gradientes, sombras, raios, fontes).
-- Configurações da página (`{colunas: …}`, `{direcao: …}`) → variáveis CSS inline (`--colunas-768`); breakpoints apenas 768, 1024 e 1280.
-- Fontes de dados → `pages/<pagina>/data/*.json`.
+Princípios da constituição: I Stack (Astro + CSS puro + Vanilla JS) · II Estrutura de páginas · III Design e UI · IV Integridade do repositório · V Nomenclatura das specs · VI Apresentação responsiva e fluida · VII Especificação em camadas.
 
-A moldura da SPA (spec-01), todas as páginas (spec-02 a spec-07) e o **modelo de artigo** (spec-08: `pages/artigos/_ArtigoLayout.astro` + dados em `pages/artigos/data/artigos/<slug>.json`) usam o modelo em camadas. Artigos novos são criados com o comando `/novo-artigo`. Os elementos da moldura têm nomes próprios e seus ids são ganchos estáveis do JS de navegação (spec-01 FR-003). Exceção: as subpáginas de projeto do Portfólio (`pages/portfolio/projetos/`) e as subpáginas de artigo ainda em HTML (ex.: glossários em `pages/artigos/artigos_pages/`) são HTML estático legado e só adotam o modelo quando forem reescritas (Princípio VII); mesmo assim seguem o contrato de fragmento da SPA e têm estilos/scripts restritos à própria página (ver spec-06 §2). Documentos do modelo anterior ficam em `.specify/catalog/arquivo/` (só histórico).
-- **Elemento ou estilo novo:** compare primeiro com o catálogo pelo critério de equivalência de `.specify/catalog/plano-migracao.md` (§3); só crie quando nenhum existente servir.
+### Índice das specs (`.specify/specs/`)
 
-## Stack e Regras Arquiteturais
-- **Framework:** Astro (arquitetura SPA, componentes `.astro`, estilos isolados `.css`, scripts modulares `.js`). `pages/` é o diretório de roteamento: auxiliares que não são páginas têm nome iniciado por `_` (ex.: `_config.js`).
-- **Nomenclatura Estrita:** Respeitar exatamente os nomes de elementos, estilos, classes CSS e componentes definidos nas specs e no catálogo. Nunca renomear sem atualizar a spec primeiro.
-- **Assets:** Ícones e imagens de páginas devem respeitar os diretórios especificados (ex: `pages/sobre/assets/images/`), com caminhos absolutos.
+| Spec | Cobre | Código principal |
+|---|---|---|
+| spec-01 SPA | moldura, roteador, menu, trilha, contrato de fragmento | `pages/spa/spa.astro`, `pages/spa/assets/js/router.js` |
+| spec-02 Sobre | página Sobre | `pages/spa/sobre.astro` |
+| spec-03 Histórico | página Histórico | `pages/spa/historico.astro` |
+| spec-04 Formação | página Formação | `pages/spa/formacao.astro` |
+| spec-05 Portfólio | página Portfólio e subpáginas de projeto | `pages/spa/portfolio.astro`, `pages/portfolio/projetos/` |
+| spec-06 Artigos | página Artigos e isolamento das subpáginas legadas | `pages/spa/artigos.astro` |
+| spec-07 Contatos | página Contatos | `pages/spa/contatos.astro` |
+| spec-08 Modelo de artigo | layout e dados dos artigos | `pages/artigos/_ArtigoLayout.astro`, `pages/artigos/data/artigos/` |
 
-## Protocolo de Execução (Regra de Ouro)
-1. **Nunca implementar no escuro:** Se um pedido envolver alteração visual, de layout ou de comportamento, identifique primeiro a camada afetada e verifique se ela já reflete a mudança:
+### Comandos (`.claude/commands/`)
+
+| Comando | Uso |
+|---|---|
+| `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-implement` | ciclo de uma feature: spec → dúvidas → plano → tarefas → implementação |
+| `/speckit-converge` | comparar spec × código e perguntar, a cada divergência, qual dos dois corrigir |
+| `/novo-artigo` | criar um artigo pelo modelo da spec-08 (guia do autor: `docs/05_passo_a_passo_novo_artigo.md`) |
+| `/integrar-pagina-estatica` | integrar à SPA uma subpágina HTML legada (glossário, projeto do Portfólio) |
+
+## Protocolo de execução
+
+1. **Nunca implementar no escuro.** Num pedido de mudança visual, de layout ou de comportamento, identifique a camada afetada e confira se a spec já reflete a mudança:
    - composição da página (elementos, ordem, textos, colunas, estilo escolhido) → **Estrutura** do `spec.md`;
    - HTML, filhos, configurações ou comportamento de um elemento → `elementos.md`;
-   - aparência de um estilo, ou um estilo novo → `estilos.md` (e `tokens.css` se surgir um token).
-2. **Ordem de alteração:** spec da camada afetada → código. Um elemento ou estilo novo é criado primeiro no catálogo e só então usado na página. Alterações em `elementos.md` ou `estilos.md` afetam todas as páginas que usam o elemento/estilo: liste-as e verifique cada uma.
-3. **Sincronização (Converge):** Se houver divergência entre o código atual e a especificação, aponte o conflito antes de alterar arquivos e pergunte se deve atualizar a spec ou o código.
-4. **Validação:** Após alterações em arquivos `.astro`, `.js` ou `.css`, execute `npm run build` ou `npx astro check` para garantir integridade antes de concluir.
+   - aparência de um estilo, ou estilo novo → `estilos.md` (e `tokens.css` se surgir um token).
+2. **Spec antes do código** (const. VII). Mudança em `elementos.md` ou `estilos.md` afeta todas as páginas que usam o elemento/estilo: liste-as e verifique cada uma.
+3. **Divergência código × spec:** aponte o conflito antes de alterar arquivos e pergunte se corrige a spec ou o código. Nunca decida sozinho.
+4. **Nomes:** use exatamente os nomes de elementos, estilos, classes e componentes das specs e do catálogo; renomear exige atualizar a spec primeiro.
+5. **Validação:** depois de alterar `.astro`, `.js` ou `.css`, rode `npm run build` (ou `npx astro check`) antes de concluir; mudança visível também é conferida no navegador.
+
+## Ambiente
+
+Instalação e reprodução do build em outra máquina, passo a passo: `docs/02_configuracoes_de_ambiente.txt` §2.
+
+- **Build:** `npm run build` gera `dist/`. Verificação de tipos: `npx astro check`.
+- **Servidor de desenvolvimento:** configuração `astro-dev` de `.claude/launch.json` (porta 4321; se ocupada, o Astro usa a 4322). Abra a SPA pela raiz e navegue pelo menu: o acesso direto a `/pages/….html` responde 404 no dev.
+- **Site compilado:** configuração `astro-preview` (porta 4330) serve o `dist/`. Use-a para validar imagens: o dev serve imagens que o build não publica e esconde a falta delas.
+- **Dependências:** instalar sempre com `npm ci`, nunca `npm install` (que reescreve o `package-lock.json`). Atualizar Node, npm ou dependências é uma mudança só: `.nvmrc`, `engines` do `package.json` e `package-lock.json` no mesmo commit, validada com `npm run build` + `astro preview`.
+
+## Git
+
+- **Branch por tarefa**, criada a partir da `main` atualizada: `feat/`, `fix/`, `docs/` ou `chore/` + nome curto.
+- **Commits em português:** `tipo(escopo): resumo`, corpo com tópicos do que mudou e `Refs #N` quando houver issue.
+- **Commit só quando pedido.** Arquivos fora do escopo da tarefa ficam fora do commit.
+- **PR para `main`** via `gh`. O merge é feito pelo usuário no GitHub; depois, atualizar a `main` local e apagar a branch.
+
+## Fluxo de sessão
+
+- **Ao começar:** se existir `docs/tarefas/<tarefa>.md`, leia-o e continue do "Próximo passo". Feature com spec usa o `tasks.md` dela; o arquivo de tarefa só aponta para ele.
+- **Tarefa longa:** planeje primeiro, sem alterar nada; registre o plano em `docs/tarefas/<tarefa>.md` quando ela levar mais de uma sessão.
+- **Exploração ampla** (varrer muitos arquivos): use um subagente; para um ou dois arquivos conhecidos, leia direto.
+- **Ao fechar cada etapa:** atualize `docs/tarefas/<tarefa>.md` (feito, decisões com data, próximo passo exato) e o `tasks.md` da spec, se houver.
+- **Regra nova durável:** proponha-a ao usuário para o dono certo (este arquivo só se for operacional); preferência pessoal vai para a memória.
+
+A rotina do lado do autor (sessões, `/clear`, `/compact`) está em `docs/06_rotina_claude_code.md`.

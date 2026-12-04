@@ -27,7 +27,7 @@
 - [X] T016 Comando de criação de artigos — `.claude/commands/novo-artigo.md`
 - [X] T017 `npm run build` e validação na SPA (375 / painel / 1440px) — registro em `migracao.md` §5
 - [X] T018 Aprovação final do responsável (2026-11-27)
-- [ ] T019 PR da branch `feat/modelo-artigo` (a cargo do responsável)
+- [X] T019 PR da branch `feat/modelo-artigo` (PR #37, recuperada na `main` pelo PR #39)
 
 ## Fase 6 — Bloco `subtema` (branch `feat/artigo-sql`)
 - [X] T020 Estilo `subsection:subtema` (equivale a `subsection`: só estilo novo) — `.specify/catalog/estilos.md`, `.specify/catalog/elementos.md`
@@ -38,3 +38,11 @@
 ## Fase 7 — Pasta explícita do artigo (branch `feat/artigo-sql`)
 - [X] T024 Pasta explícita opcional (§2.1, FR-002, FR-010) — `.specify/specs/spec-08_modelo_artigo/spec.md`, `.specify/specs/spec-06_artigos/spec.md`
 - [X] T025 Campo `Pasta:` no comando e no guia — `.claude/commands/novo-artigo.md`, `docs/05_passo_a_passo_novo_artigo.md`
+
+## Fase 8 — Adequação do GSK (issue #43, branch `adequacao-gsk`)
+- [X] T026 Spec × código: pontos que repetiam outros donos viram ponteiros — FR-003 → spec-01 FR-014; FR-005/FR-007 → fichas do `anchor-nav` e do `link-item`; FR-009 → constituição, Princípio VI; §9 sem versão da constituição e sem stack; §10 "Assets" — `spec.md`
+- [X] T027 Comportamentos do `artigo.js` registrados no FR-005 (âncora inicial, trava do item após clique, `pageshow`, limpeza ao trocar de artigo) — `spec.md`
+- [X] T028 §2.1 com `_ArtigoBloco.astro` e o exemplo real de pasta explícita (`linguagens/sql/overview`) — `spec.md`
+- [X] T029 Padrão das subpáginas (`data-page-id`, `data-page-title`, trilha) na §2 e glossários ajustados — `spec.md`, `pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia_glossario.html`, `pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais_glossario.html`
+- [X] T030 plan.md reescrito para a implementação atual (Constitution Check 2.1.0)
+- [X] T031 `npm run build` e conferência na SPA

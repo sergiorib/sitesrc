@@ -1,7 +1,7 @@
 ---
 // EL-08 card — .specify/catalog/elementos.md
 // alinhamento: inicio (padrão, sem variável) | centro → --card-alinhamento: center
-// --card-alinhamento não é registrada com @property: é herdada de propósito por header e badge.
+// --card-alinhamento não é registrada com @property: é herdada de propósito por header, badge e tag-list.
 const { estilo = 'amarelo', alinhamento = 'inicio' } = Astro.props;
 const style = alinhamento === 'centro' ? '--card-alinhamento: center' : undefined;
 ---

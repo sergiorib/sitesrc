@@ -2,9 +2,9 @@
 
 **Feature Branch**: `03-historico`
 
-**Created**: 2026-11-04 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-11-30 — nome da empresa abaixo do logo)
+**Created**: 2026-11-04 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-11-30 — nome da empresa abaixo do logo; 2026-12-03 — adequação do GSK, issue #43)
 
-**Status**: Em Execução
+**Status**: Concluída
 
 **Input**: User description: "Implementar a página Histórico Profissional no portfólio pessoal, destinada à apresentação estruturada e detalhada das experiências profissionais do proprietário do site.
 
@@ -26,7 +26,7 @@ Este documento define de forma unificada a página "Histórico Profissional": o 
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Histórico" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/historico`, e mantém o item "Histórico" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/historico.astro` (fonte única; Princípio II); o diretório da feature `pages/historico/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
+A página "Histórico" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/historico`, e mantém o item "Histórico" ativo no menu lateral ([spec-01 FR-006.3](../spec-01_spa/spec.md)). A página existe só em `pages/spa/historico.astro` (fonte única; Princípio II); o diretório da feature `pages/historico/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
 
 ### 2.1 Árvore Hierárquica de Páginas da Histórico
 
@@ -200,10 +200,8 @@ O conteúdo acima é o que a página exibe hoje. Os pontos abaixo divergem da ve
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: A lista DEVE renderizar exatamente um card por item de `@dados.experiencias`, na ordem do arquivo, com selos e stack também na ordem do arquivo.
 - **FR-005**: Cada habilidade da stack DEVE usar o estilo indicado no próprio dado (`ardosia` para hard, `turquesa` para soft).
-- **FR-006**: O elemento raiz DEVE conter `id="page-content"`, `data-page-id="historico"` e `data-page-title="Histórico"`.
-- **FR-007**: A página DEVE apresentar proporções confortáveis de leitura com o navegador em 100% de zoom, em qualquer escala de exibição do sistema operacional (100%, 125% e 150%).
-- **FR-008**: Os tamanhos de texto e os espaçamentos DEVEM se adaptar à largura disponível pela escala fluida (`scale.css`), respeitando limites mínimos e máximos.
-- **FR-009**: O aumento do tamanho de fonte configurado nas preferências do navegador DEVE ampliar proporcionalmente os textos da página, sem sobreposição ou perda de conteúdo.
+- **FR-006**: A página DEVE cumprir o contrato de fragmento da SPA ([spec-01 FR-014](../spec-01_spa/spec.md)), com `data-page-id="historico"` e `data-page-title="Histórico"`.
+- **FR-007**: A página DEVE cumprir a escala fluida e responsiva da constituição (Princípio VI): zoom e escala do sistema operacional, adaptação à largura e aumento de fonte do navegador. Os testes estão em US4 e em SC-004/SC-005. (Substitui os antigos FR-007 a FR-009.)
 - **FR-010**: Cada card DEVE exibir o nome da empresa, lido de `logo.legenda` em `pages/historico/data/historico.json`, centralizado logo abaixo da imagem do logo e em destaque (legenda do `[logo]`, aparência do estilo `faixa` em [estilos.md](../../catalog/estilos.md)).
 
 ### 7.2 Key Entities
@@ -227,16 +225,10 @@ O conteúdo acima é o que a página exibe hoje. Os pontos abaixo divergem da ve
 
 ## 9. Assumptions
 
-- O projeto segue a Constituição v2.0.0: Astro para estruturação estática, CSS3 puro e Vanilla JS.
-- As fontes `Barlow Condensed` e `Barlow` são carregadas do Google Fonts (por `spa-layout.css` e `tokens.css`); a fonte monoespaçada de sistema (`Consolas`, `Courier New`, `monospace`) usada nos selos está disponível no navegador.
+- Sem premissas próprias: stack (constituição, Princípio I), fontes ([estilos.md](../../catalog/estilos.md) §1) e moldura ([spec-01](../spec-01_spa/spec.md)) têm seus próprios donos.
 - A página não possui JavaScript próprio.
 
----
+## 10. Assets
 
-## 10. Asset Resolution Convention (SPA Pages)
-
-- **Caminhos Absolutos para Assets Estáticos**: ao adicionar imagens ou logos em `pages/historico/`:
-  1. **NÃO utilize caminhos relativos** (como `./assets/...` ou `../historico/assets/...`), pois eles falham ao serem resolvidos dinamicamente pelo roteador SPA em rotas aninhadas (ex: `/spa/historico/`).
-  2. **Utilize SEMPRE o caminho absoluto** (ex: `/pages/historico/assets/images/<arquivo>`).
-  3. **Garanta que o arquivo exista fisicamente** em `pages/historico/assets/images/`.
-  4. **Valide a renderização** executando `npm run build` ao finalizar.
+- Caminhos absolutos: constituição, Princípio II. Publicação das imagens no build: spec-01 FR-013.
+- Particularidade da página: os logos são referenciados pelo campo `logo.src` de `pages/historico/data/historico.json`, já com o caminho absoluto (`/pages/historico/assets/images/<arquivo>`).

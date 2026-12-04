@@ -6,6 +6,11 @@
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
+> **Nota (2026-12-04):** as fases 1 a 7 registram a implementação anterior, com classes próprias da página e
+> medidas fixas; a página foi depois migrada para o modelo em camadas (ver [migracao.md](./migracao.md) e
+> [plan.md](./plan.md)). Os nomes e valores citados nelas são históricos, e as caixas não marcadas não são
+> pendências.
+
 ## Format: `[ID] [P?] [Story] Description`
 - **[P]**: Can run in parallel (different files, no dependencies)
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3, US4)
@@ -111,3 +116,16 @@
 - **Phase 5 (US3)**: SPA route integration.
 - **Phase 6 (US4)**: Responsive media queries.
 - **Phase 7**: Build validation (`npm run build`).
+
+---
+
+## Adequação do GSK (issue #43 — 2026-12-04)
+
+**Objetivo**: spec, plan e tasks coerentes com o código e com a constituição 2.1.0, sem regras repetidas. Andamento em `docs/tarefas/adequacao-gsk.md`.
+
+- [X] T017 Conferir a seção Estrutura, os textos e as fontes de dados contra `pages/spa/formacao.astro`, `formacao.css` e `formacao.json` — `spec.md`
+- [X] T018 Renderizar o selo só quando o item tem `badge` (FR-005 e caso de borda "Card sem selo"; o código o renderizava sempre) — `pages/spa/formacao.astro`
+- [X] T019 FR-006 passa a apontar para o contrato de fragmento (spec-01 FR-014); FR-007 a FR-009 viram um ponteiro para a constituição (Princípio VI); §2 aponta para a spec-01 FR-006.3 em vez de citar o `ROUTE_PARENT_MAP` — `spec.md`
+- [X] T020 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
+- [X] T021 Reescrever o plano para a implementação atual (Constitution Check 2.1.0) e marcar como histórico `research.md`, `data-model.md` e `quickstart.md` — `plan.md`
+- [X] T022 Executar `npm run build` sem erros — raiz do projeto

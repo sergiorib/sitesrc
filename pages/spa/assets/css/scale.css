@@ -1,5 +1,5 @@
 /*
- * scale.css — Fonte única de escala da aplicação (Constituição v1.1.0, Princípio VI)
+ * scale.css — Fonte única de escala da aplicação (constituição, Princípio VI)
  *
  * - Todos os tamanhos de fonte, espaçamentos, contêiner, ícones e dimensões de layout
  *   da SPA e das páginas DEVEM vir destes tokens.
@@ -10,7 +10,7 @@
  *   clamp(a rem, (a − 2(b − a)) rem + 2.5(b − a) vw, b rem)
  *
  * Convenção de breakpoints (CSS não aceita var() em media queries):
- *   base (< 480px) | 480px | 768px | 1024px | 1280px | 1536px | 1920px
+ *   base | 768px | 1024px | 1280px (mobile-first; constituição, Princípio VI)
  */
 
 :root {

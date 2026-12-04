@@ -1,5 +1,9 @@
 # Specification Quality Checklist: Estrutura e Estilização da Página "Sobre mim" (`sobre.astro`)
 
+> **Substituído (2026-12-03).** Descreve a implementação anterior à migração para o modelo em camadas e é mantido
+> apenas como histórico. Vigentes: [spec.md](../spec.md) (estrutura, requisitos e cenários),
+> [plan.md](../plan.md) e o catálogo [elementos.md](../../../catalog/elementos.md).
+
 **Purpose**: Validate specification completeness and quality before proceeding to planning  
 **Created**: 2026-10-29  
 **Feature**: [.specify/specs/spec-02_sobre/spec.md](../spec.md)

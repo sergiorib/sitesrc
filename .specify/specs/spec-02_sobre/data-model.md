@@ -1,5 +1,9 @@
 # Data Model: Estrutura da Página "Sobre mim" (`sobre.astro`)
 
+> **Substituído (2026-12-03).** Descreve a implementação anterior à migração para o modelo em camadas e é mantido
+> apenas como histórico. Vigentes: [spec.md](spec.md) (estrutura, requisitos e cenários),
+> [plan.md](plan.md) e o catálogo [elementos.md](../../catalog/elementos.md).
+
 **Feature**: `02-sobre` (Página "Sobre mim")  
 **Spec**: [spec.md](./spec.md)  
 **Status**: Concluído

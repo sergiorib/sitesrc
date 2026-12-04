@@ -2,7 +2,7 @@
 Slug: conceitos_ia
 Título: Conceitos de IA
 Catálogo: IA → Conceitos de IA
-Subpáginas: Glossário → /pages/artigos/artigos_pages/ia/conceitos/inteligencia_artificial_glossario.html
+Subpáginas: Glossário → /pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia_glossario.html
 
 
 == Conceito ==

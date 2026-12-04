@@ -1,0 +1,71 @@
+Claude Code
+Lista de Topicos e sub-Topicos. 
+
+Claude Code
+├── 1. Introdução
+│   ├── O que é o Claude Code
+│   ├── Programação agêntica vs. chat com IA
+│   └── Para quem é
+│
+├── 2. Conceito por trás da ferramenta
+│   ├── O loop agêntico (ler → planejar → agir → verificar)
+│   ├── A janela de contexto como recurso limitado
+│   └── Humano como orientador, agente como executor
+│
+├── 3. Onde usar
+│   ├── Terminal (CLI)
+│   ├── App de desktop (aba Code)
+│   ├── Web e celular
+│   └── Extensões de IDE (VS Code, JetBrains)
+│
+├── 4. Principais funcionalidades
+│   ├── Leitura e edição de código
+│   ├── Execução de comandos e testes
+│   ├── Integração com Git e GitHub
+│   ├── Modo de planejamento (Plan Mode)
+│   ├── Subagentes
+│   ├── Skills
+│   ├── MCP (conexão com ferramentas externas)
+│   ├── Hooks
+│   └── Plugins
+│
+├── 5. Configuração
+│   ├── Instalação e primeiro uso
+│   ├── CLAUDE.md (memória do projeto)
+│   ├── Permissões e modos de aprovação
+│   ├── Comandos personalizados
+│   └── Configurações globais vs. por projeto
+│
+├── 6. Gestão de contexto
+│   ├── /clear e /compact
+│   ├── Uma sessão por tarefa
+│   ├── Memória em arquivos (docs/, plano de tarefa)
+│   └── Uso de subagentes para exploração
+│
+├── 7. Boas práticas
+│   ├── Fluxo explorar → planejar → codar → commitar
+│   ├── Prompts específicos e verificáveis
+│   ├── Testes como critério de sucesso
+│   ├── Revisão humana das mudanças
+│   └── Segurança e cuidados
+│
+├── 8. Erros comuns
+│   ├── CLAUDE.md inchado
+│   ├── Sessões longas demais
+│   └── Aceitar mudanças sem revisar
+│
+├── 9. Onde aprender
+│   ├── Documentação oficial
+│   ├── Cursos da Anthropic Academy
+│   ├── Curso da DeepLearning.AI
+│   └── Comunidade (awesome-claude-code, Reddit)
+│
+├── 10. Links importantes
+│   ├── Documentação
+│   ├── Página de boas práticas
+│   ├── Changelog
+│   └── Anthropic Academy
+│
+└── 11. Conclusão
+    ├── Resumo dos pontos-chave
+    └── Como acompanhar a evolução da ferramenta

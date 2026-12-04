@@ -2,9 +2,9 @@
 
 **Feature Branch**: `02-sobre`
 
-**Created**: 2026-10-29 (Updated: 2026-11-03; 2026-11-30 — ícone de download do CV)
+**Created**: 2026-10-29 (Updated: 2026-11-03; 2026-11-30 — ícone de download do CV; 2026-12-03 — adequação do GSK, issue #43)
 
-**Status**: Concluído / Em Execução
+**Status**: Concluída
 
 **Input**: User description: "Criar a estrutura e estilização da Página 'Sobre mim' (sobre.astro) com dois painéis principais ('Sobre mim' e 'Habilidades'), exibindo biografia profissional, divisões de Hard-Skills e Soft-Skills com agrupamentos hierárquicos colapsáveis, ícones de tecnologias e classificação por estrelas para cada competência, integrada dinamicamente dentro do Main Container da SPA."
 
@@ -209,7 +209,7 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
   - rotulo: Baixar currículo (PDF)
   - href: URL publicada de `pages/sobre/data/CV_Sergio_Ribeiro_Dados_BI.pdf`, obtida por importação no
     frontmatter da página (`import cvUrl from '<caminho>/data/CV_Sergio_Ribeiro_Dados_BI.pdf?url'`), para que o
-    Vite leve o PDF ao `dist/` (o build só copia `assets/images/`; ver Princípio II, item 5)
+    Vite leve o PDF ao `dist/` (o build só copia `assets/images/`; ver spec-01 FR-013)
   - icone: /pages/sobre/assets/images/download.svg
   - arquivo: CV_Sergio_Ribeiro_Dados_BI.pdf (nome do arquivo baixado)
 
@@ -221,13 +221,11 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
 
 - **FR-001**: O sistema DEVE fornecer a página `pages/spa/sobre.astro`, com a folha `pages/sobre/assets/css/sobre.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), e os dados de habilidades em `pages/sobre/data/skills.json`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
 - **FR-002**: A página DEVE ser configurada para injeção exclusiva dentro do `Main Container` (`#page-content-host`) da aplicação SPA, ocupando 100% da largura e altura disponíveis.
-- **FR-003**: A composição da página DEVE seguir a seção **Estrutura** desta spec; a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md). Os antigos requisitos visuais FR-005 a FR-016 foram substituídos por essas duas fontes.
-- **FR-017**: O elemento raiz de conteúdo da página DEVE conter os atributos `id="page-content"`, `data-page-id="sobre"` e `data-page-title="Sobre"` para perfeita interoperabilidade com o roteador SPA e atualização da régua de Breadcrumbs.
+- **FR-003**: A composição da página DEVE seguir a seção **Estrutura** desta spec; a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
+- **FR-017**: A página DEVE cumprir o contrato de fragmento da SPA ([spec-01 FR-014](../spec-01_spa/spec.md)), com `data-page-id="sobre"` e `data-page-title="Sobre"`.
 - **FR-017a**: A página NÃO exibe título de página (`[page-title]` omitido). O título usado pelos breadcrumbs (`data-page-title="Sobre"`) vem da configuração `{titulo: 'Sobre'}` do `[page-root]`.
-- **FR-018**: A legenda de estrelas DEVE seguir `@dados.legenda-estrelas` e a taxonomia de competências DEVE seguir `pages/sobre/data/skills.json` (fonte única, originada de `docs/99_lista_habilidades.md`).
-- **FR-019**: A página DEVE apresentar proporções confortáveis de leitura com o navegador em 100% de zoom, em qualquer escala de exibição do sistema operacional (100%, 125% e 150%).
-- **FR-020**: Os tamanhos de texto e os espaçamentos da página DEVEM se adaptar à largura disponível, respeitando limites mínimos e máximos; os tamanhos descritos nesta especificação são valores de referência para a faixa de tela em que são indicados (telas desktop, quando não houver indicação), a partir dos quais o dimensionamento se adapta.
-- **FR-021**: O aumento do tamanho de fonte configurado nas preferências do navegador (recurso de acessibilidade) DEVE ampliar proporcionalmente os textos da página, sem sobreposição ou perda de conteúdo.
+- **FR-018**: A legenda de estrelas DEVE seguir `@dados.legenda-estrelas` e a taxonomia de competências DEVE seguir `pages/sobre/data/skills.json` (fonte única). `docs/99_lista_habilidades.md` é o rascunho de uma revisão futura da taxonomia, ainda não aplicada ao `skills.json`.
+- **FR-019**: A página DEVE cumprir a escala fluida e responsiva da constituição (Princípio VI): zoom e escala do sistema operacional, adaptação à largura e aumento de fonte do navegador. Os testes estão em US3 e em SC-006/SC-007. (Substitui os antigos FR-019 a FR-021.)
 - **FR-022**: Logo abaixo do texto "Sobre mim" (`@textos.bio`), a página DEVE exibir um botão de download com ícone e o texto "Baixar CV" (`[icon-link]`, dados em `@dados.cv`) que baixa o currículo `pages/sobre/data/CV_Sergio_Ribeiro_Dados_BI.pdf`. O PDF DEVE ser publicado no build e o link DEVE funcionar tanto no servidor de desenvolvimento quanto no site compilado (`astro preview`).
 
 ---
@@ -244,7 +242,7 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
 ### 8.1 Measurable Outcomes
 
 - **SC-001**: O tempo de renderização da página "Sobre mim" ao ser injetada no Main Container da SPA é inferior a 150ms a partir do acionamento no menu.
-- **SC-002**: 100% dos elementos da página exibem a aparência do estilo indicado na seção **Estrutura**, conforme [estilos.md](../../catalog/estilos.md) (medidas como valores de referência, conforme FR-020).
+- **SC-002**: 100% dos elementos da página exibem a aparência do estilo indicado na seção **Estrutura**, conforme [estilos.md](../../catalog/estilos.md) (medidas como valores de referência, conforme a constituição, Princípio VI).
 - **SC-003**: 100% das competências mapeadas exibem exatamente a quantidade de estrelas ativas e inativas definida em `pages/sobre/data/skills.json` (ou a média calculada, para grupos), com as cores do estilo de `star-rating` em [estilos.md](../../catalog/estilos.md).
 - **SC-004**: Os grids seguem as colunas configuradas na seção **Estrutura** (Hard-Skills: 1 → 2 @768 → 3 @1280; Soft-Skills: 1 → 2 @768); em mobile (< 768px) ambos ficam em 1 coluna, sem rolagem horizontal.
 - **SC-005**: 100% das transições de navegação para a página "Sobre" atualizam a régua de Breadcrumbs para exibir `Sobre` sem provocar qualquer recarregamento da Sidebar ou da tela mestre (*zero full page reload*).
@@ -255,14 +253,9 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
 
 ## 9. Assumptions
 
-- O projeto segue estritamente a Constituição v1.0.0: Astro para estruturação estática, CSS3 Puro / Vanilla CSS (sem frameworks utilitários) e Vanilla JS nativo.
-- Os ícones de tecnologias estão organizados no diretório de assets da página em `pages/sobre/assets/images/`.
-- As fontes `Barlow` e `Barlow Condensed` são carregadas do Google Fonts (por `tokens.css` e `spa-layout.css`), e a fonte monoespaçada de sistema (`Consolas`, `Courier New`, `monospace`) usada na legenda está disponível no ambiente do navegador.
+- Sem premissas próprias: stack (constituição, Princípio I), fontes ([estilos.md](../../catalog/estilos.md) §1) e moldura ([spec-01](../spec-01_spa/spec.md)) têm seus próprios donos.
 
-## 10. Asset Resolution Convention (SPA Pages)
+## 10. Assets
 
-- **Caminhos Absolutos para Assets Estáticos**: No contexto da nossa arquitetura SPA Astro (onde o roteador client-side injeta trechos de HTML em `#page-content-host` via `fetch`), ao adicionar imagens ou assets estáticos (como logos, ícones ou fotos) em páginas dentro de `pages/sobre/`:
-  1. **NÃO utilize caminhos relativos** (como `./assets/...` ou `../sobre/assets/...`), pois eles falham ao serem resolvidos dinamicamente pelo roteador SPA em rotas aninhadas (ex: `/spa/sobre/`).
-  2. **Utilize SEMPRE o caminho absoluto** baseado na raiz do servidor estático do Astro seguindo o padrão já estabelecido no projeto (ex: `/pages/sobre/assets/images/<arquivo>`).
-  3. **Garanta que o arquivo de imagem exista fisicamente** no diretório correspondente (`pages/sobre/assets/images/`).
-  4. **Valide a renderização** executando `npm run build` ao finalizar.
+- Caminhos absolutos: constituição, Princípio II. Publicação das imagens no build: spec-01 FR-013.
+- Particularidade da página: o currículo fica em `pages/sobre/data/`, fora de `assets/images/`, e por isso é importado no frontmatter (`?url`) para o Vite publicá-lo (`@dados.cv`, FR-022).

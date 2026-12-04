@@ -31,8 +31,7 @@ com que conteúdo, configuração e estilo. Ela fica dentro do `spec.md` de cada
 | `//` | comentário | |
 
 Breakpoints: `valor @largura` em px, mobile-first. Ex.: `{colunas: 1 → 2 @768 → 3 @1280}`.
-Larguras aceitas: `@768`, `@1024`, `@1280` (as mesmas do `scale.css`; ver R-S05 em
-[formato-estilos.md](formato-estilos.md)).
+Larguras aceitas: só as da constituição (Princípio VI), escritas `@768`, `@1024`, `@1280`.
 
 ## 3. Regras
 
@@ -122,7 +121,3 @@ Larguras aceitas: `@768`, `@1024`, `@1280` (as mesmas do `scale.css`; ver R-S05 
   - 4 | Uso em projetos profissionais
   - 5 | Domínio teórico e prático
 ```
-
-> Observação para a etapa 4: o divisor passa a ser um elemento real (hoje é a borda do título
-> da sub-seção) e os dados de habilidades saem de `SkillsPanel.astro` para
-> `pages/sobre/data/skills.json`. As duas coisas são mudanças de implementação.

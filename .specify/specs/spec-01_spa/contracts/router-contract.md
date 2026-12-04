@@ -1,5 +1,10 @@
 # Contract: Roteador Client-Side Vanilla JS (`router.js`)
 
+> **Substituído (2026-12-03).** Descreve a implementação anterior à migração para o modelo em camadas e é mantido
+> apenas como histórico. Vigentes: [spec.md](../spec.md) (requisitos, cenários e contrato de fragmento),
+> [plan.md](../plan.md) e o catálogo [elementos.md](../../../catalog/elementos.md).
+
+
 **Feature**: `01-pagina-spa`  
 **Spec**: [spec.md](../spec.md)  
 **Status**: Concluído

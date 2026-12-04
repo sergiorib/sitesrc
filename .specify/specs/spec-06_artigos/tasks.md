@@ -8,6 +8,12 @@
 
 **Tests**: A spec não pede testes automatizados; a validação é feita por `npm run build` e pelo roteiro manual da Fase 5.
 
+> **Nota (2026-12-04):** as fases 1 a 5 registram a implementação anterior, com classes próprias da página
+> (`.topic-group`, `.group-toggle`, `.leaf`…), catálogo no frontmatter, grupo 1 aberto e medidas fixas; a página foi
+> depois migrada para o modelo em camadas (ver [migracao.md](./migracao.md) e [plan.md](./plan.md)). Os nomes,
+> valores e números de requisito citados nas fases 1 a 7 são históricos (ex.: FR-003.x é hoje FR-006). Os artigos
+> "Conceitos de IA" e "Overview" de SQL foram criados pelo `/novo-artigo` e estão registrados na spec-08.
+
 **Organization**: Fases em ordem de dependência (Estrutura/Assets → Markup Astro → Estilização CSS → Interatividade JS → Validação/Build). Cada tarefa indica a User Story atendida.
 
 ## Format: `[ID] [P?] [Story] Descrição — arquivo alvo`
@@ -145,3 +151,20 @@
 ## Remoção de Página Avulsa (2026-11-26)
 
 - [X] T042 Excluir `pages/artigos.md` (citado na T003): publicava em `/artigos/` a lista de temas em texto cru, fora da SPA; os temas estão em `pages/artigos/data/artigos.json` e a página real é `pages/artigos/artigos.astro` (rota SPA `/spa/artigos/`). Nenhum link, script ou build dependia dele — `pages/`
+
+---
+
+## Adequação do GSK (issue #43 — 2026-12-04)
+
+**Objetivo**: spec, plan e tasks coerentes com o código e com a constituição 2.1.0, sem regras repetidas. Andamento em `docs/tarefas/adequacao-gsk.md`.
+
+- [X] T043 Conferir a seção Estrutura, os textos e as fontes de dados contra `pages/spa/artigos.astro`, `artigos.css`, `artigos.json` e `artigos.js`, e a §2 contra os dois glossários; divergência no glossário de IA (T044, T045) — `spec.md`
+- [X] T044 Mover o glossário de IA para junto do artigo (`ia/conceitos/inteligencia_artificial_glossario.html` → `ia/conceitos_ia/conceitos_ia_glossario.html`, spec-08 §2) e atualizar o `url` em `conceitos_ia.json` e no exemplo `docs/exemplos/novo_artigo_ia_conceitos.txt` — `pages/artigos/`
+- [X] T045 Glossário de IA: declarar `data-breadcrumbs` com "Artigos" e "Conceitos de IA"; rolar pelo `#page-content-host` quando existir ("Voltar ao topo" e letra ativa) e remover o listener de rolagem quando a página sair — `conceitos_ia_glossario.html`
+- [X] T046 §2: item ativo → spec-01 FR-006.3; contêiner e trilha → ponteiro à spec-01 FR-014/FR-008.1; local e endereço do artigo → spec-08 §2/§2.1; as regras de isolamento das subpáginas legadas ficam aqui (dona), com a exceção `body:has(> #page-content.<raiz>)` e a remoção dos listeners de rolagem explicitadas; §2.1 com os três artigos e os dois glossários — `spec.md`
+- [X] T047 FR-002 aponta para a spec-01 FR-014; FR-007 a FR-009 viram um FR-007 que aponta para a constituição (Princípio VI); §4 cita a R-N06 — `spec.md`
+- [X] T048 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
+- [X] T049 Reescrever o plano para a implementação atual (Constitution Check 2.1.0; sai a remissão ao R-01 da spec-05, resolvido pela spec-01 FR-013) — `plan.md`
+- [X] T050 Executar `npm run build` sem erros e conferir o glossário de IA na SPA (3 revisitas) — raiz do projeto
+- [X] T051 Classe raiz única por subpágina legada: o glossário de IA deixa de reutilizar `st-glossario` e passa a `art-conceitos-ia-glossario` (estilos, `important` do Tailwind e scripts); regra registrada na §2 — `pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia_glossario.html`, `spec.md`
+- [X] T052 Executar `npm run build` sem erros e conferir na SPA os dois glossários alternados (regras do Tailwind restritas a cada raiz; Voltar/Avançar) — raiz do projeto

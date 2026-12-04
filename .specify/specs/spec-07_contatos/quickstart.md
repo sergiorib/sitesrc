@@ -1,5 +1,9 @@
 # Quickstart Validation Guide: Página "Meus Contatos" (`contatos.astro`)
 
+> **Substituído (2026-12-04).** Descreve a implementação anterior à migração para o modelo em camadas e é mantido
+> apenas como histórico. Vigentes: [spec.md](spec.md) (estrutura, requisitos e cenários),
+> [plan.md](plan.md) e o catálogo [elementos.md](../../catalog/elementos.md).
+
 **Branch**: `07-contatos` | **Date**: 2026-11-11 | **Spec**: [spec.md](./spec.md)
 
 ## 1. Prerequisites

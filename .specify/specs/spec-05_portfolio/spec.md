@@ -2,9 +2,9 @@
 
 **Feature Branch**: `05-portfolio`
 
-**Created**: 2026-11-05 (Updated: 2026-11-20 — migração para o modelo em camadas)
+**Created**: 2026-11-05 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-12-04 — adequação do GSK, issue #43)
 
-**Status**: Em Execução
+**Status**: Concluída
 
 **Input**: User description: "Criar a pagina que servirá de portal para seleção dos projetos do meu portfólio pessoal de Ciencia de dados. Cada projeto terá um card interativo no qual será exibida uma imagem e outras informações resumidas. O card do projeto servirá de link para a pagina específica de cada projeto. Os projetos serão organizados em categorias, haverá um mecanismo fixo no topo da pagina para facilitar a navegação para as categorias. A página deve seguir a arquitetura SPA do projeto (injetada no Main Container '#page-content-host' via History API sem full reload), garantindo isolamento estrito de assets (CSS, JS e images em subdiretórios de assets) e usando caminhos absolutos para assets estáticos conforme a convenção do projeto."
 
@@ -18,7 +18,7 @@ Este documento define de forma unificada a página "Portfólio de Projetos": o r
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Portfólio de Projetos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/portfolio`, e mantém o item "Portfólio" ativo no menu lateral. A página existe só em `pages/spa/portfolio.astro` (fonte única; Princípio II); o diretório da feature `pages/portfolio/` guarda apenas os recursos dela. As páginas abertas pelos links dos projetos (e eventuais subpáginas navegadas a partir delas) também são exibidas em `#page-content-host`.
+A página "Portfólio de Projetos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/portfolio`, e mantém o item "Portfólio" ativo no menu lateral ([spec-01 FR-006.3](../spec-01_spa/spec.md)). A página existe só em `pages/spa/portfolio.astro` (fonte única; Princípio II); o diretório da feature `pages/portfolio/` guarda apenas os recursos dela. As páginas abertas pelos links dos projetos (e eventuais subpáginas navegadas a partir delas) também são exibidas em `#page-content-host`.
 
 ### 2.1 Árvore Hierárquica de Páginas do Portfólio
 
@@ -50,21 +50,19 @@ pages/spa/
 │   ├── scale.css                    ← tokens de escala (inclui --page-header-h)
 │   ├── tokens.css                   ← tokens visuais
 │   └── spa.css                      ← CSS da moldura; inclui .content-host:has(.page-header), que zera o padding-top do host
-├── assets/js/router.js              ← âncoras, subpáginas .html e data-parent-route
+├── assets/js/router.js              ← roteador (spec-01 FR-006): âncoras, subpáginas .html e data-parent-route
 └── components/elementos/            ← componentes dos elementos do catálogo
 ```
 
 ### 2.2 Contrato de Reconhecimento pelo Roteador SPA (`#page-content-host`)
 
-Toda página ou subpágina sob `/pages/portfolio/projetos/**` DEVE seguir o contrato de fragmento SPA para ser injetada sem recarregar a página inteira:
+Toda página ou subpágina sob `/pages/portfolio/projetos/**` é carregada pelo roteador e DEVE cumprir o contrato de fragmento da SPA ([spec-01 FR-014](../spec-01_spa/spec.md)): interceptação dos links internos, injeção do `#page-content` (ou do `<body>`), cópia dos estilos e reexecução dos scripts são definidas lá. Valores próprios das subpáginas de projeto:
 
-1. **Contêiner raiz**: o documento expõe `#page-content` com `id="page-content"`, `data-page-id="portfolio-project-<slug>"`, `data-page-title="<Título do Projeto>"` e `data-parent-route="/portfolio"` (mantém o item "Portfólio" ativo no menu).
-2. **Interceptação de cliques**: links internos dos cards (capa e título) e links internos das páginas de projeto que apontem para `/pages/portfolio/projetos/` são capturados pelo listener delegado global do roteador, que faz o `fetch`, extrai `#page-content` (com estilos e scripts declarados no fragmento), injeta em `#page-content-host` e atualiza a URL via `history.pushState()`.
-3. **HTML estático legado**: se a subpágina for um documento HTML completo sem a estrutura Astro, o roteador extrai o conteúdo de `<body>` (ou o envolve em `#page-content`) mantendo a renderização em `#page-content-host`.
-4. **Trilha de breadcrumbs**: a subpágina declara `data-breadcrumbs='[{"rotulo": "Portfólio", "url": "/spa/portfolio/"}]'` (spec-01 FR-008.1), para que a trilha seja "Início / Portfólio / <título>" em vez dos diretórios do arquivo (`projetos`, `testes`, …), que não são páginas.
-5. **Isolamento**: as mesmas regras das páginas de artigo (spec-06 §2) — estilos restritos à classe raiz da página (o roteador copia os `<style>` do `<head>` para a SPA), scripts encapsulados e reexecutáveis (sem depender de `DOMContentLoaded`, encerrando timers e listeners globais quando a página sai) e, se usar Tailwind (CDN), carregá-lo pelo `<body>` com `preflight` desligado, `important` restrito à classe raiz e a mesma versão fixada na URL das páginas de artigo (hoje `https://cdn.tailwindcss.com/3.4.17`).
+1. **Contêiner raiz**: `data-page-id="portfolio-project-<slug>"`, `data-page-title="<Título do Projeto>"` e `data-parent-route="/portfolio"` (mantém "Portfólio" ativo no menu).
+2. **Trilha de breadcrumbs**: `data-breadcrumbs='[{"rotulo": "Portfólio", "url": "/spa/portfolio/"}]'` ([spec-01 FR-008.1](../spec-01_spa/spec.md)), para que a trilha seja "Início / Portfólio / <título>" em vez dos diretórios do arquivo (`projetos`, `testes`, …), que não são páginas.
+3. **Isolamento** (estilos restritos à classe raiz, scripts reexecutáveis, Tailwind por CDN com versão fixada): as regras das subpáginas em HTML estático legado, na [spec-06 §2](../spec-06_artigos/spec.md).
 
-As subpáginas atuais (`AES1.html`, `pagina_teste.html`) são HTML estático com estilos próprios e ainda não usam o modelo em camadas. Ambas seguem o item 4; `pagina_teste.html` (raiz `.pt-teste`) também segue o item 5 (`AES1.html` não tem `<style>` nem `<script>`).
+As subpáginas atuais (`AES1.html`, `pagina_teste.html`) são HTML estático (exceção do Princípio VII) e ainda não usam o modelo em camadas. Ambas seguem os itens 1 e 2; `pagina_teste.html` (raiz `.pt-teste`) também segue o item 3 (`AES1.html` não tem `<style>` nem `<script>`; só atributos `style`).
 
 ---
 
@@ -142,7 +140,7 @@ Como usuário acessando por smartphone ou tablet, desejo que o cabeçalho e os c
 - **Categorias vazias e curtas**: o scroll-spy escolhe a última categoria cujo topo já passou da linha do cabeçalho, sem pular para a categoria errada.
 - **Altura do cabeçalho variável** (quebra da barra, fonte ampliada): a folga das âncoras e o scroll-spy acompanham a altura medida.
 - **Reinjeção pela SPA**: sair e voltar à página não duplica listeners nem observadores.
-- **Âncora com `popstate`** sem mudança de `pathname`: o roteador mantém o conteúdo e só ajusta a rolagem.
+- **Âncora com `popstate`** sem mudança de `pathname`: o roteador mantém o conteúdo e só ajusta a rolagem ([spec-01 FR-006.4](../spec-01_spa/spec.md)).
 
 ---
 
@@ -198,7 +196,7 @@ Todas as tags atuais são hard (`ardosia`).
 ### 7.1 Functional Requirements
 
 - **FR-001**: O sistema DEVE fornecer a página `pages/spa/portfolio.astro`, com a folha `pages/portfolio/assets/css/portfolio.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/portfolio/data/portfolio.json` e o script `pages/portfolio/assets/js/portfolio.js`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
-- **FR-002**: A página e as páginas de projeto DEVEM ser injetadas em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página. O elemento raiz DEVE conter `id="page-content"`, `data-page-id="portfolio"` e `data-page-title="Portfólio de Projetos"`; as subpáginas seguem o contrato da seção 2.2.
+- **FR-002**: A página e as páginas de projeto DEVEM ser injetadas em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página, cumprindo o contrato de fragmento ([spec-01 FR-014](../spec-01_spa/spec.md)): a página com `data-page-id="portfolio"` e `data-page-title="Portfólio de Projetos"`; as subpáginas com os valores da seção 2.2.
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: A página DEVE exibir todas as categorias de `@dados.categorias` e cards apenas para os projetos do arquivo (hoje 3), nunca cards fictícios.
 - **FR-005**: `#page-content-host` DEVE zerar o próprio `padding-top` quando a página tiver um `[page-header]` (estado `:has(.page-header)` do elemento `content-host` em [estilos.md](../../catalog/estilos.md), implementado em `pages/spa/assets/css/spa.css`), mantendo os respiros laterais, para que o cabeçalho comece no topo da área de exibição.
@@ -208,10 +206,8 @@ Todas as tags atuais são hard (`ardosia`).
   - **FR-006.3**: **scroll-spy**: um `IntersectionObserver` (root = `#page-content-host` na SPA ou viewport isolada; `rootMargin` superior = `-(altura do cabeçalho + 35px)`) com um listener de rolagem limitado por `requestAnimationFrame` DEVE marcar como ativo o link da última sub-seção cujo topo já passou da linha logo abaixo do cabeçalho; após um clique, a seleção fica travada (mínimo 600ms) até a próxima interação de rolagem do usuário (`wheel`, `touchmove`, `keydown`);
   - **FR-006.4**: uma âncora `#section-*` presente na URL ao abrir a página DEVE ativar o link e rolar até a sub-seção;
   - **FR-006.5**: o script DEVE ser idempotente (`dataset.listenerAttached`), desconectar e recriar observadores a cada reinicialização, responder a `DOMContentLoaded`, `pageshow` e `spa:page-loaded`, atuar apenas dentro de `.portfolio-page`, ser entregue como `<script is:inline type="module">` dentro de `#page-content` (conteúdo via `?raw`) e exportar `GET()` por residir sob `pages/`.
-- **FR-007**: **Roteador SPA** (`router.js`): (a) `scrollToAnchor()` DEVE usar a mesma folga (`altura do .page-header + 35px`); (b) após injetar um fragmento com `data-parent-route`, o item ativo do menu é o desse atributo; (c) `popstate` sem mudança de `pathname` mantém o conteúdo e só ajusta a rolagem; (d) URLs internas com `.html`/`.htm` são normalizadas antes do `fetch` (ex.: `/pages/portfolio/projetos/AES1/AES1.html` → `/portfolio/projetos/AES1/AES1/`).
-- **FR-008**: A página e as páginas de projeto DEVEM apresentar proporções confortáveis de leitura com o navegador em 100% de zoom, em qualquer escala de exibição do sistema operacional (100%, 125% e 150%).
-- **FR-009**: Os tamanhos de texto e os espaçamentos DEVEM se adaptar à largura disponível pela escala fluida (`scale.css`), respeitando limites mínimos e máximos.
-- **FR-010**: O aumento do tamanho de fonte configurado nas preferências do navegador DEVE ampliar proporcionalmente os textos da página, sem sobreposição ou perda de conteúdo.
+- **FR-007**: **Roteador SPA**: a página depende de comportamentos definidos na [spec-01](../spec-01_spa/spec.md) — normalização de `.html` antes do `fetch` (FR-006.2), item ativo pelo `data-parent-route` (FR-006.3) e `popstate` de âncora com a mesma folga de `altura do .page-header + 35px` do FR-006.1 desta spec (FR-006.4).
+- **FR-008**: A página DEVE cumprir a escala fluida e responsiva da constituição (Princípio VI): zoom e escala do sistema operacional, adaptação à largura e aumento de fonte do navegador. Os testes estão em US4 e em SC-005/SC-006. (Substitui os antigos FR-008 a FR-010.)
 
 ### 7.2 Key Entities
 
@@ -235,16 +231,10 @@ Todas as tags atuais são hard (`ardosia`).
 
 ## 9. Assumptions
 
-- O projeto segue a Constituição v2.0.0: Astro para estruturação estática, CSS3 puro e Vanilla JS.
-- As fontes `Barlow` e `Barlow Condensed` são carregadas do Google Fonts (por `tokens.css` e `spa-layout.css`).
-- As subpáginas de projeto atuais são HTML estático e serão convertidas ao modelo quando forem reescritas.
+- Sem premissas próprias de stack, fontes e moldura: constituição (Princípio I), [estilos.md](../../catalog/estilos.md) §1 e [spec-01](../spec-01_spa/spec.md) têm seus próprios donos.
+- As subpáginas de projeto atuais são HTML estático (exceção do Princípio VII) e serão convertidas ao modelo quando forem reescritas.
 
----
+## 10. Assets
 
-## 10. Asset Resolution Convention (SPA Pages)
-
-- **Caminhos Absolutos para Assets Estáticos e Links**: ao referenciar imagens ou links de projeto em `pages/portfolio/`:
-  1. **NÃO utilize caminhos relativos** ou barras invertidas (`pages\portfolio\...`, `./assets/...`, `../portfolio/assets/...`), pois falham nas rotas aninhadas da SPA.
-  2. **Utilize SEMPRE caminhos absolutos POSIX** (ex.: `/pages/portfolio/assets/images/projeto_CLA.avif`, `/pages/portfolio/projetos/AES1/AES1.html`).
-  3. **Garanta que os arquivos existam fisicamente** nos diretórios correspondentes.
-  4. **Valide a renderização** executando `npm run build` ao finalizar.
+- Caminhos absolutos: constituição, Princípio II. Publicação das imagens no build: spec-01 FR-013.
+- Particularidades da página: as capas e os links dos projetos vêm dos campos `imagem` e `link` de `pages/portfolio/data/portfolio.json`, já com caminho absoluto (`/pages/portfolio/assets/images/<arquivo>`, `/pages/portfolio/projetos/<projeto>/<arquivo>.html`) ou URL externa; o script da página é importado com `?raw` (FR-006.5).
