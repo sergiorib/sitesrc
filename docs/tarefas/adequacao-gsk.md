@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-07 feitas); próxima: spec-08 Modelo de artigo.
+**Status:** etapas 1 a 4 concluídas; próxima: etapa 5, arquivos fora do GSK.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -61,7 +61,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] spec-05 Portfólio
 - [x] spec-06 Artigos
 - [x] spec-07 Contatos
-- [ ] spec-08 Modelo de artigo
+- [x] spec-08 Modelo de artigo
 
 ### 5. Arquivos fora do GSK
 - [ ] `docs/05_passo_a_passo_novo_artigo.md`: tirar regras que repetem a spec-08, apontar para ela
@@ -256,14 +256,26 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/conta
 - **R17:** FR-007 a FR-009 viram um FR-007 que aponta para a const. VI (FR-010 mantém o número, como a spec-02 fez com o FR-022). **R9/R18/D3/D4:** §9 sem versão da constituição, sem stack, sem fontes e sem `spa-layout.css`. **R14/R16/D5:** §10 virou "Assets" com ponteiros + a particularidade (ícones no campo `icone` do JSON; script via `?raw`).
 - **plan.md** reescrito no modelo da spec-06 (sai a cópia `pages/contatos/contatos.astro`, os breakpoints 720/380px e o Constitution Check da v1.0.0). **Histórico:** `research.md`, `data-model.md`, `quickstart.md` (`ui-contracts.md` já estava); `migracao.md` mantido como registro. **tasks.md:** nota sobre as fases 1-9 (caminho da cópia antiga, FR-007 e FR-010.3 históricos) e fase da adequação (T025-T030). Status → "Concluída".
 
+**2026-12-04 — etapa 4, spec-08 Modelo de artigo**
+Comparação da Estrutura, da tabela de Blocos e das Fontes de dados com `_ArtigoLayout.astro`, `_ArtigoBloco.astro` (9 tipos, colunas padrão, erro de tipo desconhecido), `artigo.js` (× FR-005) e os 3 JSONs (tipos de bloco e formatos de `colunas` usados conferem); glossários conferidos com a §2. Build conferido (51 páginas) e SPA: os dois glossários e a âncora inicial.
+- **Divergência (decisão: registrar na spec):** o `artigo.js` fazia mais do que o FR-005 dizia — rola até a âncora da URL ao abrir (novo FR-005.5), mantém o item clicado ativo até o usuário rolar por conta própria (FR-005.2), inicializa também em `pageshow` e limpa os listeners do artigo anterior (FR-005.4). Código sem mudança.
+- **Divergência (decisão: padronizar e corrigir o código):** subpáginas de artigo ganham regra na §2: `data-page-id` = id do artigo + `-<nome>`, `data-page-title` = título do item no menu, trilha com o `titulo` do artigo. Glossário de IA: `artigos-inteligencia-artificial-glossario`/"Glossário de Inteligência Artificial" → `artigos-conceitos-ia-glossario`/"Glossário" (nenhum CSS/JS usava o id). Glossário de Séries temporais: trilha "Séries temporais" → "Séries Temporais".
+- **§2.1:** árvore passa a listar `_ArtigoBloco.astro`; exemplo de pasta explícita corrigido para o real `linguagens/sql/overview` (achado da spec-06).
+- **R12:** FR-003 aponta para o spec-01 FR-014 (ficam os valores próprios). §2 aponta para o spec-01 FR-006.3 (item ativo).
+- **Repetição de fichas:** FR-005.3 (itens com `url` fora do scroll-spy) e o caso de borda < 768px → ficha do `anchor-nav`; FR-007 (nova aba) → fichas do `link-item` e do `anchor-nav`.
+- **R17:** FR-009 aponta para a const. VI; SC-003 fica como teste. **R9/D3:** §9 sem "Constituição v2.0.x" e sem stack; fica a fonte Arial (decisão M-03) e "único JS próprio: menu do artigo". A premissa "acesso direto a `/pages/….html` dá 404 no dev" saiu da spec (já listada para o CLAUDE.md, etapa 6). **R14/R16/D5:** nova §10 "Assets" com ponteiros + particularidades (sem imagens; `url` absolutos nos dados; script via `?raw`). R18/D4 não se aplicavam (a spec-08 não citava fontes Barlow nem `spa-layout.css`).
+- **R21:** spec-08 §2.1 confirmada como dona do local do artigo (spec-06 §2 já aponta para ela).
+- **plan.md** reescrito no modelo da spec-07. Não há `research.md`/`data-model.md`/`quickstart.md`/`contracts/`; `migracao.md` mantido como registro. **tasks.md:** T019 marcada (PR #37/#39) e fase da adequação (T026-T031).
+- Achados para a etapa 5: `docs/05` e `novo-artigo.md` devem apontar para a regra de subpáginas da spec-08 §2 ao falar de glossário.
+
 ## Pendências fora do escopo (backlog)
 - Acesso direto ou refresh em `/spa/<pagina>/` (fora de `/` e `/spa`) entrega só o fragmento, sem a moldura (spec-01 §3.5)
 - `router.js`: `ROUTE_PARENT_MAP` repete os ids do menu em vez de ler `navegacao.json` (spec-01 FR-009)
 - `router.js`: mensagem de emergência com cores e px fixos, fora dos tokens (spec-01 FR-006.5)
 - Marcador `[código]` no `/novo-artigo` para exemplos de SQL
 - Menu do artigo ocupa 3 linhas no desktop em artigos com muitas seções
-- Apagar a pasta vazia `pages/artigos/artigos_pages/programacao/`
+- Apagar as pastas vazias `pages/artigos/artigos_pages/programacao/` e `pages/artigos/artigos_pages/analise_dados/graficos/`
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da spec-07 (`.specify/specs/spec-07_contatos/` e este arquivo). Depois, sessão nova → etapa 4, spec-08 Modelo de artigo: mesmo roteiro (spec.md × `_ArtigoLayout.astro`/`_ArtigoBloco.astro`/JSONs dos artigos, tasks.md marcado, plan.md no modelo da spec-07; R9, R12 no FR-003 → spec-01 FR-014, R14, R16-R18, D3-D5, R21 dona do local do artigo). Achados da spec-06 a tratar: exemplo de pasta explícita da §2.1 (`programacao/sql/overview` × real `linguagens/sql/overview`) e padronização do `data-page-title` das subpáginas (glossários "Glossário de Inteligência Artificial" × "Glossário").
+Commit da spec-08 (`.specify/specs/spec-08_modelo_artigo/`, os dois glossários e este arquivo). Depois, sessão nova → etapa 5, arquivos fora do GSK: `docs/05` e `novo-artigo.md` (R20, D10, regra de subpáginas da spec-08 §2), destino de `.claude/speckit-implement.md`, `docs/prompt.txt`, `docs/exemplos/Claude_Code_*.txt`, `docs/04` (D11, R19), `docs/99_lista_habilidades.md`, e as divergências D1, D12, D13.

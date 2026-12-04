@@ -20,15 +20,19 @@ A criação de um artigo novo é feita pelo comando do projeto `/novo-artigo` (`
 
 ## 2. Hierarquia de Páginas e Roteamento
 
-Um artigo é uma subpágina da página Artigos (spec-06), aberta pelo roteador SPA dentro de `#page-content-host`, com o item "Artigos" ativo no menu. O endereço de um artigo é o caminho do arquivo da página com `/pages/` e `.html` (ex.: `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`), normalizado pelo roteador para a rota gerada pelo Astro (`/artigos/artigos_pages/<area>/<slug>/<slug>/`). O endereço é o mesmo de quando o artigo era HTML estático, então o catálogo (`pages/artigos/data/artigos.json`) não muda ao converter um artigo.
+Um artigo é uma subpágina da página Artigos (spec-06), aberta pelo roteador SPA dentro de `#page-content-host`, com o item "Artigos" ativo no menu ([spec-01 FR-006.3](../spec-01_spa/spec.md)). O endereço de um artigo é o caminho do arquivo da página com `/pages/` e `.html` (ex.: `/pages/artigos/artigos_pages/analise_dados/series_temporais/series_temporais.html`), normalizado pelo roteador para a rota gerada pelo Astro (`/artigos/artigos_pages/<area>/<slug>/<slug>/`). O endereço é o mesmo de quando o artigo era HTML estático, então o catálogo (`pages/artigos/data/artigos.json`) não muda ao converter um artigo.
 
-Subpáginas de um artigo (ex.: o glossário) ficam no mesmo diretório e entram no menu do artigo como itens com `url` (seção 6). Hoje elas continuam em HTML estático legado (Princípio VII).
+Subpáginas de um artigo (ex.: o glossário) ficam no mesmo diretório e entram no menu do artigo como itens com `url` (seção 6). Hoje elas continuam em HTML estático legado (exceção do Princípio VII), com o isolamento da [spec-06 §2](../spec-06_artigos/spec.md). No contrato de fragmento ([spec-01 FR-014](../spec-01_spa/spec.md)), toda subpágina de artigo usa:
+- `data-page-id` = `id` do artigo + `-<nome>` (ex.: `artigos-series-temporais-glossario`);
+- `data-page-title` = título do item no menu do artigo (ex.: "Glossário");
+- `data-parent-route="/artigos"` e `data-breadcrumbs` com "Artigos" (`/spa/artigos/`) e o artigo pai, rotulado com o `titulo` dos dados do artigo.
 
 ### 2.1 Árvore de arquivos
 
 ```text
 pages/artigos/
 ├── _ArtigoLayout.astro                 ← modelo (seção 4); não é rota (prefixo `_`)
+├── _ArtigoBloco.astro                  ← blocos do modelo (tabela 4.1); não é rota
 ├── assets/
 │   ├── css/artigo.css                  ← CSS do modelo, gerado de estilos.md (R-S02)
 │   └── js/artigo.js                    ← menu do artigo: clique, scroll-spy e altura do cabeçalho
@@ -43,7 +47,7 @@ pages/artigos/
 
 `<area>` é a pasta do assunto (ex.: `analise_dados`) e `<slug>` o identificador do artigo em minúsculas, sem acentos, com `_` (ex.: `series_temporais`).
 
-**Pasta explícita (opcional):** em vez de `<area>/<slug>/`, o autor pode informar a pasta completa do artigo dentro de `artigos_pages/`, com qualquer número de níveis e nome final diferente do slug (ex.: pasta `programacao/sql/overview` e slug `sql_overview` → `artigos_pages/programacao/sql/overview/sql_overview.astro`, endereço `/pages/artigos/artigos_pages/programacao/sql/overview/sql_overview.html`). Os dados continuam em `data/artigos/<slug>.json`; o slug segue único entre os artigos. Sem pasta explícita, vale `<area>/<slug>/`.
+**Pasta explícita (opcional):** em vez de `<area>/<slug>/`, o autor pode informar a pasta completa do artigo dentro de `artigos_pages/`, com qualquer número de níveis e nome final diferente do slug (ex.: pasta `linguagens/sql/overview` e slug `sql_overview` → `artigos_pages/linguagens/sql/overview/sql_overview.astro`, endereço `/pages/artigos/artigos_pages/linguagens/sql/overview/sql_overview.html`). Os dados continuam em `data/artigos/<slug>.json`; o slug segue único entre os artigos. Sem pasta explícita, vale `<area>/<slug>/`.
 
 ---
 
@@ -74,7 +78,8 @@ Como autor, quero informar a área, o slug, o título, a entrada no catálogo e 
 - **Seção sem blocos**: exibe só o título (não é erro).
 - **Bloco com `tipo` desconhecido**: o build falha com a mensagem do tipo e da seção (R-N08).
 - **Artigo sem subpáginas**: o menu só tem os itens das seções.
-- **Área estreita (< 768px)**: o menu do artigo fica numa linha com rolagem horizontal própria.
+- **Área estreita (< 768px)**: o menu do artigo fica numa linha com rolagem horizontal própria (ficha do `anchor-nav`).
+- **Artigo aberto com âncora na URL** (ex.: `…/series_temporais.html#roteiro`): a página rola até a seção e o item dela fica ativo.
 
 ---
 
@@ -156,17 +161,18 @@ Artigos com dados: `series_temporais` (Séries Temporais), `conceitos_ia` (Conce
 
 - **FR-001**: O modelo DEVE ser o componente `pages/artigos/_ArtigoLayout.astro`, que recebe os dados de um artigo e monta a seção 4 só com componentes de `pages/spa/components/elementos/`, importando `scale.css`, `tokens.css` e `pages/artigos/assets/css/artigo.css`.
 - **FR-002**: Cada artigo DEVE ser a página `pages/artigos/artigos_pages/<pasta>/<slug>.astro` (`<pasta>` = pasta explícita ou `<area>/<slug>`, §2.1), cujo único conteúdo é importar os dados `pages/artigos/data/artigos/<slug>.json` e renderizar o modelo com eles.
-- **FR-003**: O elemento raiz DEVE seguir o contrato de fragmento da SPA: `id="page-content"`, `data-page-id` = `id` dos dados, `data-page-title` = `titulo`, `data-parent-route="/artigos"` e `data-breadcrumbs` com "Artigos" (`/spa/artigos/`).
+- **FR-003**: O elemento raiz DEVE cumprir o contrato de fragmento ([spec-01 FR-014](../spec-01_spa/spec.md)) com `data-page-id` = `id` dos dados, `data-page-title` = `titulo`, `data-parent-route="/artigos"` e `data-breadcrumbs` com "Artigos" (`/spa/artigos/`). Subpáginas do artigo: §2.
 - **FR-004**: `artigo.css` DEVE conter só os elementos e estilos usados na seção 4 (R-S02), gerados de [estilos.md](../../catalog/estilos.md).
-- **FR-005**: **Menu do artigo** (`artigo.js`):
+- **FR-005**: **Menu do artigo** (`artigo.js`; o que vale para qualquer `anchor-nav`, como itens com `url` fora do scroll-spy, está na ficha do elemento):
   - **FR-005.1**: publicar a altura do cabeçalho em `--page-header-h` no `#page-content` e atualizá-la quando ela mudar (largura, quebra do menu, fonte do navegador);
-  - **FR-005.2**: no clique num item com âncora, impedir a navegação padrão, ativar o item, rolar suavemente até a seção (folga de 35px abaixo do cabeçalho) e atualizar o fragmento da URL sem trocar de rota;
-  - **FR-005.3**: na rolagem, ativar o item da última seção cujo topo passou da linha logo abaixo do cabeçalho (scroll-spy); itens com `url` não participam;
-  - **FR-005.4**: ser idempotente entre navegações SPA, inicializar no carregamento e em `spa:page-loaded`, rolar pelo `#page-content-host` quando existir (e pela janela no acesso direto), ser entregue como `<script is:inline type="module">` (via `?raw`) e exportar `GET()` por residir sob `pages/`.
+  - **FR-005.2**: no clique num item com âncora, impedir a navegação padrão, ativar o item, rolar suavemente até a seção (folga de 35px abaixo do cabeçalho) e atualizar o fragmento da URL sem trocar de rota; o item clicado fica ativo até o usuário rolar por conta própria (roda, toque ou teclado), sem o scroll-spy trocá-lo durante a rolagem suave;
+  - **FR-005.3**: na rolagem, ativar o item da última seção cujo topo passou da linha logo abaixo do cabeçalho (scroll-spy);
+  - **FR-005.4**: ser idempotente entre navegações SPA (ao abrir outro artigo, remover os listeners do anterior), inicializar no carregamento, em `pageshow` e em `spa:page-loaded`, rolar pelo `#page-content-host` quando existir (e pela janela no acesso direto), ser entregue como `<script is:inline type="module">` (via `?raw`) e exportar `GET()` por residir sob `pages/`;
+  - **FR-005.5**: se a URL trouxer a âncora de uma seção, ativar o item dela e rolar até ela como no clique (FR-005.2).
 - **FR-006**: Um bloco com `tipo` fora da tabela 4.1 DEVE interromper o build com uma mensagem que indique o tipo e a seção.
-- **FR-007**: Links externos (http/https) DEVEM abrir em nova aba com `rel="noopener noreferrer"`; links internos são absolutos e abertos pelo roteador SPA.
-- **FR-008**: O cabeçalho fixo DEVE ficar colado no topo de `#page-content-host` (o host zera o próprio `padding-top` para páginas com `page-header`, spec-01).
-- **FR-009**: Textos e espaçamentos DEVEM usar a escala fluida (`scale.css`) e respeitar o tamanho de fonte do navegador, sem rolagem horizontal em 375, 768, 1024 e 1440px.
+- **FR-007**: Links: destino externo em nova aba conforme a ficha do `link-item` (`{destino}`); itens com `url` do menu conforme a ficha do `anchor-nav`; links internos são absolutos e abertos pelo roteador SPA.
+- **FR-008**: O cabeçalho fixo DEVE ficar colado no topo de `#page-content-host` (o host zera o próprio `padding-top` para páginas com `page-header`, [spec-01](../spec-01_spa/spec.md)).
+- **FR-009**: O modelo DEVE cumprir a constituição, Princípio VI (escala fluida, tamanho de fonte do navegador, breakpoints); SC-003 é o teste.
 - **FR-010**: O comando `/novo-artigo` DEVE, a partir de área (ou pasta explícita, §2.1), slug, título, grupo do catálogo e texto das seções: criar o arquivo de dados e a página do artigo; criar ou atualizar a entrada em `pages/artigos/data/artigos.json`; acrescentar o artigo à lista da seção 6 desta spec e ao catálogo da spec-06; e executar `npm run build`.
 
 ### 7.2 Key Entities
@@ -187,6 +193,11 @@ Artigos com dados: `series_temporais` (Séries Temporais), `conceitos_ia` (Conce
 
 ## 9. Assumptions
 
-- Constituição v2.0.x: Astro para estruturação estática, CSS3 puro e Vanilla JS.
+- Sem premissas próprias de stack, fontes da moldura ou moldura: constituição, Princípio I; [estilos.md](../../catalog/estilos.md) §1; [spec-01](../spec-01_spa/spec.md).
 - A fonte do artigo é Arial (token `--fonte-artigo`), por decisão do responsável (exceção M-03, registrada em [migracao.md](migracao.md)).
-- No servidor de desenvolvimento, abrir o endereço `/pages/…​.html` de um artigo direto no navegador dá 404 (limitação já existente do acesso direto); o acesso pela SPA funciona.
+- O único JavaScript próprio do modelo é o menu do artigo (FR-005).
+
+## 10. Assets
+
+- Caminhos absolutos: constituição, Princípio II. Publicação das imagens no build: spec-01 FR-013.
+- Particularidades do modelo: não há imagens; os `url` das subpáginas (`paginas`) e dos links das referências ficam nos dados do artigo, já absolutos; o script do modelo é importado com `?raw` (FR-005.4).
