@@ -1,38 +1,39 @@
-# Implementation Plan: Estrutura e Estilização da Página "Meus Contatos" (`contatos.astro`)
+# Implementation Plan: Página "Meus Contatos" (`contatos.astro`)
 
-**Branch**: `07-contatos` | **Date**: 2026-11-11 | **Spec**: [.specify/specs/spec-07_contatos/spec.md](./spec.md)
+**Branch**: `07-contatos` | **Date**: 2026-11-11 (Updated: 2026-12-04 — adequação do GSK, issue #43) | **Spec**: [spec.md](./spec.md)
 
-**Input**: Feature specification from `.specify/specs/spec-07_contatos/spec.md`
+> Este plano descreve a implementação **atual** (página no modelo em camadas). A versão anterior, com classes
+> próprias da página (`.contacts-page`, `.contact-grid`, `.contact-card`), dados no frontmatter, cópia da página em
+> `pages/contatos/contatos.astro` e breakpoints 720/380px, está no histórico do git, no
+> [registro de migração](migracao.md) e em [contracts/ui-contracts.md](contracts/ui-contracts.md) (marcado como substituído).
 
 ## Summary
 
-Implementar a página "Meus Contatos" (`contatos.astro`), exibindo os canais de comunicação profissional (Telefone/WhatsApp, E-mail, LinkedIn e GitHub) em um painel executivo com gradiente, título estilizado em `Barlow Condensed` e uma grade responsiva com cards interativos. A página integra-se perfeitamente à Single Page Application (`/spa/contatos/`), mantendo isolamento estrito de estilos e conformidade com a Constituição v1.0.0.
+A página é o documento `pages/spa/contatos.astro`: monta, com componentes do catálogo, o título e um grid de uma
+coluna com um `link-card` por contato, conforme a seção **Estrutura** da spec. Os contatos vêm de `contatos.json`.
+O script `contatos.js` só trata o botão "Copiar" dos cartões. A página é carregada pelo roteador da moldura (spec-01).
 
 ## Technical Context
 
-**Language/Version**: Astro (componentes `.astro`), HTML5 Semântico, CSS3 Puro / Vanilla CSS, ECMAScript 2022+ (Vanilla JS).  
-**Primary Dependencies**: Astro (estritamente para SSG e marcação). Zero dependências de runtime de terceiros (sem Tailwind, Bootstrap, React, Vue).  
-**Storage**: N/A (dados estáticos definidos no componente Astro).  
-**Testing**: Cenários de validação end-to-end descritos em [quickstart.md](./quickstart.md), testes de responsividade em grade (< 720px e < 380px) e verificação de build estático.  
-**Target Platform**: Navegadores Web Modernos (Chrome, Firefox, Edge, Safari).  
-**Project Type**: Módulo SPA / Página Estática Astro.  
-**Performance Goals**: Carregamento instantâneo (< 150ms em navegação SPA); zero layout shift; renderização fluida em dispositivos móveis e desktop.  
-**Constraints**: Estética Dark Tech Dashboard com paleta de gradientes azuis/ciano, tipografia `Barlow Condensed`, e isolamento de assets em `pages/contatos/`.  
-**Scale/Scope**: 1 componente de página (`contatos.astro`), 1 folha de estilos (`contatos.css`), 4 cards interativos de contato estruturados.
+**Language/Version**: Astro (componentes `.astro`, SSG), HTML5, CSS3 puro, Vanilla JS (ES modules).
+**Primary Dependencies**: Astro (build). Nenhuma dependência de runtime no cliente.
+**Storage**: N/A — contatos em `pages/contatos/data/contatos.json`, lido no build.
+**Testing**: cenários de aceitação da spec (§3) e critérios de sucesso (§8), conferidos no navegador; `npm run build`.
+**Target Platform**: navegadores modernos, do celular (~375px) a 1920px+; na SPA e em acesso direto.
+**Project Type**: página de conteúdo da SPA (fragmento injetado pelo roteador).
+**Performance Goals**: renderização em < 150ms (SC-001).
 
-## Constitution Check
+## Constitution Check (v2.1.0)
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
-
-| Princípio Constitucional | Exigência | Conformidade no Plano | Status |
-|---|---|---|---|
-| **I. Stack Tecnológica Mandatória** | Astro exclusivo para `.astro`/SSG; CSS3 puro (sem Tailwind/Bootstrap); Vanilla JS puro (sem React/Vue/Svelte) | Apenas Astro `.astro`, CSS vanilla puro e sem dependências externas. | **PASS** |
-| **II. Estrutura e Separação de Preocupações** | Páginas em `pages/`; cada página com subdiretórios próprios de `css/`, `images/`, `js/` | Todos os arquivos da feature residem estritamente em `pages/contatos/` com subdiretórios `assets/css/` e `assets/images/`. | **PASS** |
-| **III. Arquitetura de Design e UI** | Cada página define sua arquitetura de design sob Dark Tech Dashboard em CSS puro | Estilos e gradientes encapsulados em `contatos.css`. | **PASS** |
-| **IV. Workflow e Automação** | Git e GitHub CLI (`gh`) para versionamento e automação | Branch `07-contatos` e commits estruturados. | **PASS** |
-| **V. Convenção de Nomenclatura Spec-Kit** | Padrão `spec-[numero]_[nome].md` salvo em `.specify/specs/` | Especificação salva em `.specify/specs/spec-07_contatos/spec.md`. | **PASS** |
-
-*Resultado do Gate*: **TODOS OS GATES CONSTITUCIONAIS APROVADOS (5/5)**.
+| Princípio | Como a página cumpre | Status |
+|---|---|---|
+| I. Stack mandatória | Astro só para componentes e build; CSS puro; Vanilla JS. | PASS |
+| II. Estrutura de páginas | Fonte única `pages/spa/contatos.astro`; `pages/contatos/` só com `assets/` e `data/`; CSS importado no frontmatter; script em `assets/js/`; ícones por caminho absoluto. | PASS |
+| III. Design e UI | Aparência só pelos estilos de `estilos.md`; `contatos.css` contém apenas os elementos e estilos que a página usa. | PASS |
+| IV. Integridade do repositório | Texto em LF; ícones SVG (texto). | PASS |
+| V. Nomenclatura de specs | `.specify/specs/spec-07_contatos/` com `spec.md`, `plan.md`, `tasks.md`. | PASS |
+| VI. Responsiva e fluida | Tamanhos só pelos tokens de `scale.css`; colunas do grid por variável inline (`--colunas`). | PASS |
+| VII. Especificação em camadas | Estrutura na spec (§4), elementos em `elementos.md`, estilos em `estilos.md`. | PASS |
 
 ## Project Structure
 
@@ -40,26 +41,27 @@ Implementar a página "Meus Contatos" (`contatos.astro`), exibindo os canais de 
 
 ```text
 .specify/specs/spec-07_contatos/
-├── spec.md              # Especificação funcional
-├── plan.md              # Este plano técnico
-├── research.md          # Fase 0: Pesquisa arquitetural
-├── data-model.md        # Fase 1: Modelo de entidades (contatos)
-├── quickstart.md        # Fase 1: Guia de validação E2E
-├── contracts/           # Fase 1: Contratos de UI
-│   └── ui-contracts.md
-└── tasks.md             # Fase 2: Backlog (gerado via /speckit.tasks)
+├── spec.md            # o quê (vigente)
+├── plan.md            # como (este arquivo)
+├── tasks.md           # andamento
+├── migracao.md        # registro da migração para o modelo em camadas (2026-11-20)
+├── research.md, data-model.md, quickstart.md, contracts/ui-contracts.md
+                       # histórico da implementação anterior (marcados como substituídos)
 ```
 
-### Source Code (repository root)
+### Source Code
 
-```text
-pages/
-└── contatos/
-    ├── contatos.astro          # Componente Astro principal da página de contatos
-    └── assets/
-        ├── css/
-        │   └── contatos.css    # Estilos isolados em CSS puro
-        └── images/             # Ícones e mídias da página de contatos
-```
+A árvore de `pages/contatos/` está na spec §2.1. Correspondência com a spec:
 
-**Structure Decision**: A implementação segue rigorosamente o padrão modular por página estabelecido no projeto (`pages/contatos/`), garantindo desacoplamento total.
+| Parte | Arquivo(s) | Requisitos |
+|---|---|---|
+| Página | `pages/spa/contatos.astro` | FR-001, FR-002, FR-003, FR-005 |
+| Elementos | `pages/spa/components/elementos/` — `PageTitle`, `Grid`, `LinkCard` (o `page-root` é marcação direta, por regra) | FR-003, FR-006 |
+| CSS | `pages/contatos/assets/css/contatos.css` (+ `scale.css`, `tokens.css`) | FR-001, FR-007 |
+| Script | `pages/contatos/assets/js/contatos.js` (importado com `?raw`) | FR-010 |
+| Dados e ícones | `pages/contatos/data/contatos.json`, `pages/contatos/assets/images/*.svg` | FR-005 |
+| Moldura (spec-01) | `pages/spa/assets/js/router.js` | FR-002, FR-004 |
+
+## Pendências conhecidas
+
+Nenhuma.

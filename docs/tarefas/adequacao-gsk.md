@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-06 feitas); próxima: spec-07 Contatos.
+**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-07 feitas); próxima: spec-08 Modelo de artigo.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -60,7 +60,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] spec-04 Formação
 - [x] spec-05 Portfólio
 - [x] spec-06 Artigos
-- [ ] spec-07 Contatos
+- [x] spec-07 Contatos
 - [ ] spec-08 Modelo de artigo
 
 ### 5. Arquivos fora do GSK
@@ -248,6 +248,14 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/artig
 - **plan.md** reescrito no modelo da spec-05 (sai a remissão ao "R-01 da spec-05" e todo o desenho antigo: `.topic-group`, Oswald, 850/540px). Não há `research.md`/`data-model.md`/`quickstart.md`; `ui-contracts.md` já estava marcado; `migracao.md` mantido como registro. **tasks.md:** nota sobre as fases 1-7 e fase da adequação (T043-T050). Status → "Concluída".
 - Achados para a spec-08: o exemplo de pasta explícita da §2.1 usa `programacao/sql/overview`, mas o artigo real está em `linguagens/sql/overview` (sobrou a pasta vazia `programacao/sql`, já no backlog). O `data-page-title` do glossário de IA é "Glossário de Inteligência Artificial" e o de Séries temporais é "Glossário" — avaliar se a spec-08 deve padronizar o título das subpáginas.
 
+**2026-12-04 — etapa 4, spec-07 Contatos**
+Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/contatos.astro`, `contatos.css`, `contatos.json` (4 contatos, na ordem da §6), `contatos.js` (× FR-010) e `LinkCard.astro` (× ficha do `link-card`); build conferido em `dist/` (4 ícones publicados). **Sem divergência código × spec**: só texto da spec; nenhum código mudou.
+- **Inconsistência interna da spec:** a §9 dizia "a página não possui JavaScript próprio", contrariando o FR-010 (`contatos.js`). Agora: "o único JS próprio é o botão Copiar (FR-010)".
+- **R12:** FR-002 aponta para o spec-01 FR-014; fica a classe `contatos-page` (usada pelo script). §2 aponta para o spec-01 FR-006.3 em vez do `ROUTE_PARENT_MAP`.
+- **Repetição da ficha do `link-card`:** FR-006 (destino `http(s)` em nova aba) e FR-010.1/FR-010.2 (Clipboard API, fallback, 1,8s, "Falhou", `aria-live`) repetiam `elementos.md` → ponteiros; os testes ficam em US2. O antigo FR-010.3 (idempotência e entrega do script, próprio da página) virou FR-010.2.
+- **R17:** FR-007 a FR-009 viram um FR-007 que aponta para a const. VI (FR-010 mantém o número, como a spec-02 fez com o FR-022). **R9/R18/D3/D4:** §9 sem versão da constituição, sem stack, sem fontes e sem `spa-layout.css`. **R14/R16/D5:** §10 virou "Assets" com ponteiros + a particularidade (ícones no campo `icone` do JSON; script via `?raw`).
+- **plan.md** reescrito no modelo da spec-06 (sai a cópia `pages/contatos/contatos.astro`, os breakpoints 720/380px e o Constitution Check da v1.0.0). **Histórico:** `research.md`, `data-model.md`, `quickstart.md` (`ui-contracts.md` já estava); `migracao.md` mantido como registro. **tasks.md:** nota sobre as fases 1-9 (caminho da cópia antiga, FR-007 e FR-010.3 históricos) e fase da adequação (T025-T030). Status → "Concluída".
+
 ## Pendências fora do escopo (backlog)
 - Acesso direto ou refresh em `/spa/<pagina>/` (fora de `/` e `/spa`) entrega só o fragmento, sem a moldura (spec-01 §3.5)
 - `router.js`: `ROUTE_PARENT_MAP` repete os ids do menu em vez de ler `navegacao.json` (spec-01 FR-009)
@@ -258,4 +266,4 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/artig
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da spec-06 (`.specify/specs/spec-06_artigos/`, o glossário movido e corrigido, `pages/artigos/data/artigos/conceitos_ia.json`, `docs/exemplos/novo_artigo_ia_conceitos.txt` e este arquivo). Depois, sessão nova → etapa 4, spec-07 Contatos: mesmo roteiro (spec.md × código, tasks.md marcado, plan.md no modelo da spec-06; R9, R12 no FR do elemento raiz, R14, R16-R18, D3-D5; `ROUTE_PARENT_MAP` → spec-01 FR-006.3).
+Commit da spec-07 (`.specify/specs/spec-07_contatos/` e este arquivo). Depois, sessão nova → etapa 4, spec-08 Modelo de artigo: mesmo roteiro (spec.md × `_ArtigoLayout.astro`/`_ArtigoBloco.astro`/JSONs dos artigos, tasks.md marcado, plan.md no modelo da spec-07; R9, R12 no FR-003 → spec-01 FR-014, R14, R16-R18, D3-D5, R21 dona do local do artigo). Achados da spec-06 a tratar: exemplo de pasta explícita da §2.1 (`programacao/sql/overview` × real `linguagens/sql/overview`) e padronização do `data-page-title` das subpáginas (glossários "Glossário de Inteligência Artificial" × "Glossário").

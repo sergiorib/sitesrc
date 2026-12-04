@@ -2,9 +2,9 @@
 
 **Feature Branch**: `07-contatos`
 
-**Created**: 2026-11-03 (Updated: 2026-11-20 — migração para o modelo em camadas)
+**Created**: 2026-11-03 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-12-04 — adequação do GSK, issue #43)
 
-**Status**: Em Execução
+**Status**: Concluída
 
 **Input**: Criar a página "Meus Contatos" (`contatos.astro`), apresentando os canais de comunicação e redes profissionais em uma grade responsiva de cartões clicáveis, integrada dinamicamente na SPA.
 
@@ -18,7 +18,7 @@ Este documento define de forma unificada a página "Meus Contatos": o roteamento
 
 ## 2. Hierarquia de Páginas e Roteamento Aninhado na SPA
 
-A página "Meus Contatos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/contatos`, e mantém o item "Contatos" ativo no menu lateral (mapeamento `ROUTE_PARENT_MAP` em `pages/spa/assets/js/router.js`). A página existe só em `pages/spa/contatos.astro` (fonte única; Princípio II); o diretório da feature `pages/contatos/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
+A página "Meus Contatos" é exibida dentro da área de exibição (`#page-content-host`) ao acessar `/spa/contatos`, e mantém o item "Contatos" ativo no menu lateral ([spec-01 FR-006.3](../spec-01_spa/spec.md)). A página existe só em `pages/spa/contatos.astro` (fonte única; Princípio II); o diretório da feature `pages/contatos/` guarda apenas os recursos dela. A página não possui subpáginas aninhadas; os recursos exclusivos dela ficam organizados na seguinte estrutura:
 
 ### 2.1 Árvore Hierárquica de Páginas da Contatos
 
@@ -169,18 +169,15 @@ Conteúdo de `@dados.contatos` (ordem de exibição):
 ### 7.1 Functional Requirements
 
 - **FR-001**: O sistema DEVE fornecer a página `pages/spa/contatos.astro`, com a folha `pages/contatos/assets/css/contatos.css` gerada a partir de [estilos.md](../../catalog/estilos.md) contendo apenas os elementos e estilos usados na página (R-S02), os dados em `pages/contatos/data/contatos.json` e os ícones em `pages/contatos/assets/images/`. Os elementos do catálogo são componentes compartilhados em `pages/spa/components/elementos/`.
-- **FR-002**: O elemento raiz DEVE conter `id="page-content"`, `data-page-id="contatos"` e `data-page-title="Meus Contatos"`, e as classes `page-content-wrapper page-root` com a classe do estilo e `contatos-page`.
+- **FR-002**: A página DEVE cumprir o contrato de fragmento da SPA ([spec-01 FR-014](../spec-01_spa/spec.md)), com `data-page-id="contatos"` e `data-page-title="Meus Contatos"`; o elemento raiz leva também a classe `contatos-page`, usada pelo script (FR-010.2).
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: A página DEVE ser injetada em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página.
 - **FR-005**: A grade DEVE renderizar exatamente um `[link-card]` por item de `@dados.contatos`, na ordem do arquivo.
-- **FR-006**: Destinos `http(s)` DEVEM abrir em nova aba com `rel="noopener noreferrer"`; destinos `tel:` e `mailto:` DEVEM abrir na mesma aba.
-- **FR-007**: A página DEVE apresentar proporções confortáveis de leitura com o navegador em 100% de zoom, em qualquer escala de exibição do sistema operacional (100%, 125% e 150%).
-- **FR-008**: Os tamanhos de texto e os espaçamentos DEVEM se adaptar à largura disponível pela escala fluida (`scale.css`), respeitando limites mínimos e máximos.
-- **FR-009**: O aumento do tamanho de fonte configurado nas preferências do navegador DEVE ampliar proporcionalmente os textos da página, sem sobreposição ou perda de conteúdo.
-- **FR-010**: **Copiar contato** (`contatos.js`): cada cartão exibe o botão "Copiar" (`link-card` com `{copiar: sim}`), com o comportamento definido em [elementos.md](../../catalog/elementos.md):
-  - **FR-010.1**: o clique copia o `valor` do contato (telefone, e-mail ou URL) para a área de transferência, sem abrir o destino do cartão; usa a Clipboard API e, se ela estiver indisponível ou negar a permissão, o fallback por seleção de texto;
-  - **FR-010.2**: o botão confirma a cópia (`is-copiado`, ícone ✓ e rótulo "Copiado") por 1,8s e volta a "Copiar"; em falha, mostra "Falhou" pelo mesmo tempo; o rótulo é anunciado por leitores de tela (`aria-live`);
-  - **FR-010.3**: o script DEVE ser idempotente entre navegações SPA (um único listener delegado por `.contatos-page`), inicializar no carregamento e no evento `spa:page-loaded` (registrado uma única vez) e ser entregue como `<script is:inline type="module">` dentro de `#page-content` (conteúdo importado via `?raw`), exportando `GET()` por residir sob `pages/`.
+- **FR-006**: Cada cartão DEVE abrir o destino conforme o `{destino}` da ficha de `link-card` em [elementos.md](../../catalog/elementos.md): `http(s)` em nova aba, `tel:` e `mailto:` na mesma aba. Os testes estão em US2 (cenários 2 e 3).
+- **FR-007**: A página DEVE cumprir a escala fluida e responsiva da constituição (Princípio VI): zoom e escala do sistema operacional, adaptação à largura e aumento de fonte do navegador. Os testes estão em US4 e em SC-005/SC-006. (Substitui os antigos FR-007 a FR-009.)
+- **FR-010**: **Copiar contato** (`contatos.js`): cada cartão exibe o botão "Copiar" (`link-card` com `{copiar: sim}`):
+  - **FR-010.1**: o clique copia o `valor` do contato sem abrir o destino do cartão, com o fallback, o retorno visual ("Copiado"/"Falhou" por 1,8s) e o anúncio a leitores de tela definidos no comportamento "copiar" da ficha de `link-card` em [elementos.md](../../catalog/elementos.md); os testes estão em US2 (cenários 5 e 6);
+  - **FR-010.2**: o script DEVE ser idempotente entre navegações SPA (um único listener delegado por `.contatos-page`), inicializar no carregamento e no evento `spa:page-loaded` (registrado uma única vez) e ser entregue como `<script is:inline type="module">` dentro de `#page-content` (conteúdo importado via `?raw`), exportando `GET()` por residir sob `pages/`.
 
 ### 7.2 Key Entities
 
@@ -204,16 +201,10 @@ Conteúdo de `@dados.contatos` (ordem de exibição):
 
 ## 9. Assumptions
 
-- O projeto segue a Constituição v2.0.0: Astro para estruturação estática, CSS3 puro e Vanilla JS.
-- As fontes `Barlow` e `Barlow Condensed` são carregadas do Google Fonts (por `tokens.css` e `spa-layout.css`).
-- A página não possui JavaScript próprio.
+- Sem premissas próprias: stack (constituição, Princípio I), fontes ([estilos.md](../../catalog/estilos.md) §1) e moldura ([spec-01](../spec-01_spa/spec.md)) têm seus próprios donos.
+- O único JavaScript próprio da página é o botão "Copiar" (FR-010).
 
----
+## 10. Assets
 
-## 10. Asset Resolution Convention (SPA Pages)
-
-- **Caminhos Absolutos para Assets Estáticos**: ao adicionar imagens ou ícones em `pages/contatos/`:
-  1. **NÃO utilize caminhos relativos** (como `./assets/...` ou `../contatos/assets/...`), pois eles falham ao serem resolvidos dinamicamente pelo roteador SPA em rotas aninhadas (ex: `/spa/contatos/`).
-  2. **Utilize SEMPRE o caminho absoluto** (ex: `/pages/contatos/assets/images/<arquivo>`).
-  3. **Garanta que o arquivo exista fisicamente** em `pages/contatos/assets/images/`.
-  4. **Valide a renderização** executando `npm run build` ao finalizar.
+- Caminhos absolutos: constituição, Princípio II. Publicação das imagens no build: spec-01 FR-013.
+- Particularidades da página: os ícones são referenciados pelo campo `icone` de `pages/contatos/data/contatos.json`, já com o caminho absoluto (`/pages/contatos/assets/images/<arquivo>`); o script da página é importado com `?raw` (FR-010.2).
