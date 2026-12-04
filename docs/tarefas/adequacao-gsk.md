@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1 a 6 concluídas (etapa 6 sem commit); próxima: etapa 7, memória.
+**Status:** etapas 1 a 7 concluídas (etapa 7 sem commit); próxima: etapa 8, validação.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -84,7 +84,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] Receber o que saiu da const. 2.1.0 (ver Decisões, 2026-12-03): `npm ci` × `npm install` e atualização de Node/npm/dependências no mesmo commit, validada com `npm run build` + `astro preview`; validar imagens com `astro preview` (o dev esconde imagens ausentes do build); git e `gh` para branches, commits e PR
 
 ### 7. Memória
-- [ ] Gravar preferências, aprovadas uma a uma: confirmar entendimento antes de implementar; respostas em português; spec antes do código; commit só quando pedido
+- [x] Gravar preferências, aprovadas uma a uma: confirmar entendimento antes de implementar; respostas em português; spec antes do código; commit só quando pedido
 
 ### 8. Validação
 - [ ] `npm run build`
@@ -299,6 +299,11 @@ Feito:
 - O Protocolo foi renumerado (validação 4 → 5): `/integrar-pagina-estatica` e `/speckit-implement` corrigidos; `/speckit-converge` (regra 3) mantém o número.
 - Build OK (51 páginas). Nenhum código mudou.
 
+**2026-12-04 — etapa 7, memória**
+Etapa 6 já estava commitada (`6d7655d`). Decisões do responsável, uma a uma:
+- **Gravadas** (memória do Claude, fora do repositório): "confirmar entendimento antes de implementar" (resumir o que muda e esperar o ok antes do primeiro Edit/Write) e "respostas em português do Brasil".
+- **Não gravadas** (já têm dono, gravar duplicaria): "spec antes do código" (const. VII + CLAUDE.md, Protocolo 1-3) e "commit só quando pedido" (CLAUDE.md, Git).
+
 ## Pendências fora do escopo (backlog)
 - Aplicar o rascunho `docs/99_lista_habilidades.md` (versão 2) ao `pages/sobre/data/skills.json` (spec-02 FR-018)
 - Escrever o artigo "Claude Code" a partir de `docs/rascunhos/artigo_claude_code.txt`
@@ -312,4 +317,4 @@ Feito:
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da etapa 6: `CLAUDE.md`, `docs/06_rotina_claude_code.md`, `.claude/commands/` (`novo-artigo`, `integrar-pagina-estatica`, `speckit-implement`, `speckit-converge`) e este arquivo. Então, sessão nova → etapa 7, memória (gravar as preferências uma a uma, com aprovação).
+Commit da etapa 7 (só este arquivo; a memória fica fora do repositório). Então, sessão nova → etapa 8, validação: `npm run build`, `/clear` e as três perguntas de teste.
