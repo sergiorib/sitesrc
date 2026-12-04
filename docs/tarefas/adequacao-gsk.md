@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-04 feitas); próxima: spec-05 Portfólio.
+**Status:** etapas 1, 2 e 3 concluídas; etapa 4 em andamento (spec-01 a spec-05 feitas); próxima: spec-06 Artigos.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -58,7 +58,7 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] spec-02 Sobre
 - [x] spec-03 Histórico
 - [x] spec-04 Formação
-- [ ] spec-05 Portfólio
+- [x] spec-05 Portfólio
 - [ ] spec-06 Artigos
 - [ ] spec-07 Contatos
 - [ ] spec-08 Modelo de artigo
@@ -227,6 +227,17 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/forma
 - **plan.md** reescrito no modelo da spec-03. **Histórico:** `research.md`, `data-model.md`, `quickstart.md` (`ui-contracts.md` já estava; não há `checklists/`). **tasks.md:** nota sobre as fases 1-7 (caixas não marcadas não são pendências) e fase da adequação (T017-T022).
 - Achado para as próximas specs: a notação não tem regra para "campo ausente → elemento omitido" (só R-N06, repetição vazia); a regra ficou na spec da página. Se outra página precisar, avaliar uma R-N09 em `notacao-estrutura.md`.
 
+**2026-12-04 — etapa 4, spec-05 Portfólio**
+Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/portfolio.astro`, `portfolio.css`, `portfolio.json`, `portfolio.js` (× FR-006) e os componentes usados (`MediaCard`: link externo em nova aba; resumo em 3 linhas; tags com o estilo do dado); §2.2 conferida com `AES1.html` e `pagina_teste.html`; FR-007 com `router.js` (folga +35, `data-parent-route`, normalização de `.html`). Build conferido em `dist/` (2 capas publicadas). **Sem divergência código × spec**: só texto da spec; nenhum código mudou. Não há renderização condicional de campo opcional (o grid omitido em categoria vazia já é R-N06).
+- **R12:** §2.2 itens 1-3 (contêiner, interceptação, fallback `<body>`) → ponteiro ao spec-01 FR-014; ficam só os valores próprios (`data-page-id="portfolio-project-<slug>"`, `data-parent-route`, `data-breadcrumbs`). FR-002 aponta para o FR-014. Os itens da §2.2 foram renumerados (antigos 4 e 5 → 2 e 3); `docs/04` linha 88 corrigida e nota no tasks.md.
+- **R13:** item de isolamento → ponteiro à spec-06 §2, sem repetir a versão do Tailwind.
+- **FR-007 (roteador)** repetia a spec-01 → ponteiro ao spec-01 FR-006.2/006.3/006.4. §2 aponta para o FR-006.3; o caso de borda do `popstate`, para o FR-006.4.
+- **R17:** FR-008 a FR-010 viram um FR-008 que aponta para a const. VI; US4 e SC-005/SC-006 ficam como testes.
+- **R9/R18/D3/D4:** §9 sem versão da constituição, sem stack, sem fontes e sem `spa-layout.css`. **R14/R16/D5:** §10 virou "Assets" com ponteiros + a particularidade (capas e links nos campos `imagem`/`link` do JSON; script via `?raw`).
+- **plan.md** reescrito no modelo da spec-04; saem os riscos já resolvidos (R-01 assets fora do `dist/` → spec-01 FR-013; R-04 `pagina_teste` sem `#page-content` → Fase 6; ressalva do Tailwind → const. 2.1.0, D2); fica só a observação do sticky. Não há `research.md`/`data-model.md`/`quickstart.md`; `ui-contracts.md` já estava marcado. **tasks.md:** nota sobre as fases 1-8 e fase da adequação (T042-T047).
+- Achado para a etapa spec-06: `spec-06_artigos/plan.md` linha 200 remete ao "R-01" do plano da spec-05, que saiu (resolvido pela spec-01 FR-013). A §2 da spec-06 ainda cita o `ROUTE_PARENT_MAP`.
+- Observação (sem ação): `AES1.html` usa atributos `style` com px, cores fixas e a fonte Inter; é legado (exceção do VII) e só muda quando for reescrita.
+
 ## Pendências fora do escopo (backlog)
 - Acesso direto ou refresh em `/spa/<pagina>/` (fora de `/` e `/spa`) entrega só o fragmento, sem a moldura (spec-01 §3.5)
 - `router.js`: `ROUTE_PARENT_MAP` repete os ids do menu em vez de ler `navegacao.json` (spec-01 FR-009)
@@ -237,4 +248,4 @@ Comparação da Estrutura, dos Textos e das Fontes de dados com `pages/spa/forma
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da spec-04 (`.specify/specs/spec-04_formacao/`, `pages/spa/formacao.astro` e este arquivo). Depois, sessão nova → etapa 4, spec-05 Portfólio: mesmo roteiro da spec-04 (spec.md × código, tasks.md marcado, plan.md no modelo da spec-03/04; R9, R14, R16-R18, D3-D5; FR do elemento raiz → ponteiro ao spec-01 FR-014; menção ao `ROUTE_PARENT_MAP` → spec-01 FR-006.3). Na spec-05 também: §2.2 itens 1-3 → ponteiro ao spec-01 FR-014 (R12) e Tailwind → ponteiro à spec-06 §2 (R13). Conferir se a renderização condicional de campos opcionais (como o selo da Formação) aparece de novo.
+Commit da spec-05 (`.specify/specs/spec-05_portfolio/`, `docs/04_prompt_integracao_paginas_estaticas.md` e este arquivo). Depois, sessão nova → etapa 4, spec-06 Artigos: mesmo roteiro (spec.md × código, tasks.md marcado, plan.md no modelo da spec-05; R9, R14, R16-R18, D3-D5; `ROUTE_PARENT_MAP` → spec-01 FR-006.3). Na spec-06 a §2 é **dona** do isolamento das subpáginas legadas (R12/R13): manter as regras lá, mas tirar o que repete o spec-01 FR-014 (contêiner, `data-breadcrumbs`) e apontar o local do artigo para a spec-08 §2.1 (R21). Corrigir a remissão ao "R-01 da spec-05" no `plan.md` da spec-06.

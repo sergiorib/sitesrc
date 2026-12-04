@@ -85,7 +85,7 @@ Artigo:
   e uma nota de validação.
 
 Projeto do portfólio:
-- `spec-05` §2 (árvore) e o parágrafo após a lista da §2.2 (quais subpáginas seguem os itens 4 e 5).
+- `spec-05` §2 (árvore) e o parágrafo após a lista da §2.2 (quais subpáginas seguem os itens 2 e 3).
 - `spec-05` §6/§4, se o card for novo ou tiver o `link` alterado.
 - `spec-05/tasks.md`: nova fase datada, como acima.
 

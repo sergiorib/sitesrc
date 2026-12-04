@@ -8,6 +8,12 @@
 
 **Tests**: A spec não pede testes automatizados; a validação é feita por `npm run build` e pelo roteiro manual da Fase 6.
 
+> **Nota (2026-12-04):** as fases 1 a 5 registram a implementação anterior, com classes próprias da página
+> (`.portfolio-header`, `.selection-button`, `.project-card`…), dados no frontmatter e medidas fixas; a página foi
+> depois migrada para o modelo em camadas (ver [migracao.md](./migracao.md) e [plan.md](./plan.md)). Os nomes,
+> valores e números de requisito citados nas fases 1 a 8 são históricos (ex.: os "itens 4 e 5" da §2.2 são hoje
+> os itens 2 e 3).
+
 **Organization**: Fases em ordem de dependência (Estrutura/Assets → Markup Astro → Estilização CSS → Interatividade JS → Validação/Build). Cada tarefa indica a User Story atendida.
 
 ## Format: `[ID] [P?] [Story] Descrição — arquivo alvo`
@@ -141,3 +147,16 @@
 ## Fase 8: Referência ao CSS da Moldura (FR-005 — 2026-11-26)
 
 - [X] T041 Trocar a referência ao extinto `main-container.css` (incorporado ao `spa.css` na migração da moldura, spec-01) pela regra `.content-host:has(.page-header)` na árvore da §2 e na FR-005; sem mudança de código — `.specify/specs/spec-05_portfolio/spec.md`
+
+---
+
+## Adequação do GSK (issue #43 — 2026-12-04)
+
+**Objetivo**: spec, plan e tasks coerentes com o código e com a constituição 2.1.0, sem regras repetidas. Andamento em `docs/tarefas/adequacao-gsk.md`.
+
+- [X] T042 Conferir a seção Estrutura, os textos e as fontes de dados contra `pages/spa/portfolio.astro`, `portfolio.css`, `portfolio.json` e `portfolio.js`, e a §2.2 contra as subpáginas de projeto; sem divergência — `spec.md`
+- [X] T043 §2.2: os itens que repetiam o contrato de fragmento viram ponteiro à spec-01 FR-014 (ficam só os valores das subpáginas de projeto); o isolamento e o Tailwind viram ponteiro à spec-06 §2, sem repetir a versão; §2 aponta para a spec-01 FR-006.3 — `spec.md`
+- [X] T044 FR-002 aponta para a spec-01 FR-014; FR-007 (roteador) vira ponteiro à spec-01 FR-006.2 a FR-006.4; FR-008 a FR-010 viram um FR-008 que aponta para a constituição (Princípio VI) — `spec.md`
+- [X] T045 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
+- [X] T046 Reescrever o plano para a implementação atual (Constitution Check 2.1.0; riscos R-01, R-04 e a ressalva do Tailwind, já resolvidos, saem) — `plan.md`
+- [X] T047 Executar `npm run build` sem erros — raiz do projeto
