@@ -3,7 +3,7 @@
 **Objetivo:** deixar o GSK (`.specify/`) e o `CLAUDE.md` atualizados e sem redundância.
 **Issue:** [#43](https://github.com/sergiorib/sitesrc/issues/43) — commits e PR usam "Refs #43"
 **Branch:** `adequacao-gsk`
-**Status:** etapas 1 a 7 concluídas (etapa 7 sem commit); próxima: etapa 8, validação.
+**Status:** etapas 1 a 9 concluídas; PR aberto para a `main`, aguardando o merge.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacao-gsk.md e continue"*.
 
@@ -87,12 +87,12 @@ Quando a mesma regra aparece em dois lugares, ela fica no dono e o outro lugar p
 - [x] Gravar preferências, aprovadas uma a uma: confirmar entendimento antes de implementar; respostas em português; spec antes do código; commit só quando pedido
 
 ### 8. Validação
-- [ ] `npm run build`
-- [ ] `/clear` e perguntas de teste: "qual spec cobre a página Formação?", "como crio um estilo novo?", "como rodo o servidor?"
+- [x] `npm run build`
+- [x] `/clear` e perguntas de teste: "qual spec cobre a página Formação?", "como crio um estilo novo?", "como rodo o servidor?"
 
 ### 9. Commit e PR
-- [ ] Um commit por etapa (constituição, catálogo, cada spec, docs, CLAUDE.md)
-- [ ] PR da branch `adequacao-gsk` para `main`
+- [x] Um commit por etapa (constituição, catálogo, cada spec, docs, CLAUDE.md)
+- [x] PR da branch `adequacao-gsk` para `main`
 
 ---
 
@@ -304,6 +304,16 @@ Etapa 6 já estava commitada (`6d7655d`). Decisões do responsável, uma a uma:
 - **Gravadas** (memória do Claude, fora do repositório): "confirmar entendimento antes de implementar" (resumir o que muda e esperar o ok antes do primeiro Edit/Write) e "respostas em português do Brasil".
 - **Não gravadas** (já têm dono, gravar duplicaria): "spec antes do código" (const. VII + CLAUDE.md, Protocolo 1-3) e "commit só quando pedido" (CLAUDE.md, Git).
 
+**2026-12-04 — etapa 8, validação**
+- Commit da etapa 7 conferido (`a0f6d6e`); árvore limpa.
+- `npm run build`: 51 páginas, sem avisos nem erros; 7 pastas de imagens copiadas para `dist/pages/`.
+- Respostas esperadas nas perguntas de teste (sessão limpa, só com o CLAUDE.md): Formação → spec-04, `pages/spa/formacao.astro`; estilo novo → `formato-elementos.md` §5, depois `estilos.md`/`formato-estilos.md`, spec antes do código; servidor → `astro-dev` (4321/4322) pela raiz da SPA, `astro-preview` (4330) para imagens.
+- Perguntas de teste feitas numa sessão nova (só com o CLAUDE.md): as três respostas batem com as esperadas; destinos conferidos (`.claude/launch.json` com `astro-dev` 4321 e `astro-preview` 4330; `formato-elementos.md` §5). CLAUDE.md sem ajuste.
+- Observação (sem ação): o §5 trata de elemento; para estilo diz só "escolher entre os existentes". A regra de que estilo novo nasce no catálogo está na const. III, que o CLAUDE.md manda ler. A cadeia fecha.
+
+**2026-12-04 — etapa 9, commit e PR**
+- Etapas 2 a 8 já tinham um commit cada; este commit fecha a etapa 8. PR da `adequacao-gsk` para a `main` (Refs #43).
+
 ## Pendências fora do escopo (backlog)
 - Aplicar o rascunho `docs/99_lista_habilidades.md` (versão 2) ao `pages/sobre/data/skills.json` (spec-02 FR-018)
 - Escrever o artigo "Claude Code" a partir de `docs/rascunhos/artigo_claude_code.txt`
@@ -317,4 +327,4 @@ Etapa 6 já estava commitada (`6d7655d`). Decisões do responsável, uma a uma:
 - ~~`git fetch --prune` para remover a referência `origin/feat/artigo-sql`~~ (feito em 2026-12-03)
 
 ## Próximo passo
-Commit da etapa 7 (só este arquivo; a memória fica fora do repositório). Então, sessão nova → etapa 8, validação: `npm run build`, `/clear` e as três perguntas de teste.
+Merge do PR no GitHub (pelo responsável). Depois: atualizar a `main` local, apagar a branch `adequacao-gsk` e fechar a issue #43. Os itens do backlog acima viram tarefas próprias.
