@@ -177,9 +177,9 @@ Experiências (ordem de exibição; logos em `/pages/historico/assets/images/`; 
 
 | # | Empresa (logo) | Cargo | Selos | Stack |
 |---|---|---|---|---|
-| 1 | Frete.com (`logo_frete.png`) | Analista de BI | maio 2025 a março 2026 · 10 meses · PJ · Remoto · Logística | 12 hard |
+| 1 | *(vazio: o nome Frete.com já está no logo)* (`logo_frete.png`) | Analista de BI | maio 2025 a março 2026 · 10 meses · PJ · Remoto · Logística | 12 hard |
 | 2 | Verity Consultoria em Tecnologia (`logo_verity.png`) | Analista de BI | março 2023 a março 2025 · 2 anos · CLT · Remoto · Seguros | 11 hard · 2 soft |
-| 3 | Arezzo&Co (`logo_arezzo.png`) | Analista de dados | janeiro 2021 a outubro 2022 · 1 ano e 6 meses · PJ · Remoto · Varejo | 8 hard |
+| 3 | *(vazio: o nome Arezzo&Co já está no logo)* (`logo_arezzo.png`) | Analista de dados | janeiro 2021 a outubro 2022 · 1 ano e 6 meses · PJ · Remoto · Varejo | 8 hard |
 | 4 | CVC Viagens e Turismo (`logo_cvc.png`) | Especialista em TI | janeiro 2018 a janeiro 2021 · 3 anos · CLT · Presencial · e-commerce de turismo | 5 hard |
 | 5 | Submarino e B2W Digital (`logo_submarino.png`) | Analista de dados | janeiro 2015 a dezembro 2017 · 3 anos · PJ · Presencial · ecommerce | 8 hard |
 

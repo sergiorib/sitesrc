@@ -3,7 +3,7 @@
 **Objetivo:** novas cores para o card, os selos e os títulos da página Histórico, sem alterar as outras páginas.
 **Issue:** [#45](https://github.com/sergiorib/sitesrc/issues/45) — commits e PR usam "Refs #45"
 **Branch:** `feat/cores-historico`
-**Status:** etapas 0 a 3 concluídas; commit feito, falta o PR (quando pedido).
+**Status:** concluída; PR [#46](https://github.com/sergiorib/sitesrc/pull/46) aberto para a `main`, aguardando o merge.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/cores-historico.md e continue"*.
 O andamento detalhado fica na fase "Melhorias visuais (issue #45)" de `.specify/specs/spec-03_historico/tasks.md`.
@@ -28,6 +28,7 @@ O andamento detalhado fica na fase "Melhorias visuais (issue #45)" de `.specify/
 | 12 | Ajustes finos: painel de stack em `panel:gelo` (novo, fundo `#EBF8FB`, porque o `panel:claro` é do Sobre) com espaço interno vertical um degrau menor (`--space-sm`); borda preta nos selos `azul`/`verde`; espaço abaixo do cargo (`padrao2`) e do título da stack (`padrao3`) reduzido para `--space-xs`. |
 | 13 | Ordem de trabalho em cada correção: primeiro `estilos.md`, `elementos.md` e a spec; só depois o código (pedido do autor, const. VII). |
 | 14 | Título do painel de stack: "Habilidades utilizadas". Selos da stack mais compactos (`calc(--space-xs * 0.5)` em cima e embaixo, `--space-sm` nas laterais). `badge:azul-claro` com texto +2px e espaço vertical `--space-sm`. |
+| 15 | Frete.com e Arezzo&Co com `empresa` vazia: o nome já está no logo (tabela da spec-03 §6 atualizada). |
 
 ## Etapas
 
@@ -51,8 +52,8 @@ O andamento detalhado fica na fase "Melhorias visuais (issue #45)" de `.specify/
 
 ### 4. Entrega
 - [x] Commit
-- [ ] PR para a `main` (só quando pedido)
+- [x] PR [#46](https://github.com/sergiorib/sitesrc/pull/46) para a `main` (2026-12-05)
 
 ## Próximo passo
 
-Etapa 4: abrir o PR para a `main` (`Refs #45`), quando o autor pedir.
+Depois do merge do PR #46 (feito pelo autor no GitHub): atualizar a `main` local e apagar a branch `feat/cores-historico`. A revisão dos textos da página fica para outra tarefa.
