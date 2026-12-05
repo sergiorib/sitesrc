@@ -28,16 +28,17 @@ import Panel from './components/elementos/Panel.astro';
 
     <VerticalList estilo="amplo">
       {historico.experiencias.map((item) => (
-        <Card estilo="amarelo" alinhamento="centro">
+        <Card estilo="azul" alinhamento="centro">
           <Logo estilo="faixa" item={item.logo} />
-          <Header estilo="card" nivel={3} titulo={item.cargo} />
+          <Header estilo="padrao1" nivel={3} titulo={item.empresa} />
+          <Header estilo="padrao2" nivel={4} titulo={item.cargo} />
           <VerticalList estilo="amplo">
             <TagList>
-              {item.badges.map((texto) => <Badge estilo="pilula">{texto}</Badge>)}
+              {item.badges.map((texto) => <Badge estilo="azul-claro">{texto}</Badge>)}
             </TagList>
             <Paragraph estilo="escuro">{item.descricao}</Paragraph>
-            <Panel estilo="claro">
-              <Header estilo="card" nivel={4} titulo="Stack tecnológica e outras habilidades utilizadas nesta experiencia" />
+            <Panel estilo="gelo">
+              <Header estilo="padrao3" nivel={4} titulo="Habilidades utilizadas" />
               <TagList>
                 {item.stack.map((skill) => <Badge estilo={skill.estilo}>{skill.nome}</Badge>)}
               </TagList>

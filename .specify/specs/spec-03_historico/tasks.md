@@ -149,3 +149,23 @@
 - [X] T030 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
 - [X] T031 Reescrever o plano para a implementação atual (Constitution Check 2.1.0, com o título novo do Princípio IV) e marcar como histórico `research.md`, `data-model.md` e `quickstart.md` — `plan.md`
 - [X] T032 Executar `npm run build` sem erros — raiz do projeto
+
+---
+
+## Melhorias visuais (issue #45 — 2026-12-04)
+
+**Objetivo**: card azul, selos azul-claro e azul/verde, e títulos `header:padrao1|2|3` no Histórico, sem alterar as outras páginas. Decisões em `docs/tarefas/cores-historico.md`.
+
+- [X] T033 Tokens novos (`--cor-card-azul`, `--cor-badge-azul-claro`, `--cor-badge-azul`, `--cor-badge-verde`, `--cor-texto-badge-petroleo`, `--cor-titulo-grafite`, `--cor-titulo-petroleo`, `--fs-acrescimo`) e fichas `card:azul`, `badge:azul-claro|azul|verde`, `header:padrao1|2|3` — `.specify/catalog/estilos.md`
+- [X] T034 Listas de estilos de `card`, `badge` e `header`; regras de título e subtítulo e de texto vazio no `header` — `.specify/catalog/elementos.md`
+- [X] T035 Regra R-N09 (texto vazio vindo do item omite o elemento) — `.specify/catalog/notacao-estrutura.md`
+- [X] T036 Estrutura (§4), US2, edge cases, FR-005, FR-010, Key Entities e Fontes de dados — `spec.md`
+- [X] T037 Tokens em `pages/spa/assets/css/tokens.css` e `--fs-acrescimo` em `pages/spa/assets/css/scale.css`
+- [X] T038 Campo `empresa` (sai `logo.legenda`) e estilos `azul`/`verde` na stack — `pages/historico/data/historico.json`
+- [X] T039 `[header]` omitido quando o título vem vazio (R-N09) — `pages/spa/components/elementos/Header.astro`
+- [X] T040 Nova Estrutura — `pages/spa/historico.astro`
+- [X] T041 Gerar de novo a folha só com os estilos usados (R-S02) — `pages/historico/assets/css/historico.css`
+- [X] T042 `npm run build` sem erros e conferência no navegador: tamanhos em 375, 1024 e 1920px, sem rolagem horizontal, card com `empresa` vazia sem título; HTML de Sobre, Formação, Portfólio, Artigos e Contatos igual ao anterior (fora espaços em branco). `npx astro check` não roda: `@astrojs/check` não está instalado
+- [X] T043 Painel de stack em `panel:gelo` (fundo `#EBF8FB`, espaço interno vertical `--space-sm`), selos `azul`/`verde` com borda `--cor-preto`, e espaço abaixo de `header:padrao2` e `header:padrao3` reduzido para `--space-xs` — `estilos.md`, `elementos.md`, `spec.md`, `tokens.css`, `historico.astro`, `historico.css`; build sem erros e conferido no navegador
+- [X] T044 Cargo (`header:padrao2`) mais 3px: `calc(--fs-lg + --fs-acrescimo * 1.75)`, total de +7px sobre o `--fs-lg` (23 / 25 / 25 → 29px) — `estilos.md` primeiro, depois `historico.css`; build sem erros e conferido no navegador
+- [X] T045 Título da stack passa a "Habilidades utilizadas"; selos `azul`/`verde` com espaço interno `calc(--space-xs * 0.5) --space-sm`; `badge:azul-claro` com texto +2px (`calc(--fs-base + --fs-acrescimo * 0.5)`) e espaço vertical `--space-sm` — `spec.md` e `estilos.md` primeiro, depois `historico.astro` e `historico.css`; build sem erros e conferido no navegador

@@ -57,6 +57,11 @@ Larguras aceitas: só as da constituição (Princípio VI), escritas `@768`, `@1
   traz uma tabela **Blocos** com uma linha por valor de `tipo`: os campos do item e a subárvore que ele
   gera, na notação usual. Um valor de `tipo` fora da tabela é um erro de dado (o build falha).
 
+- **R-N09 — Texto vazio vindo do item.** Dentro de uma repetição, um elemento cujo texto principal vem de
+  um campo do item (`$item.campo`) é omitido quando o campo está vazio ou ausente, com seus filhos. Ex.:
+  `[header:padrao1] $item.empresa` não aparece no card cuja `empresa` é `""`.
+  Vale para os elementos cuja ficha em `elementos.md` cita esta regra (hoje: `header`).
+
 ## 4. Seções no `spec.md`
 
 ```

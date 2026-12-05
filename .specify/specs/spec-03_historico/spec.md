@@ -2,7 +2,7 @@
 
 **Feature Branch**: `03-historico`
 
-**Created**: 2026-11-04 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-11-30 — nome da empresa abaixo do logo; 2026-12-03 — adequação do GSK, issue #43)
+**Created**: 2026-11-04 (Updated: 2026-11-20 — migração para o modelo em camadas; 2026-11-30 — nome da empresa abaixo do logo; 2026-12-03 — adequação do GSK, issue #43; 2026-12-04 — cores e títulos novos, issue #45)
 
 **Status**: Concluída
 
@@ -82,14 +82,15 @@ Como gestor técnico ou recrutador, desejo ver cada experiência profissional em
 
 **Why this priority**: É o conteúdo central da página.
 
-**Independent Test**: Verificar se a lista exibe um `[card]` para cada item de `@dados.experiencias` (seção 6), na ordem do arquivo, com logo e nome da empresa, cargo e selos centralizados, descrição e bloco de stack.
+**Independent Test**: Verificar se a lista exibe um `[card]` para cada item de `@dados.experiencias` (seção 6), na ordem do arquivo, com logo, nome da empresa (título), cargo (subtítulo) e selos centralizados, descrição e bloco de stack.
 
 **Acceptance Scenarios**:
 
 1. **Given** a fonte `@dados.experiencias`, **When** a lista é renderizada, **Then** é gerado exatamente um card por experiência, na ordem do arquivo (da mais recente para a mais antiga).
-2. **Given** um card, **When** renderizado, **Then** exibe, nesta ordem: logo da empresa (`[logo]`) com o nome da empresa centralizado logo abaixo da imagem, em letras grandes e destacadas (legenda do `[logo]`, campo `logo.legenda`), cargo centralizado (`[header:card]`, `h3`), selos de período, duração, vínculo, modalidade e setor, descrição das atividades e o bloco "Stack tecnológica…" (`[panel]` com título `h4`).
+2. **Given** um card, **When** renderizado, **Then** exibe, nesta ordem: logo da empresa (`[logo]`, só a imagem), nome da empresa centralizado logo abaixo da imagem (`[header:padrao1]`, `h3`, campo `empresa`), cargo centralizado (`[header:padrao2]`, `h4`), selos de período, duração, vínculo, modalidade e setor, descrição das atividades e o bloco "Habilidades utilizadas" (`[panel]` com título `[header:padrao3]`, `h4`, à esquerda).
 3. **Given** os selos de informação de uma experiência, **When** exibidos, **Then** aparecem na ordem do arquivo, centralizados no card (`{alinhamento: centro}`), e quebram para a linha seguinte quando falta espaço. A descrição e o bloco de stack mantêm o alinhamento próprio (texto justificado; bloco à esquerda).
-4. **Given** o bloco de stack, **When** exibido, **Then** cada habilidade aparece como selo, na ordem do arquivo, com o estilo `ardosia` quando for hard e `turquesa` quando for soft.
+4. **Given** o bloco de stack, **When** exibido, **Then** cada habilidade aparece como selo, na ordem do arquivo, com o estilo `azul` quando for hard e `verde` quando for soft.
+5. **Given** uma experiência com `empresa` vazia ou ausente, **When** o card é renderizado, **Then** o `[header:padrao1]` não aparece e o card mostra só a imagem do logo antes do cargo (R-N09); útil quando o nome já está no logo.
 
 ---
 
@@ -130,8 +131,8 @@ Como usuário acessando por tablet ou smartphone, desejo que os cards e suas inf
 - **Selos longos** (ex.: "e-commerce de turismo"): quebram para a linha seguinte, sem transbordar o card.
 - **Stack extensa**: os selos ocupam quantas linhas forem necessárias dentro do bloco.
 - **Logos com proporções diferentes**: cada logo é contido na faixa do `[logo]`, sem distorção nem corte.
-- **Nome de empresa longo** (ex.: "Verity Consultoria em Tecnologia"): a legenda do `[logo]` quebra em mais de uma linha, centralizada, sem transbordar o card.
-- **Experiência sem `logo.legenda`**: o card exibe só a imagem do logo, como antes.
+- **Nome de empresa longo** (ex.: "Verity Consultoria em Tecnologia"): o título `[header:padrao1]` quebra em mais de uma linha, centralizado, sem transbordar o card.
+- **Experiência com `empresa` vazia ou ausente**: o card exibe só a imagem do logo, sem o título (US2, cenário 5).
 - **Injeção repetida no Main Container**: a reinjeção via roteador SPA não duplica estilos.
 
 ---
@@ -148,17 +149,18 @@ Como usuário acessando por tablet ou smartphone, desejo que os cards e suas inf
     [page-title:claro] 'Histórico Profissional'
 
     [vertical-list:amplo]
-      [card:amarelo] *@dados.experiencias {alinhamento: centro}
-        [logo:faixa] $item.logo
-        [header:card] $item.cargo
+      [card:azul] *@dados.experiencias {alinhamento: centro}
+        [logo:faixa] $item.logo                      // só a imagem
+        [header:padrao1] $item.empresa               // omitido quando vazio (R-N09)
+        [header:padrao2] $item.cargo
         [vertical-list:amplo]
           [tag-list]
-            [badge:pilula] *$item.badges
+            [badge:azul-claro] *$item.badges
           [paragraph:escuro] $item.descricao
-          [panel:claro]
-            [header:card] 'Stack tecnológica e outras habilidades utilizadas nesta experiencia'
+          [panel:gelo]
+            [header:padrao3] 'Habilidades utilizadas'
             [tag-list]
-              [badge:$item.estilo] *$item.stack
+              [badge:$item.estilo] *$item.stack      // azul = hard · verde = soft
 ```
 
 ## 5. Textos
@@ -169,15 +171,15 @@ As descrições das experiências fazem parte dos dados (`descricao` em `@dados.
 
 | Referência             | Origem                                | Campos usados |
 |------------------------|---------------------------------------|---------------|
-| @dados.experiencias    | pages/historico/data/historico.json   | logo (src, alt, legenda = nome da empresa), cargo, badges[], descricao, stack[] (nome, estilo: `ardosia` = hard · `turquesa` = soft) |
+| @dados.experiencias    | pages/historico/data/historico.json   | logo (src, alt), empresa (opcional), cargo, badges[], descricao, stack[] (nome, estilo: `azul` = hard · `verde` = soft) |
 
-Experiências (ordem de exibição; logos em `/pages/historico/assets/images/`; a coluna Empresa é o texto de `logo.legenda`, editável no arquivo; textos completos no arquivo):
+Experiências (ordem de exibição; logos em `/pages/historico/assets/images/`; a coluna Empresa é o texto do campo `empresa`, editável no arquivo (vazio: o título não aparece); textos completos no arquivo):
 
 | # | Empresa (logo) | Cargo | Selos | Stack |
 |---|---|---|---|---|
-| 1 | Frete.com (`logo_frete.png`) | Analista de BI | maio 2025 a março 2026 · 10 meses · PJ · Remoto · Logística | 12 hard |
+| 1 | *(vazio: o nome Frete.com já está no logo)* (`logo_frete.png`) | Analista de BI | maio 2025 a março 2026 · 10 meses · PJ · Remoto · Logística | 12 hard |
 | 2 | Verity Consultoria em Tecnologia (`logo_verity.png`) | Analista de BI | março 2023 a março 2025 · 2 anos · CLT · Remoto · Seguros | 11 hard · 2 soft |
-| 3 | Arezzo&Co (`logo_arezzo.png`) | Analista de dados | janeiro 2021 a outubro 2022 · 1 ano e 6 meses · PJ · Remoto · Varejo | 8 hard |
+| 3 | *(vazio: o nome Arezzo&Co já está no logo)* (`logo_arezzo.png`) | Analista de dados | janeiro 2021 a outubro 2022 · 1 ano e 6 meses · PJ · Remoto · Varejo | 8 hard |
 | 4 | CVC Viagens e Turismo (`logo_cvc.png`) | Especialista em TI | janeiro 2018 a janeiro 2021 · 3 anos · CLT · Presencial · e-commerce de turismo | 5 hard |
 | 5 | Submarino e B2W Digital (`logo_submarino.png`) | Analista de dados | janeiro 2015 a dezembro 2017 · 3 anos · PJ · Presencial · ecommerce | 8 hard |
 
@@ -199,15 +201,15 @@ O conteúdo acima é o que a página exibe hoje. Os pontos abaixo divergem da ve
 - **FR-002**: A página DEVE ser injetada em `#page-content-host` pelo roteador SPA, via History API, sem recarregar a página.
 - **FR-003**: A composição da página DEVE seguir a seção 4 (Estrutura); a aparência de cada elemento é a do estilo indicado, conforme [estilos.md](../../catalog/estilos.md).
 - **FR-004**: A lista DEVE renderizar exatamente um card por item de `@dados.experiencias`, na ordem do arquivo, com selos e stack também na ordem do arquivo.
-- **FR-005**: Cada habilidade da stack DEVE usar o estilo indicado no próprio dado (`ardosia` para hard, `turquesa` para soft).
+- **FR-005**: Cada habilidade da stack DEVE usar o estilo indicado no próprio dado (`azul` para hard, `verde` para soft).
 - **FR-006**: A página DEVE cumprir o contrato de fragmento da SPA ([spec-01 FR-014](../spec-01_spa/spec.md)), com `data-page-id="historico"` e `data-page-title="Histórico"`.
 - **FR-007**: A página DEVE cumprir a escala fluida e responsiva da constituição (Princípio VI): zoom e escala do sistema operacional, adaptação à largura e aumento de fonte do navegador. Os testes estão em US4 e em SC-004/SC-005. (Substitui os antigos FR-007 a FR-009.)
-- **FR-010**: Cada card DEVE exibir o nome da empresa, lido de `logo.legenda` em `pages/historico/data/historico.json`, centralizado logo abaixo da imagem do logo e em destaque (legenda do `[logo]`, aparência do estilo `faixa` em [estilos.md](../../catalog/estilos.md)).
+- **FR-010**: Cada card DEVE exibir o nome da empresa, lido do campo `empresa` em `pages/historico/data/historico.json`, centralizado logo abaixo da imagem do logo e em destaque, como título do card (`[header:padrao1]`, com o cargo em `[header:padrao2]` como subtítulo; aparência em [estilos.md](../../catalog/estilos.md)). Com `empresa` vazia ou ausente, o título não aparece (R-N09).
 
 ### 7.2 Key Entities
 
 - Os elementos da página (`page-root`, `container`, `page-title`, `vertical-list`, `card`, `logo`, `header`, `tag-list`, `badge`, `paragraph`, `panel`) estão definidos em [elementos.md](../../catalog/elementos.md).
-- **Experiência** (dados): `logo` (`src`, `alt`, `legenda` — nome da empresa exibido abaixo do logo), `cargo`, `badges[]`, `descricao`, `stack[]` (`nome`, `estilo`) — ver `pages/historico/data/historico.json`.
+- **Experiência** (dados): `logo` (`src`, `alt`), `empresa` (nome exibido abaixo do logo; opcional), `cargo`, `badges[]`, `descricao`, `stack[]` (`nome`, `estilo`) — ver `pages/historico/data/historico.json`.
 
 ---
 

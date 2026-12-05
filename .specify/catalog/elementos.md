@@ -128,17 +128,20 @@ HTML:
     <h{nivel} class="header-title">{texto}</h{nivel}>
     {filhos}
   </header>
-Texto principal: obrigatório — título do container
+Texto principal: obrigatório — título do container (vindo de um campo vazio do item, o header é omitido, R-N09)
 Filhos: legend
 Configurações:
   direcao: coluna | linha, aceita breakpoints (padrão: coluna)
     coluna → `--direcao: column; --alinhamento: flex-start`
     linha  → `--direcao: row; --alinhamento: center`
     (com breakpoint: `--direcao-<bp>`, `--alinhamento-<bp>`)
-Estilos: painel (padrão) | painel-escuro | card | artigo
+Estilos: painel (padrão) | painel-escuro | card | artigo | padrao1 | padrao2 | padrao3
 Regras:
   - primeiro filho do container; num [card], pode vir depois de um [logo]
-  - nivel (R-E03): h2 em panel da página; h3 em card; h4 em panel dentro de card
+  - título e subtítulo: um `[header:padrao1]` seguido de um `[header:padrao2]` no mesmo container
+    formam título e subtítulo; os dois se centralizam sozinhos, sem depender do `{alinhamento}` do card
+  - nivel (R-E03): h2 em panel da página; h3 em card; h4 em panel dentro de card; o subtítulo
+    (`padrao2` logo após um título) usa o nível seguinte ao do título (h4 em card)
   - substitui o antigo `card-title` (R-E04)
   - num [card] com `{alinhamento: centro}`, o título fica centralizado (lê `--card-alinhamento`)
 
@@ -154,7 +157,7 @@ HTML:
   </section>
 Texto principal: opcional — título (gera `[header]` com o estilo padrão)
 Filhos: header (primeiro, quando não há texto), vertical-list, subsection, tag-list, …
-Estilos: escuro (padrão) | claro
+Estilos: escuro (padrão) | claro | gelo
 Regras:
   - pode ser filho de [page-root], [container] ou [card]
   - o atalho de título (texto principal) gera `h2` e só vale para panel filho de [page-root] ou
@@ -170,7 +173,7 @@ Configurações:
   alinhamento: inicio | centro, sem breakpoints (padrão: inicio)
     inicio → (nenhuma variável; o HTML e a aparência atuais não mudam)
     centro → `--card-alinhamento: center`
-Estilos: amarelo (padrão) | verde | menta | referencia
+Estilos: amarelo (padrão) | verde | azul | menta | referencia
 Regras:
   - `{alinhamento: centro}` centraliza o título (`[header]`), os selos (`[badge]`) e as linhas de
     selos (`[tag-list]`) do card; o `[logo]` já é centralizado; um `[panel]` dentro do card não
@@ -362,7 +365,7 @@ Descrição: Selo curto de texto (período, duração, nível, categoria).
 HTML:
   <span class="badge {estilo}">{texto}</span>
 Texto principal: obrigatório
-Estilos: pilula (padrão) | ardosia | turquesa
+Estilos: pilula (padrão) | ardosia | turquesa | azul-claro | azul | verde
 Regras:
   - dentro de contêiner em coluna (ex.: [card]), fica no fim e alinhado ao início;
     num [card] com `{alinhamento: centro}`, fica no fim e centralizado

@@ -1,6 +1,6 @@
 # Implementation Plan: Página "Histórico" (`historico.astro`)
 
-**Branch**: `spec-03_historico` | **Date**: 2026-11-09 (Updated: 2026-12-03 — adequação do GSK, issue #43) | **Spec**: [spec.md](./spec.md)
+**Branch**: `spec-03_historico` | **Date**: 2026-11-09 (Updated: 2026-12-03 — adequação do GSK, issue #43; 2026-12-04 — cores e títulos novos, issue #45) | **Spec**: [spec.md](./spec.md)
 
 > Este plano descreve a implementação **atual** (página no modelo em camadas). A versão anterior, com classes
 > próprias da página (`.experience-card`, `.job-title`, `.info-badges`, `.tech-stack-block`, `.tech-shield`),
@@ -9,8 +9,8 @@
 ## Summary
 
 A página é o documento `pages/spa/historico.astro`: monta, com componentes do catálogo, o título "Histórico
-Profissional" e a lista de cards de experiência (logo com o nome da empresa, cargo, selos, descrição e bloco de
-stack), um card por item de `historico.json`, conforme a seção **Estrutura** da spec. É carregada pelo roteador
+Profissional" e a lista de cards de experiência (logo, nome da empresa como título, cargo como subtítulo, selos,
+descrição e bloco de stack), um card por item de `historico.json`, conforme a seção **Estrutura** da spec. É carregada pelo roteador
 da moldura (spec-01).
 
 ## Technical Context
