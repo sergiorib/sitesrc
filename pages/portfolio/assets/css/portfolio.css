@@ -121,15 +121,16 @@
 
 .media-card-body {
   flex: 1;
-  padding: var(--space-md) var(--space-lg) var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
 }
 
 .media-card-title {
   margin: 0 0 var(--space-sm);
   font-family: var(--fonte-titulo);
   font-weight: 700;
-  font-size: var(--fs-md);
+  font-size: var(--fs-2xl);
   line-height: 1.2;
+  text-align: center;
 }
 
 .media-card-title a {
@@ -140,7 +141,7 @@
 .media-card-summary {
   margin: 0;
   font-family: var(--fonte-texto);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-md);
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 3;

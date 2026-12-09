@@ -129,3 +129,13 @@
 - [X] T020 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
 - [X] T021 Reescrever o plano para a implementação atual (Constitution Check 2.1.0) e marcar como histórico `research.md`, `data-model.md` e `quickstart.md` — `plan.md`
 - [X] T022 Executar `npm run build` sem erros — raiz do projeto
+
+---
+
+## Adequações de design (issue #47 — 2026-12-08)
+
+**Objetivo**: a seção Idiomas aceita até 4 cards por linha. Andamento em `docs/tarefas/adequacoes-design-paginas.md`.
+
+- [X] T023 Estrutura: grid de Idiomas `{colunas: 1 → 2 @768 → 3 @1024 → 4 @1280}`; US de responsividade com a faixa ≥ 1280px — `spec.md`
+- [X] T024 Código: `Grid` de Idiomas com `1280: 4` (o `formacao.css` já tratava `--colunas-1280`) — `pages/spa/formacao.astro`
+- [X] T025 Executar `npm run build` sem erros; navegador: 4 colunas em 1366px e 3 em 1100px

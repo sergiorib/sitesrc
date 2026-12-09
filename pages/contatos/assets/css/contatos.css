@@ -200,40 +200,45 @@
   white-space: nowrap;
 }
 
-.link-card--ciano {
-  background: var(--gradiente-card-ciano);
-  border-color: var(--cor-ciano-borda);
+.link-card--azul {
+  background: var(--cor-card-azul);
+  border-color: var(--cor-destaque);
 }
 
-.link-card--ciano .link-card-icon {
-  background: var(--cor-ciano-fundo);
-  border-color: var(--cor-ciano-borda-suave);
+.link-card--azul .link-card-icon {
+  background: var(--cor-titulo-petroleo);
+  border-color: var(--cor-destaque);
 }
 
-.link-card--ciano .link-card-label { color: var(--cor-ciano-rotulo); }
-.link-card--ciano .link-card-value { color: var(--cor-texto-gelo); }
-.link-card--ciano .link-card-detail { color: var(--cor-texto-nevoa); }
-.link-card--ciano .link-card-action { color: var(--cor-ciano-suave); }
+.link-card--azul .link-card-label { color: var(--cor-titulo-petroleo); }
+.link-card--azul .link-card-value { color: var(--cor-titulo-grafite); }
+.link-card--azul .link-card-detail { color: var(--cor-texto-badge-petroleo); }
+.link-card--azul .link-card-action { color: var(--cor-titulo-petroleo); }
 
-.link-card--ciano .link-card-copy {
-  color: var(--cor-ciano-suave);
-  border-color: var(--cor-ciano-borda-suave);
+.link-card--azul .link-card-copy {
+  color: var(--cor-titulo-petroleo);
+  border-color: var(--cor-titulo-petroleo);
 }
 
-.link-card--ciano .link-card-copy:hover,
-.link-card--ciano .link-card-copy.is-copiado {
-  color: var(--cor-ciano);
-  border-color: var(--cor-ciano);
-  background: var(--cor-ciano-fundo);
+.link-card--azul .link-card-copy:hover,
+.link-card--azul .link-card-copy.is-copiado {
+  color: var(--cor-branco);
+  border-color: var(--cor-titulo-petroleo);
+  background: var(--cor-titulo-petroleo);
 }
 
-.link-card--ciano:hover {
-  border-color: var(--cor-ciano);
-  background: var(--gradiente-card-ciano-hover);
+.link-card--azul:hover {
+  border-color: var(--cor-titulo-petroleo);
+  background: var(--cor-badge-azul-claro);
 }
 
-.link-card--ciano:hover .link-card-action {
-  color: var(--cor-ciano);
+.link-card--azul:hover .link-card-action {
+  color: var(--cor-destaque);
+}
+
+.link-card--azul .link-card-value:focus-visible::after,
+.link-card--azul .link-card-copy:focus-visible {
+  outline-color: var(--cor-destaque);
 }
 
 /* ── Responsivo (mobile-first, breakpoints R-S05) ────────── */

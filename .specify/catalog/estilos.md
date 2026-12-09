@@ -30,7 +30,6 @@ Os tokens abaixo ficam em `pages/spa/assets/css/tokens.css`, que também carrega
 | --cor-fundo-grupo            | rgba(255, 255, 255, 0.4)                                              | fundo de grupo |
 | --gradiente-pagina-petroleo  | linear-gradient(to bottom, #16222A 0%, #3A6073 100%)                  | fundo de página |
 | --gradiente-painel-escuro    | linear-gradient(to right, #041E2F 0%, #607D8B 100%)                   | fundo de painel escuro |
-| --gradiente-painel-claro     | linear-gradient(to right, #E0EAFC 0%, #CFDEF3 100%)                   | fundo de painel claro |
 | --gradiente-card-amarelo     | linear-gradient(to right, #FFEFBA 0%, #FFFFFF 100%)                   | fundo de card |
 | --gradiente-card-verde       | linear-gradient(to right, #C6E9BC 0%, #FFFFFF 100%)                   | fundo de card |
 | --sombra-painel-interna      | inset 0 2px 4px rgba(0, 0, 0, 0.25), inset 0 -2px 4px rgba(0, 0, 0, 0.15) | profundidade de painel |
@@ -54,7 +53,7 @@ Os tokens abaixo ficam em `pages/spa/assets/css/tokens.css`, que também carrega
 | --raio-tag                   | 0.75rem                                                               | cantos das badges ardósia, turquesa, azul e verde |
 | --cor-ardosia                | #5E718D                                                               | badge de habilidade hard |
 | --cor-turquesa               | #3CA296                                                               | badge de habilidade soft |
-| --cor-card-azul              | #DAE9F0                                                               | fundo do card azul |
+| --cor-card-azul              | #DAE9F0                                                               | fundo do card azul e do painel azul |
 | --cor-badge-azul-claro       | #CBE8F3                                                               | fundo da badge azul-claro |
 | --cor-badge-azul             | #BFEFF2                                                               | badge de habilidade hard (Histórico) |
 | --cor-badge-verde            | #D9EFD4                                                               | badge de habilidade soft (Histórico) |
@@ -376,8 +375,8 @@ estilos:
   escuro:
     background: --gradiente-painel-escuro
     box-shadow: --sombra-painel-interna
-  claro:
-    background: --gradiente-painel-claro
+  azul:                                     (mesmo fundo do card:azul)
+    background: --cor-card-azul
     box-shadow: --sombra-painel-interna
   gelo:                                     (painel compacto; ex.: bloco de stack no card)
     background: --cor-painel-gelo
@@ -497,6 +496,21 @@ estilos:
     :hover .link-card-action: color: --cor-ciano
     .link-card-copy:hover: color: --cor-ciano; border-color: --cor-ciano; background: --cor-ciano-fundo
     .link-card-copy.is-copiado: color: --cor-ciano; border-color: --cor-ciano; background: --cor-ciano-fundo
+  azul:                                     (cartão claro, mesmo fundo do card:azul)
+    background: --cor-card-azul
+    border-color: --cor-destaque
+    link-card-icon: background: --cor-titulo-petroleo; border-color: --cor-destaque   (ícones de traço claro)
+    link-card-label: color: --cor-titulo-petroleo
+    link-card-value: color: --cor-titulo-grafite
+    link-card-detail: color: --cor-texto-badge-petroleo
+    link-card-action: color: --cor-titulo-petroleo
+    link-card-copy: color: --cor-titulo-petroleo; border-color: --cor-titulo-petroleo
+    :hover: border-color: --cor-titulo-petroleo; background: --cor-badge-azul-claro
+    :hover .link-card-action: color: --cor-destaque
+    .link-card-copy:hover: color: --cor-branco; border-color: --cor-titulo-petroleo; background: --cor-titulo-petroleo
+    .link-card-copy.is-copiado: color: --cor-branco; border-color: --cor-titulo-petroleo; background: --cor-titulo-petroleo
+    .link-card-value:focus-visible::after: outline-color: --cor-destaque
+    .link-card-copy:focus-visible: outline-color: --cor-destaque
 
 ### media-card
 base:
@@ -521,20 +535,21 @@ partes:
     transition: transform 0.3s ease
   media-card-body:
     flex: 1
-    padding: --space-md --space-lg --space-sm
+    padding: --space-md --space-lg
   media-card-title:
     margin: 0 0 --space-sm
     font-family: --fonte-titulo
     font-weight: 700
-    font-size: --fs-md
+    font-size: --fs-2xl
     line-height: 1.2
+    text-align: center
   media-card-title a:
     color: inherit
     text-decoration: none
   media-card-summary:
     margin: 0
     font-family: --fonte-texto
-    font-size: --fs-sm
+    font-size: --fs-md
     line-height: 1.5
     display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden
   media-card-extra:
@@ -608,6 +623,36 @@ estilos:
     [open] > .accordion-summary .accordion-chevron: color: --cor-ciano-neon
     > accordion-content: margin-top: --space-xs; margin-left: --space-md; padding-left: --space-md;
                          border-left: 2px solid --cor-ciano-trilho
+  azul:                                     (grupo claro, mesmo fundo do card:azul)
+    background: --cor-card-azul
+    border-color: --cor-destaque
+    border-radius: --raio-md
+    :hover: border-color: --cor-titulo-petroleo
+    [open]: border-color: --cor-titulo-petroleo
+    > accordion-summary: min-height: calc(--nav-item-height * 1.08); padding: --space-md --space-lg
+    > .accordion-summary:focus-visible: outline-color: --cor-destaque
+    > .accordion-summary .accordion-icon: width: --icon-md; font-size: --fs-md; color: --cor-titulo-petroleo
+    > .accordion-summary .accordion-title: font-family: --fonte-titulo; font-weight: 600;
+                                           font-size: calc(--fs-md * 0.945 + --fs-acrescimo * 0.75);   (+3px)
+                                           color: --cor-titulo-grafite
+    > .accordion-summary .accordion-chevron: color: --cor-titulo-petroleo
+    [open] > .accordion-summary .accordion-chevron: color: --cor-destaque
+    > accordion-content: background: --cor-painel-gelo; border-top: 1px solid --cor-destaque;
+                         padding: --space-xs --space-md --space-md --space-lg
+  pilula-azul:                              (subgrupo dentro de um [accordion:azul])
+    overflow: visible
+    margin-top: --space-xs
+    > accordion-summary: margin: --space-xs 0; padding: --space-sm --space-lg;
+                         background: --cor-branco; border: 1px solid --cor-titulo-petroleo; border-radius: --raio-total;
+                         font-family: --fonte-texto; font-size: --fs-sm; color: --cor-texto-badge-petroleo;
+                         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease
+    > .accordion-summary:hover: background: --cor-badge-azul-claro; border-color: --cor-destaque
+    > .accordion-summary:focus-visible: outline-color: --cor-destaque
+    > .accordion-summary .accordion-icon: color: --cor-titulo-petroleo
+    > .accordion-summary .accordion-chevron: color: --cor-titulo-petroleo
+    [open] > .accordion-summary .accordion-chevron: color: --cor-destaque
+    > accordion-content: margin-top: --space-xs; margin-left: --space-md; padding-left: --space-md;
+                         border-left: 2px solid --cor-titulo-petroleo
 
 ### link-item
 base:
@@ -639,6 +684,16 @@ estilos:
     &.is-selecionado: background: --cor-selecao; border-color: --cor-branco; color: --cor-texto-selecao;
                       font-weight: 700; box-shadow: --sombra-selecao
     &.is-selecionado .link-item-bullet: color: --cor-texto-selecao
+  azul:                                     (item claro, dentro de um [accordion:azul])
+    background: --cor-branco
+    border-color: --cor-badge-azul
+    color: --cor-texto-badge-petroleo
+    link-item-bullet: color: --cor-destaque
+    :hover: background: --cor-badge-azul; border-color: --cor-destaque; color: --cor-titulo-grafite
+    :focus-visible: outline-color: --cor-destaque
+    &.is-selecionado: background: --cor-titulo-petroleo; border-color: --cor-titulo-petroleo; color: --cor-branco;
+                      font-weight: 700
+    &.is-selecionado .link-item-bullet: color: --cor-branco
   botao:                                    (botão de ação no fim de um [card])
     align-self: flex-start
     margin-top: auto

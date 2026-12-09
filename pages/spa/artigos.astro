@@ -32,16 +32,16 @@ import PageFooter from './components/elementos/PageFooter.astro';
       {artigos.colunas.map((coluna) => (
         <VerticalList estilo="amplo">
           {coluna.grupos.map((grupo) => (
-            <Accordion estilo="vidro" item={grupo}>
+            <Accordion estilo="azul" item={grupo}>
               {grupo.artigos?.length > 0 && (
                 <VerticalList estilo="compacto">
-                  {grupo.artigos.map((artigo) => <LinkItem estilo="ciano" item={artigo} />)}
+                  {grupo.artigos.map((artigo) => <LinkItem estilo="azul" item={artigo} />)}
                 </VerticalList>
               )}
               {grupo.subgrupos?.map((subgrupo) => (
-                <Accordion estilo="pilula" item={subgrupo}>
+                <Accordion estilo="pilula-azul" item={subgrupo}>
                   <VerticalList estilo="compacto">
-                    {subgrupo.artigos.map((artigo) => <LinkItem estilo="ciano" item={artigo} />)}
+                    {subgrupo.artigos.map((artigo) => <LinkItem estilo="azul" item={artigo} />)}
                   </VerticalList>
                 </Accordion>
               ))}

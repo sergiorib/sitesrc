@@ -140,7 +140,7 @@ Como usuário acessando via smartphone ou tablet, desejo que a grade de contatos
   [page-title:claro] 'Meus Contatos'
 
   [grid] {colunas: 1}
-    [link-card:ciano] {copiar: sim} *@dados.contatos
+    [link-card:azul] {copiar: sim} *@dados.contatos
 ```
 
 ## 5. Textos

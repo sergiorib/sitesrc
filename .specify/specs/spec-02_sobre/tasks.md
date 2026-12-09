@@ -125,3 +125,14 @@ description: "Lista de tarefas executáveis para a implementação da Página 'S
 - [X] T025 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros); referência ao antigo "Princípio II, item 5" (@dados.cv) — `spec.md`
 - [X] T026 Reescrever o plano para a implementação atual e marcar como histórico `research.md`, `data-model.md`, `quickstart.md` e `checklists/requirements.md` — `plan.md`
 - [X] T027 Executar `npm run build` sem erros — raiz do projeto
+
+---
+
+## Adequações de design (issue #47 — 2026-12-08)
+
+**Objetivo**: os painéis "Sobre mim" e "Habilidades" com o mesmo fundo sólido dos cards do Histórico. Andamento em `docs/tarefas/adequacoes-design-paginas.md`.
+
+- [X] T028 Estilo novo `panel:azul` (fundo `--cor-card-azul`, sombra interna mantida); `panel:claro` e o token `--gradiente-painel-claro` removidos — `estilos.md`, `elementos.md`
+- [X] T029 Estrutura: os dois `[panel:claro]` passam a `[panel:azul]` — `spec.md`
+- [X] T030 Código: `sobre.astro` (`estilo="azul"`), `sobre.css` (`.panel--azul`), `tokens.css` (sem o degradê)
+- [X] T031 Executar `npm run build` sem erros e conferir os painéis no navegador

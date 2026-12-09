@@ -157,7 +157,7 @@ HTML:
   </section>
 Texto principal: opcional — título (gera `[header]` com o estilo padrão)
 Filhos: header (primeiro, quando não há texto), vertical-list, subsection, tag-list, …
-Estilos: escuro (padrão) | claro | gelo
+Estilos: escuro (padrão) | azul | gelo
 Regras:
   - pode ser filho de [page-root], [container] ou [card]
   - o atalho de título (texto principal) gera `h2` e só vale para panel filho de [page-root] ou
@@ -207,7 +207,7 @@ HTML:
 Dados do item: rotulo, valor, detalhe?, href, icone
 Configurações:
   copiar: sim | não — exibe o botão que copia `item.valor` (padrão: não)
-Estilos: ciano (padrão)
+Estilos: ciano (padrão) | azul
 Comportamento:
   - o link é o valor (`link-card-value`), estendido por pseudo-elemento sobre o cartão inteiro:
     clicar em qualquer ponto abre o destino; o foco do teclado contorna o cartão
@@ -236,7 +236,7 @@ HTML:
   {aberto} = atributo `open` quando item.aberto é verdadeiro
 Dados do item: icone, titulo, aberto?
 Filhos: vertical-list, accordion
-Estilos: vidro (padrão) | pilula
+Estilos: vidro (padrão) | pilula | azul | pilula-azul
 Comportamento:
   - recolhível nativo (sem JS); começa fechado, salvo `aberto: true`
   - a seta gira ao abrir
@@ -251,22 +251,22 @@ HTML:
   selecionado: classe `is-selecionado` + <span class="link-item-check">✓</span> ao final (R-E06)
   {destino} = url http(s) → target="_blank" rel="noopener noreferrer"; demais (rotas internas) → nada
 Dados do item: titulo, url
-Estilos: ciano (padrão) | botao
+Estilos: ciano (padrão) | botao | azul
 Comportamento:
   - o estado "selecionado" é aplicado pelo JS da página que usa o elemento
 
 ### media-card
 ID: EL-25
-Descrição: Cartão de conteúdo com capa clicável, título-link, resumo e itens extras (ex.: tags).
+Descrição: Cartão de conteúdo com título-link, resumo, capa clicável e itens extras (ex.: tags), nessa ordem.
 HTML:
   <article class="media-card {estilo}">
-    <a class="media-card-image" href="{item.link}" aria-label="{item.titulo}" {destino}>
-      <img src="{item.imagem}" alt="{item.titulo}" loading="lazy" width="640" height="360">
-    </a>
     <div class="media-card-body">
       <h3 class="media-card-title"><a href="{item.link}" {destino}>{item.titulo}</a></h3>
       <p class="media-card-summary">{item.resumo}</p>
     </div>
+    <a class="media-card-image" href="{item.link}" aria-label="{item.titulo}" {destino}>
+      <img src="{item.imagem}" alt="{item.titulo}" loading="lazy" width="640" height="360">
+    </a>
     <div class="media-card-extra">{filhos}</div>          ← só quando há filhos
   </article>
   {destino} = href http(s) → target="_blank" rel="noopener noreferrer"; demais → nada
@@ -275,7 +275,7 @@ Filhos: tag-list
 Estilos: amarelo (padrão)
 Comportamento:
   - hover: o cartão sobe e a capa amplia levemente
-  - o resumo é cortado em 3 linhas
+  - título centralizado no topo; o resumo vem logo abaixo e é cortado em 3 linhas
 
 ## 4. Texto
 

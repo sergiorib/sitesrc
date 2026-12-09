@@ -120,8 +120,8 @@
   margin-bottom: var(--space-lg);
 }
 
-.panel--claro {
-  background: var(--gradiente-painel-claro);
+.panel--azul {
+  background: var(--cor-card-azul);
   box-shadow: var(--sombra-painel-interna);
 }
 
