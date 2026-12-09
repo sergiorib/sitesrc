@@ -11,7 +11,7 @@
 
 A página é o documento `pages/spa/portfolio.astro`: monta, com componentes do catálogo, um cabeçalho fixo (título
 "Portfólio de Projetos" e a barra de categorias) e uma sub-seção por categoria de `portfolio.json`, com um grid de
-cards de projeto (capa, título, resumo e tags) só nas categorias que têm projetos, conforme a seção **Estrutura** da
+cards de projeto (título, resumo, capa e tags) só nas categorias que têm projetos, conforme a seção **Estrutura** da
 spec. O script `portfolio.js` faz a navegação por categorias (clique, scroll-spy e âncora inicial). As subpáginas
 de projeto (`pages/portfolio/projetos/`) são HTML estático legado. Tudo é carregado pelo roteador da moldura (spec-01).
 

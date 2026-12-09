@@ -138,3 +138,14 @@ description: "Lista de tarefas executáveis para a implementação da Página 'M
 - [X] T028 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9, que também dizia "sem JavaScript próprio", contrariando o FR-010); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
 - [X] T029 Reescrever o plano para a implementação atual (Constitution Check 2.1.0) e marcar como histórico `research.md`, `data-model.md` e `quickstart.md` — `plan.md`
 - [X] T030 Executar `npm run build` sem erros — raiz do projeto
+
+---
+
+## Adequações de design (issue #47 — 2026-12-08)
+
+**Objetivo**: cartões de contato claros, com o mesmo fundo dos cards do Histórico. Andamento em `docs/tarefas/adequacoes-design-paginas.md`.
+
+- [X] T031 Estilo novo `link-card:azul` (fundo `--cor-card-azul`, textos petróleo e grafite, caixa do ícone em `--cor-titulo-petroleo` porque os ícones têm traço claro, hover e foco para fundo claro) — `estilos.md`, `elementos.md`
+- [X] T032 Estrutura: `[link-card:ciano]` passa a `[link-card:azul]` — `spec.md`
+- [X] T033 Código: `contatos.astro` (`estilo="azul"`); `contatos.css` com `.link-card--azul` no lugar de `.link-card--ciano` (R-S03: só os estilos que a página usa)
+- [X] T034 Executar `npm run build` sem erros; navegador em 1366px (hover) e 375px, sem rolagem horizontal

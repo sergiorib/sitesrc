@@ -169,12 +169,12 @@ Como usuário acessando por tablet ou smartphone, desejo que a página se adapte
 
     [grid] {colunas: 1 → 2 @1024}
       [vertical-list:amplo] *@dados.colunas
-        [accordion:vidro] *$item.grupos
+        [accordion:azul] *$item.grupos
           [vertical-list:compacto]
-            [link-item:ciano] *$item.artigos
-          [accordion:pilula] *$item.subgrupos
+            [link-item:azul] *$item.artigos
+          [accordion:pilula-azul] *$item.subgrupos
             [vertical-list:compacto]
-              [link-item:ciano] *$item.artigos
+              [link-item:azul] *$item.artigos
 
     [page-footer:ciano] @dados.rodape
 ```

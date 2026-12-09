@@ -160,3 +160,15 @@
 - [X] T045 Remover da spec o que tem outro dono: versão da constituição e stack, fontes e `spa-layout.css` (§9); caminhos absolutos e validação com build (§10, agora "Assets" com ponteiros) — `spec.md`
 - [X] T046 Reescrever o plano para a implementação atual (Constitution Check 2.1.0; riscos R-01, R-04 e a ressalva do Tailwind, já resolvidos, saem) — `plan.md`
 - [X] T047 Executar `npm run build` sem erros — raiz do projeto
+
+---
+
+## Adequações de design (issue #47 — 2026-12-08)
+
+**Objetivo**: no card de projeto, nome no topo (centralizado e em destaque) e descrição logo abaixo, antes da capa. Andamento em `docs/tarefas/adequacoes-design-paginas.md`.
+
+- [X] T048 `media-card` (EL-25): ordem título → resumo → capa → extras; comportamento com título centralizado e resumo em 3 linhas — `elementos.md`
+- [X] T049 `media-card-title` em `--fs-2xl` e centralizado; `media-card-summary` em `--fs-md`; `media-card-body` com `--space-md --space-lg` — `estilos.md`
+- [X] T050 US2 (descrição e cenário 2) com a nova ordem do card — `spec.md`; resumo do plano — `plan.md`
+- [X] T051 Código: `MediaCard.astro` (corpo antes da capa), `portfolio.css`
+- [X] T052 Executar `npm run build` sem erros; navegador em 1366px e 375px (pela raiz da SPA), sem rolagem horizontal

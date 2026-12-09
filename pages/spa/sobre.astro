@@ -53,7 +53,7 @@ const cv = {
   data-page-id="sobre"
   data-page-title="Sobre"
 >
-  <Panel estilo="claro">
+  <Panel estilo="azul">
     <Header estilo="painel-escuro" titulo="Sobre mim" />
     <VerticalList estilo="amplo">
       {bio.map((texto) => <Paragraph estilo="escuro">{texto}</Paragraph>)}
@@ -61,7 +61,7 @@ const cv = {
     </VerticalList>
   </Panel>
 
-  <Panel estilo="claro">
+  <Panel estilo="azul">
     <Header estilo="painel-escuro" titulo="Habilidades" direcao={{ base: 'coluna', 768: 'linha' }}>
       <Legend titulo="Legenda de Estrelas">
         {legendaEstrelas.map((item) => <LegendItem {...item} />)}

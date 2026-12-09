@@ -168,3 +168,15 @@
 - [X] T050 Executar `npm run build` sem erros e conferir o glossário de IA na SPA (3 revisitas) — raiz do projeto
 - [X] T051 Classe raiz única por subpágina legada: o glossário de IA deixa de reutilizar `st-glossario` e passa a `art-conceitos-ia-glossario` (estilos, `important` do Tailwind e scripts); regra registrada na §2 — `pages/artigos/artigos_pages/ia/conceitos_ia/conceitos_ia_glossario.html`, `spec.md`
 - [X] T052 Executar `npm run build` sem erros e conferir na SPA os dois glossários alternados (regras do Tailwind restritas a cada raiz; Voltar/Avançar) — raiz do projeto
+
+---
+
+## Adequações de design (issue #47 — 2026-12-08)
+
+**Objetivo**: grupos, subgrupos e links de artigo em blocos claros, com o mesmo fundo dos cards do Histórico. Andamento em `docs/tarefas/adequacoes-design-paginas.md`.
+
+- [X] T053 Estilos novos `accordion:azul` (grupo: fundo `--cor-card-azul`, conteúdo em `--cor-painel-gelo`), `accordion:pilula-azul` (subgrupo: pílula branca com borda petróleo) e `link-item:azul` (item branco; selecionado em `--cor-titulo-petroleo` com texto branco); foco em `--cor-destaque` — `estilos.md`, `elementos.md`
+- [X] T054 Estrutura: `[accordion:vidro]` → `[accordion:azul]`, `[accordion:pilula]` → `[accordion:pilula-azul]`, `[link-item:ciano]` → `[link-item:azul]`; título, parágrafo, divisor e `[page-footer:ciano]` sobre o fundo da página não mudam — `spec.md`
+- [X] T055 Código: `artigos.astro`; `artigos.css` com os estilos novos no lugar de `vidro`, `pilula` e `ciano` (R-S03); as fichas antigas continuam no catálogo (`link-item:ciano` é usado pela spec-01)
+- [X] T056 Executar `npm run build` sem erros; navegador em 1366px (grupo, subgrupo e item selecionado) e 375px, sem rolagem horizontal
+- [X] T057 Título dos temas (`accordion:azul`, `accordion-title`) 3px maior: `calc(--fs-md * 0.945 + --fs-acrescimo * 0.75)` — `estilos.md`, `artigos.css`; build e navegador (≈ 18,4px em 1366px, ≈ 17,2px em 375px; subtemas sem mudança)

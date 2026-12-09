@@ -87,7 +87,7 @@ Como visitante ou recrutador, desejo ver o título da página e uma barra com as
 
 ### 3.2 User Story 2 - Categorias e Cards de Projeto (Priority: P1)
 
-Como avaliador técnico, desejo ver os projetos organizados por categoria, em cards com capa, título, resumo e tecnologias, e ver também as categorias que ainda não têm projetos.
+Como avaliador técnico, desejo ver os projetos organizados por categoria, em cards com título, resumo, capa e tecnologias, e ver também as categorias que ainda não têm projetos.
 
 **Why this priority**: Organiza os trabalhos realizados e mantém visível a estrutura de atuação.
 
@@ -96,7 +96,7 @@ Como avaliador técnico, desejo ver os projetos organizados por categoria, em ca
 **Acceptance Scenarios**:
 
 1. **Given** as categorias de `@dados.categorias`, **When** a página é renderizada, **Then** cada categoria aparece como sub-seção com título `h2` e âncora própria, na ordem do arquivo.
-2. **Given** uma categoria com projetos, **When** renderizada, **Then** exibe um card por projeto, com capa, título, resumo (até 3 linhas) e as tags na ordem do arquivo, com o estilo indicado no dado (`ardosia` para hard, `turquesa` para soft).
+2. **Given** uma categoria com projetos, **When** renderizada, **Then** exibe um card por projeto, com o título centralizado no topo, o resumo logo abaixo (até 3 linhas, em fonte menor que a do título), a capa e as tags na ordem do arquivo, com o estilo indicado no dado (`ardosia` para hard, `turquesa` para soft).
 3. **Given** uma categoria sem projetos, **When** renderizada, **Then** exibe só o título, sem grid nem cards.
 4. **Given** cada faixa de largura, **When** a página é exibida, **Then** o grid assume as colunas configuradas na seção 4 (1 coluna < 768px; 2 colunas ≥ 768px).
 

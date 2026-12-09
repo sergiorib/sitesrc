@@ -152,13 +152,13 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
 ```
 [page-root:petroleo] sobre {titulo: 'Sobre'}
 
-  [panel:claro]
+  [panel:azul]
     [header:painel-escuro] 'Sobre mim'
     [vertical-list:amplo]
       [paragraph:escuro] *@textos.bio
       [icon-link:escuro] 'Baixar CV' @dados.cv
 
-  [panel:claro]
+  [panel:azul]
     [header:painel-escuro] 'Habilidades' {direcao: coluna → linha @768}
       [legend] 'Legenda de Estrelas'
         [legend-item] *@dados.legenda-estrelas

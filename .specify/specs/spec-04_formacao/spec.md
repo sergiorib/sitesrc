@@ -107,11 +107,11 @@ Como usuário acessando por tablet ou smartphone, desejo que o layout se ajuste 
 
 **Why this priority**: Assegura usabilidade em dispositivos móveis e tablets.
 
-**Independent Test**: Exibir a página abaixo de 768px, entre 768px e 1023px e a partir de 1024px. Verificar se os grids seguem a configuração responsiva da seção 4 e se os textos se ajustam pela escala fluida (`scale.css`).
+**Independent Test**: Exibir a página abaixo de 768px, entre 768px e 1023px, entre 1024px e 1279px e a partir de 1280px. Verificar se os grids seguem a configuração responsiva da seção 4 e se os textos se ajustam pela escala fluida (`scale.css`).
 
 **Acceptance Scenarios**:
 
-1. **Given** cada faixa de largura (< 768px, 768–1023px, ≥ 1024px), **When** a página é redimensionada, **Then** os grids assumem as colunas configuradas na seção 4, sem colisão de textos.
+1. **Given** cada faixa de largura (< 768px, 768–1023px, 1024–1279px, ≥ 1280px), **When** a página é redimensionada, **Then** os grids assumem as colunas configuradas na seção 4, sem colisão de textos.
 2. **Given** o navegador em 100% de zoom e o sistema operacional em escala de exibição de 100%, 125% ou 150%, **When** a página é exibida em larguras efetivas de 1280, 1366, 1536 e 1920 pixels, **Then** o título, as seções e os cards apresentam textos e espaçamentos equilibrados, sem rolagem horizontal.
 3. **Given** o acesso por celular (largura aproximada de 375 pixels) ou tablet (largura aproximada de 768 pixels), **When** a página é exibida, **Then** as seções e os cards se apresentam adaptados à tela e legíveis, sem rolagem horizontal.
 4. **Given** que o usuário aumentou o tamanho de fonte padrão nas preferências do navegador, **When** a página é exibida, **Then** os títulos e os selos são ampliados proporcionalmente, sem sobreposição ou perda de conteúdo.
@@ -146,7 +146,7 @@ Como usuário acessando por tablet ou smartphone, desejo que o layout se ajuste 
           [badge:pilula] $item.badge
 
     [subsection:destaque] 'Idiomas'
-      [grid] {colunas: 1 → 2 @768 → 3 @1024}
+      [grid] {colunas: 1 → 2 @768 → 3 @1024 → 4 @1280}
         [card:amarelo] *@dados.idiomas {alinhamento: centro}
           [logo:faixa] $item.logo
           [header:card] $item.titulo
