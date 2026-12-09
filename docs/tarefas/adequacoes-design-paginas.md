@@ -3,7 +3,7 @@
 **Objetivo:** aproximar Sobre, Artigos e Contatos do visual do Histórico (blocos claros e sólidos sobre o fundo petróleo), abrir a 4ª coluna em Idiomas (Formação) e reorganizar os cards de projeto do Portfólio.
 **Issue:** [#47](https://github.com/sergiorib/sitesrc/issues/47) — commits e PR usam "Refs #47"
 **Branch:** `feat/adequacoes_design_paginas`
-**Status:** etapas 1 a 6 concluídas (páginas alteradas e validadas); falta a entrega: commit e PR, quando o autor pedir.
+**Status:** concluída; PR [#48](https://github.com/sergiorib/sitesrc/pull/48) aberto para a `main`, aguardando o merge.
 
 Para retomar numa sessão nova: *"leia docs/tarefas/adequacoes-design-paginas.md e continue"*.
 
@@ -114,9 +114,9 @@ Valores iniciais; serão ajustados com o autor vendo a página no navegador.
 - [x] `astro-preview` (dist/): as cinco páginas com os fundos novos e nenhuma imagem quebrada
 
 ### 7. Entrega
-- [ ] Commit(s) com "Refs #47" (só quando pedido)
-- [ ] PR para a `main`
+- [x] Commit com "Refs #47"
+- [x] PR [#48](https://github.com/sergiorib/sitesrc/pull/48) para a `main` (2026-12-08)
 
 ## Próximo passo
 
-Entrega: quando o autor pedir, commit(s) em português com "Refs #47" e PR da `feat/adequacoes_design_paginas` para a `main`. Depois do merge (feito pelo autor), atualizar a `main` local e apagar a branch.
+Depois do merge do PR #48 (feito pelo autor no GitHub): atualizar a `main` local e apagar a branch `feat/adequacoes_design_paginas`.
