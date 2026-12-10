@@ -67,13 +67,16 @@
   --sombra-badge: 0 2px 4px rgba(0, 0, 0, 0.15);
   --raio-pilula: 1.25rem;
   --raio-tag: 0.75rem;
+  --raio-shield: 3px;
   --cor-ardosia: #5E718D;
   --cor-turquesa: #3CA296;
   --cor-card-azul: #DAE9F0;
   --cor-badge-azul-claro: #CBE8F3;
   --cor-badge-azul: #BFEFF2;
-  --cor-badge-verde: #D9EFD4;
   --cor-texto-badge-petroleo: #1F565C;
+  --cor-shield-azul: #007EC6;
+  --cor-shield-verde: #2E7D32;
+  --sombra-texto-shield: 0 1px 0 rgba(1, 1, 1, 0.3);
   --cor-titulo-grafite: #3D3E3B;
   --cor-titulo-petroleo: #3A8192;
   --cor-painel-gelo: #EBF8FB;

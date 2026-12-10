@@ -50,14 +50,17 @@ Os tokens abaixo ficam em `pages/spa/assets/css/tokens.css`, que também carrega
 | --gradiente-badge-claro      | linear-gradient(to bottom, #FFFFFF 0%, #EFEFEF 100%)                  | fundo da badge pílula |
 | --sombra-badge               | 0 2px 4px rgba(0, 0, 0, 0.15)                                         | profundidade da badge |
 | --raio-pilula                | 1.25rem                                                               | cantos da badge pílula |
-| --raio-tag                   | 0.75rem                                                               | cantos das badges ardósia, turquesa, azul e verde |
+| --raio-tag                   | 0.75rem                                                               | cantos das badges ardósia e turquesa |
+| --raio-shield                | 3px                                                                   | cantos das badges azul e verde (shield) |
 | --cor-ardosia                | #5E718D                                                               | badge de habilidade hard |
 | --cor-turquesa               | #3CA296                                                               | badge de habilidade soft |
 | --cor-card-azul              | #DAE9F0                                                               | fundo do card azul e do painel azul |
 | --cor-badge-azul-claro       | #CBE8F3                                                               | fundo da badge azul-claro |
-| --cor-badge-azul             | #BFEFF2                                                               | badge de habilidade hard (Histórico) |
-| --cor-badge-verde            | #D9EFD4                                                               | badge de habilidade soft (Histórico) |
-| --cor-texto-badge-petroleo   | #1F565C                                                               | texto das badges azul e verde |
+| --cor-badge-azul             | #BFEFF2                                                               | fundos e bordas em azul-claro (artigos, links) |
+| --cor-texto-badge-petroleo   | #1F565C                                                               | texto de link-card e accordion em tom petróleo |
+| --cor-shield-azul            | #007EC6                                                               | badge de habilidade hard (Histórico), shield |
+| --cor-shield-verde           | #2E7D32                                                               | badge de habilidade soft (Histórico), shield |
+| --sombra-texto-shield        | 0 1px 0 rgba(1, 1, 1, 0.3)                                            | sombra do texto das badges azul e verde |
 | --cor-titulo-grafite         | #3D3E3B                                                               | título padrao1 |
 | --cor-titulo-petroleo        | #3A8192                                                               | títulos padrao2 e padrao3 |
 | --cor-painel-gelo            | #EBF8FB                                                               | fundo do painel gelo |
@@ -955,24 +958,21 @@ estilos:
     color: --cor-preto
     font-size: calc(--fs-base + --fs-acrescimo * 0.5)
     @768: padding: --space-sm --space-lg
-  azul:
+  azul:                                     (shield flat do GitHub: habilidade hard)
     padding: calc(--space-xs * 0.5) --space-sm
-    background: --cor-badge-azul
-    border-color: --cor-preto
-    border-radius: --raio-tag
-    color: --cor-texto-badge-petroleo
-    font-size: calc(--fs-lg * 0.91)
+    background: --cor-shield-azul
+    border-color: transparent
+    border-radius: --raio-shield
+    color: --cor-branco
+    font-family: --fonte-texto
+    font-weight: 500
+    font-size: --fs-sm
+    line-height: 1.4
     text-transform: none
+    text-shadow: --sombra-texto-shield
     @768: padding: calc(--space-xs * 0.5) --space-sm
-  verde:
-    padding: calc(--space-xs * 0.5) --space-sm
-    background: --cor-badge-verde
-    border-color: --cor-preto
-    border-radius: --raio-tag
-    color: --cor-texto-badge-petroleo
-    font-size: calc(--fs-lg * 0.91)
-    text-transform: none
-    @768: padding: calc(--space-xs * 0.5) --space-sm
+  verde:                                    (shield flat do GitHub: habilidade soft)
+    igual a azul, com background: --cor-shield-verde
 
 ### anchor-nav
 base:

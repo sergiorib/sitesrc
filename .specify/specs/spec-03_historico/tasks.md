@@ -169,3 +169,12 @@
 - [X] T043 Painel de stack em `panel:gelo` (fundo `#EBF8FB`, espaço interno vertical `--space-sm`), selos `azul`/`verde` com borda `--cor-preto`, e espaço abaixo de `header:padrao2` e `header:padrao3` reduzido para `--space-xs` — `estilos.md`, `elementos.md`, `spec.md`, `tokens.css`, `historico.astro`, `historico.css`; build sem erros e conferido no navegador
 - [X] T044 Cargo (`header:padrao2`) mais 3px: `calc(--fs-lg + --fs-acrescimo * 1.75)`, total de +7px sobre o `--fs-lg` (23 / 25 / 25 → 29px) — `estilos.md` primeiro, depois `historico.css`; build sem erros e conferido no navegador
 - [X] T045 Título da stack passa a "Habilidades utilizadas"; selos `azul`/`verde` com espaço interno `calc(--space-xs * 0.5) --space-sm`; `badge:azul-claro` com texto +2px (`calc(--fs-base + --fs-acrescimo * 0.5)`) e espaço vertical `--space-sm` — `spec.md` e `estilos.md` primeiro, depois `historico.astro` e `historico.css`; build sem erros e conferido no navegador
+
+---
+
+## Selos da stack como shields do GitHub (issue #49 — 2026-12-10)
+
+**Objetivo**: os itens de "Habilidades utilizadas" com o visual de shield flat do GitHub (experimento na branch `feat/exp-shields-historico`, aprovado).
+
+- [X] T046 `badge:azul` e `badge:verde` como shield flat: fundo sólido (`--cor-shield-azul` #007EC6 = hard, `--cor-shield-verde` #2E7D32 = soft), texto branco com `--sombra-texto-shield`, cantos `--raio-shield` (3px), sem borda, `--fonte-texto` em `--fs-sm`; token `--cor-badge-verde` removido (sem uso) — `estilos.md` primeiro, depois `tokens.css` e `historico.css`
+- [X] T047 `npm run build` sem erros e conferência no navegador (desktop)
