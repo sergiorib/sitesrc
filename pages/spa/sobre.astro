@@ -23,10 +23,9 @@ import cvUrl from '../sobre/data/CV_Sergio_Ribeiro_Dados_BI.pdf?url';
 // @textos.bio
 const bio = [
   'Sou um Cientista de Dados com sólida base em matemática, estatística e programação, aplicadas à análise de dados e ao desenvolvimento de soluções de Analise de Dados e Machine Learning.',
-  'Tenho mais de 25 anos de experiência profissional em desenvolvimento, análise de sistemas e dados, atuando em empresas de destaque em seus segmentos e em ambientes de elevada exigência técnica.',
-  'Essa trajetória me proporcionou uma visão abrangente dos processos, sistemas e desafios de negócio, que hoje utilizo no desenvolvimento de soluções de dados e analíticas, combinando conhecimento técnico e visão de negócio para gerar resultados.',
-  'Acredito que o aprendizado contínuo, a troca de experiências e o trabalho colaborativo são essenciais para enfrentar desafios e alcançar resultados consistentes.',
-  'Convido você a conhecer minha trajetória profissional, formação e projetos desenvolvidos na área de dados.',
+  'Minha atuação foca em traduzir desafios complexos de negócio em respostas claras e escaláveis, conectando o rigor analítico às necessidades reais da empresa.',
+  'Valorizo o aprendizado contínuo e a colaboração multidisciplinar para transformar informação em vantagem competitiva.',
+  'Convido você a explorar minha trajetória, projetos e formação acadêmica para ver essa visão aplicada na prática.',
 ];
 
 // @dados.legenda-estrelas
@@ -57,7 +56,7 @@ const cv = {
     <Header estilo="painel-escuro" titulo="Sobre mim" />
     <VerticalList estilo="amplo">
       {bio.map((texto) => <Paragraph estilo="escuro">{texto}</Paragraph>)}
-      <IconLink estilo="escuro" item={cv}>Baixar CV</IconLink>
+      <IconLink estilo="escuro" alinhamento="centro" item={cv}>Baixar CV</IconLink>
     </VerticalList>
   </Panel>
 

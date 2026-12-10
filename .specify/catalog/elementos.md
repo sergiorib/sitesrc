@@ -318,10 +318,11 @@ ID: EL-12
 Descrição: Item de habilidade com ícone, nome e estrelas; pode ter sub-itens.
 HTML:
   sem sub-itens →
-    <div class="skill-item skill-item-leaf {estilo}">
+    <div class="skill-item skill-item-leaf {estilo}" {foco}>
       {icone}
       <span class="skill-item-name">{item.nome}</span>
       [star-rating] {estrelas}
+      {dica}
     </div>
   com sub-itens →
     <details class="skill-item skill-item-group {estilo}">
@@ -329,6 +330,7 @@ HTML:
         {icone}
         <span class="skill-item-name">{item.nome}</span>
         [star-rating] {estrelas}
+        {dica}
       </summary>
       <div class="vertical-list vertical-list--compacto skill-item-children">
         [skill-item] *item.skills
@@ -337,13 +339,28 @@ HTML:
   {icone} =
     com ícone → <img class="skill-item-icon" src="{icone}" alt="{item.nome}" width="22" height="22">
     sem ícone → <span class="skill-item-icon skill-item-fallback">☆</span>
-Dados do item: nome, icone?, estrelas?, skills[]?
+  {dica} =
+    com item.dica → <span class="skill-item-tooltip" role="tooltip">{item.dica}</span>
+    sem item.dica → nada
+  {foco} =
+    folha com item.dica → tabindex="0" (a linha recebe foco pelo teclado e pelo toque)
+    demais              → nada
+Dados do item: nome, icone?, estrelas?, dica?, skills[]?
 Estilos: padrao (padrão)
 Comportamento:
   - recursivo: sub-itens são skill-item
   - recolhível quando tem sub-itens; começa fechado
   - {estrelas} = item.estrelas; se ausente, floor(média das estrelas dos sub-itens)
   - {icone} = item.icone; se ausente, herda o ícone do pai
+  - {dica}: balão acima da linha do item, visível enquanto o mouse está sobre a linha ou
+    enquanto ela tem o foco; some ao sair. Só CSS, sem JS
+  - folha: no celular, tocar na linha dá o foco e mostra a dica; tocar fora a esconde
+  - grupo: a dica aparece com o mouse e com o foco do teclado (`:focus-visible`), não com o
+    toque, porque o toque abre e fecha o grupo
+Regras:
+  - item.dica não é herdada pelos sub-itens
+  - sem item.dica, o HTML e a aparência são os mesmos de antes da extensão (formato-elementos §5)
+  - a dica fica no HTML (só escondida), e os leitores de tela a leem junto com o item
 
 ### star-rating
 ID: EL-13
@@ -461,7 +478,7 @@ Regras:
 ID: EL-35
 Descrição: Botão-link com ícone e texto curto (ex.: baixar um arquivo), com dica ao passar o mouse.
 HTML:
-  <a class="icon-link {estilo}" href="{item.href}" title="{item.rotulo}" {destino}>
+  <a class="icon-link {estilo}" href="{item.href}" title="{item.rotulo}" {destino} style="{config}">
     <img class="icon-link-image" src="{item.icone}" alt="" width="24" height="24">
     <span class="icon-link-label">{texto}</span>
   </a>
@@ -471,6 +488,10 @@ HTML:
     demais           → nada (mesma aba)
 Texto principal: obrigatório — texto visível ao lado do ícone (ex.: 'Baixar CV')
 Dados do item: rotulo, href, icone, arquivo?
+Configurações:
+  alinhamento: inicio | centro, sem breakpoints (padrão: inicio)
+    inicio → (nenhuma variável; o HTML e a aparência atuais não mudam)
+    centro → `--alinhamento: center` (R-S06)
 Estilos: escuro (padrão)
 Comportamento:
   - hover: o botão sobe levemente e realça a borda; o foco do teclado é contornado
@@ -478,7 +499,8 @@ Comportamento:
 Regras:
   - o ícone é decorativo (`alt=""`); o nome acessível do link é o texto principal
   - `item.rotulo` é a dica do mouse (`title`), um pouco mais descritiva que o texto (ex.: 'Baixar currículo (PDF)')
-  - não estica no eixo transversal de um container flex (ex.: dentro de [vertical-list])
+  - não estica no eixo transversal de um container flex (ex.: dentro de [vertical-list]); fica no
+    início da linha, ou centralizado com `{alinhamento: centro}`
 
 ## 8. Moldura da SPA
 

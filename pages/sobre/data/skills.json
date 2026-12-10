@@ -1,312 +1,26 @@
 {
   "hard": [
     {
-      "titulo": "DESENVOLVIMENTO",
+      "titulo": "Análise de dados e BI",
       "skills": [
         {
-          "nome": "Python",
-          "icone": "/pages/sobre/assets/images/python_verde.svg",
-          "skills": [
-            {
-              "nome": "Fundamentos",
-              "estrelas": 5
-            },
-            {
-              "nome": "Manipulação de dados",
-              "skills": [
-                {
-                  "nome": "Pandas/Numpy",
-                  "estrelas": 5
-                },
-                {
-                  "nome": "DuckDB",
-                  "estrelas": 5
-                },
-                {
-                  "nome": "Polars",
-                  "estrelas": 4
-                }
-              ]
-            },
-            {
-              "nome": "ML/DL",
-              "skills": [
-                {
-                  "nome": "Scikit-learn",
-                  "estrelas": 4
-                },
-                {
-                  "nome": "PyTorch",
-                  "estrelas": 4
-                },
-                {
-                  "nome": "TensorFlow (com Keras)",
-                  "estrelas": 5
-                }
-              ]
-            },            
-            {
-              "nome": "Ciencia e matemáticas",
-              "skills": [
-                {
-                  "nome": "SciPy",
-                  "estrelas": 4
-                },
-                {
-                  "nome": "SymPy",
-                  "estrelas": 4
-                }
-              ]
-            },
-            {
-              "nome": "Visualização",
-              "skills": [
-                {
-                  "nome": "Matplotlib",
-                  "estrelas": 4
-                },
-                {
-                  "nome": "Seaborn",
-                  "estrelas": 3
-                },
-                {
-                  "nome": "Plotly",
-                  "estrelas": 4
-                }
-              ]
-            },
-            {
-              "nome": "Outras",
-              "skills": [
-                {
-                  "nome": "Streamlit",
-                  "estrelas": 3
-                }, 
-                {
-                  "nome": "FastAPI",
-                  "estrelas": 3
-                }, 
-                {
-                  "nome": "Selenium/B.Soup",
-                  "estrelas": 3
-                }
-              ]
-            }
-          ]
+          "nome": "Análise de requisitos de negócio e KPIs",
+          "icone": "/pages/sobre/assets/images/analise.svg",
+          "estrelas": 5,
+          "dica": "Levantar o que o negócio precisa medir e traduzir em indicadores"
         },
-        {
-          "nome": "SQL",
-          "icone": "/pages/sobre/assets/images/sql.svg",
-          "skills": [
-            {
-              "nome": "CTEs e consultas recursivas",
-              "estrelas": 5
-            },
-            {
-              "nome": "Window Functions",
-              "estrelas": 5
-            },
-            {
-              "nome": "Agregações Multidimensionais",
-              "estrelas": 5
-            },
-            {
-              "nome": "Análise Temporal e de Séries",
-              "estrelas": 5
-            },
-            {
-              "nome": "Views, SPs, Functions e Triggers",
-              "estrelas": 4
-            },
-            {
-              "nome": "Otimização de consultas",
-              "estrelas": 5
-            }
-          ]
-        },
-        {
-          "nome": "Linguagem R",
-          "icone": "/pages/sobre/assets/images/r.svg",
-          "skills": [
-            {
-              "nome": "Programação estatística",
-              "estrelas": 4
-            },
-            {
-              "nome": "Manipulação de dados",
-              "estrelas": 4
-            },
-            {
-              "nome": "Visualização",
-              "estrelas": 4
-            },
-            {
-              "nome": "Modelagem estatística",
-              "estrelas": 3
-            }
-          ]
-        },
-        {
-          "nome": "Progress 4GL",
-          "icone": "/pages/sobre/assets/images/conceito.svg",
-          "skills": [
-            {
-              "nome": "Manipulação de Dados",
-              "estrelas": 5
-            },
-            {
-              "nome": "Transações e Buffers",
-              "estrelas": 4
-            },
-            {
-              "nome": "Temp-Tables e ProDataSets",
-              "estrelas": 5
-            },
-            {
-              "nome": "Modularização",
-              "estrelas": 4
-            }
-          ]
-        }, 
-        {
-          "nome": "GIT",
-          "icone": "/pages/sobre/assets/images/conceito.svg",
-          "skills": [
-            {
-              "nome": "GITHUB",
-              "estrelas": 5
-            },
-            {
-              "nome": "BITBUCKET",
-              "estrelas": 4
-            },
-            {
-              "nome": "GITFLOW",
-              "estrelas": 5
-            }
-          ]
-        }      
-      ]
-    },
-    {
-      "titulo": "BANCOS DE DADOS",
-      "skills": [
-        {
-          "nome": "Relacionais",
-          "icone": "/pages/sobre/assets/images/database.svg",
-          "skills": [
-            {
-              "nome": "SQL Server",
-              "estrelas": 5
-            },
-            {
-              "nome": "Oracle",
-              "estrelas": 4
-            },
-            {
-              "nome": "MySQL",
-              "estrelas": 4
-            },
-            {
-              "nome": "PostgreSQL",
-              "estrelas": 4
-            }
-          ]
-        },
-        {
-          "nome": "Time series",
-          "icone": "/pages/sobre/assets/images/database.svg",
-          "skills": [
-            {
-              "nome": "InfluxDB",
-              "estrelas": 5
-            },
-            {
-              "nome": "Graphite",
-              "estrelas": 5
-            },
-            {
-              "nome": "Prometheus",
-              "estrelas": 3
-            }
-          ]
-        },
-        {
-          "nome": "NoSQL",
-          "icone": "/pages/sobre/assets/images/database.svg",
-          "skills": [
-            {
-              "nome": "MongoDB",
-              "estrelas": 4
-            },
-            {
-              "nome": "DocumentDB",
-              "estrelas": 2
-            }
-          ]
-        },
-        {
-          "nome": "Key-Value",
-          "icone": "/pages/sobre/assets/images/database.svg",
-          "skills": [
-            {
-              "nome": "Redis",
-              "estrelas": 5
-            },
-            {
-              "nome": "DynamoDB",
-              "estrelas": 2
-            }
-          ]
-        },
-        {
-          "nome": "Analiticos",
-          "icone": "/pages/sobre/assets/images/database.svg",
-          "skills": [
-            {
-              "nome": "BigQuery",
-              "estrelas": 3
-            },
-            {
-              "nome": "RedShift",
-              "estrelas": 4
-            },
-            {
-              "nome": "Snowflake",
-              "estrelas": 3
-            },
-            {
-              "nome": "DuckDB",
-              "estrelas": 5
-            }
-          ]
-        },
-        {
-          "nome": "Colunares e Grafos",
-          "icone": "/pages/sobre/assets/images/database.svg",
-          "skills": [
-            {
-              "nome": "Cassandra",
-              "estrelas": 3
-            }, 
-           {
-              "nome": "Neo4j",
-              "estrelas": 3
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "titulo": "ANÁLISE DE DADOS E BI",
-      "skills": [
         {
           "nome": "Análise Exploratória (EDA)",
           "icone": "/pages/sobre/assets/images/analise.svg",
           "estrelas": 5
         },
         {
-          "nome": "Business Intelligence (BI)",
+          "nome": "Limpeza e Tratamento",
+          "icone": "/pages/sobre/assets/images/analise.svg",
+          "estrelas": 5
+        },        
+        {
+          "nome": "Modelagem Dimensional",
           "icone": "/pages/sobre/assets/images/analise.svg",
           "estrelas": 5
         },
@@ -314,260 +28,188 @@
           "nome": "Storytelling com Dados",
           "icone": "/pages/sobre/assets/images/analise.svg",
           "estrelas": 4
-        },
+        }
+      ]
+    },    
+    {
+      "titulo": "Data Science",
+      "skills": [
         {
-          "nome": "KPIs e OKRs",
-          "icone": "/pages/sobre/assets/images/analise.svg",
+          "nome": "Machine Learning",
+          "icone": "/pages/sobre/assets/images/ia.svg",
           "estrelas": 5
         },
         {
-          "nome": "Análises Especializadas",
-          "icone": "/pages/sobre/assets/images/analise.svg",
-          "skills": [
-            {
-              "nome": "Séries Temporais",
-              "estrelas": 4
-            },
-            {
-              "nome": "Forecasting",
-              "estrelas": 3
-            },
-            {
-              "nome": "Customer Lifetime Cycle (CLI)",
-              "skills": [
-                {
-                  "nome": "Analise de Cohort",
-                  "estrelas": 4
-                },
-                {
-                  "nome": "Lifetime Value (LTV)",
-                  "estrelas": 4
-                },
-                {
-                  "nome": "Analise de Churn",
-                  "estrelas": 4
-                },
-                {
-                  "nome": "Segmentação RFM",
-                  "estrelas": 4
-                },
-                {
-                  "nome": "Análise de Funil",
-                  "estrelas": 4
-                }
-              ]
-            },
-            {
-              "nome": "Análise Redes Sociais (ARS)",
-              "estrelas": 3
-            },
-            {
-              "nome": "Análise Operacional (SLA e OTIF)",
-              "estrelas": 3
-            }
-          ]
+          "nome": "Estatística Aplicada e Inferência",
+          "icone": "/pages/sobre/assets/images/ia.svg",
+          "estrelas": 5
         },
         {
-          "nome": "testes A/B",
-          "icone": "/pages/sobre/assets/images/analise.svg",
-          "estrelas": 3
+          "nome": "Engenharia de Atributos",
+          "icone": "/pages/sobre/assets/images/ia.svg",
+          "estrelas": 5
+        },        
+        {
+          "nome": "Avaliação e Otimização de Modelos",
+          "icone": "/pages/sobre/assets/images/ia.svg",
+          "estrelas": 5
         },
         {
-          "nome": "Ferramentas",
-          "icone": "/pages/sobre/assets/images/analise.svg",
-          "skills": [
-            {
-              "nome": "Power BI",
-              "estrelas": 5
-            },
-            {
-              "nome": "Tableau",
-              "estrelas": 3
-            },
-            {
-              "nome": "Grafana",
-              "estrelas": 4
-            },
-            {
-              "nome": "Excel",
-              "estrelas": 5
-            }
-          ]
-        }
+          "nome": "Ciclo de Vida e Versionamento de Modelos",
+          "icone": "/pages/sobre/assets/images/ia.svg",
+          "estrelas": 5
+        }         
       ]
     },
     {
-      "titulo": "ENGENHARIA DE DADOS",
+      "titulo": "Programação",
       "skills": [
         {
-          "nome": "ETL / ELT",
+          "nome": "Python",
           "icone": "/pages/sobre/assets/images/engenharia.svg",
           "estrelas": 5
         },
         {
-          "nome": "Modelagem de Dados",
-          "icone": "/pages/sobre/assets/images/engenharia.svg",
+          "nome": "SQL",
+          "icone": "/pages/sobre/assets/images/sql.svg",
           "estrelas": 5
         },
         {
-          "nome": "Data Lakes",
-          "icone": "/pages/sobre/assets/images/engenharia.svg",
-          "estrelas": 4
+          "nome": "Linguagem R",
+          "icone": "/pages/sobre/assets/images/r.svg",
+          "estrelas": 5
+        },        
+        {
+          "nome": "Progress 4GL",
+          "icone": "/pages/sobre/assets/images/conceito.svg",
+          "estrelas": 5
+        },  
+        {
+          "nome": "GIT",
+          "icone": "/pages/sobre/assets/images/conceito.svg",
+          "estrelas": 5
+        } 
+      ]
+    },
+    {
+      "titulo": "Bancos de dados",
+      "skills": [
+        {
+          "nome": "Relacionais",
+          "icone": "/pages/sobre/assets/images/database.svg",
+          "estrelas": 5
         },
+        {
+          "nome": "Time series",
+          "icone": "/pages/sobre/assets/images/database.svg",
+          "estrelas": 5
+        },
+        {
+          "nome": "NoSQL",
+          "icone": "/pages/sobre/assets/images/database.svg",
+          "estrelas": 5
+        },
+        {
+          "nome": "Key-Value",
+          "icone": "/pages/sobre/assets/images/database.svg",
+          "estrelas": 5
+        },
+        {
+          "nome": "Analiticos",
+          "icone": "/pages/sobre/assets/images/database.svg",
+          "estrelas": 5
+        }  
+      ]                           
+      },
+    {
+      "titulo": "Engenharia de dados (Conceitos)",
+      "skills": [
         {
           "nome": "Arquitetura Medalhão",
           "icone": "/pages/sobre/assets/images/engenharia.svg",
-          "estrelas": 4
+          "estrelas": 5
         },
         {
-          "nome": "dbt",
+          "nome": "Lakehouse, Warehouse e Lakehouse",
+          "icone": "/pages/sobre/assets/images/engenharia.svg",
+          "estrelas": 5
+        },
+        {
+          "nome": "Ingestão e Integração (ETL / ELT)",
           "icone": "/pages/sobre/assets/images/engenharia.svg",
           "estrelas": 4
         },
         {
-          "nome": "Apache Spark",
+          "nome": "Orquestração e Automação de Pipelines",
           "icone": "/pages/sobre/assets/images/engenharia.svg",
           "estrelas": 4
         },
         {
-          "nome": "Databricks",
-          "icone": "/pages/sobre/assets/images/engenharia.svg",
-          "estrelas": 4
-        },
-        {
-          "nome": "Apache Airflow",
-          "icone": "/pages/sobre/assets/images/engenharia.svg",
-          "estrelas": 3
-        },
-        {
-          "nome": "Delta Lake",
-          "icone": "/pages/sobre/assets/images/engenharia.svg",
-          "estrelas": 4
-        },
-        {
-          "nome": "Data Lineage",
-          "icone": "/pages/sobre/assets/images/engenharia.svg",
-          "estrelas": 3
-        },
-        {
-          "nome": "N8N",
+          "nome": "Governança, Qualidade e Observabilidade",
           "icone": "/pages/sobre/assets/images/engenharia.svg",
           "estrelas": 4
         }
       ]
     },
     {
-      "titulo": "CLOUD E INFRAESTRUTURA",
+      "titulo": "Cloud e Infraestrutura",
       "skills": [
-       {
+        {
           "nome": "Amazon Web Services (AWS)",
           "icone": "/pages/sobre/assets/images/cloud.svg",
-          "skills": [
-            {
-              "nome": "S3",
-              "estrelas": 3
-            },
-            {
-              "nome": "Glue",
-              "estrelas": 3
-            },
-            {
-              "nome": "Athena",
-              "estrelas": 3
-            },
-            {
-              "nome": "Redshift",
-              "estrelas": 3
-            },
-            {
-              "nome": "Lambda",
-              "estrelas": 3
-            }
-          ]
-        },
+          "estrelas": 4
+        },      
         {
-          "nome": "Google Cloud Platform (GCP)",
+          "nome": "Google Cloud Platform",
           "icone": "/pages/sobre/assets/images/cloud.svg",
-          "skills": [
-            {
-              "nome": "BigQuery",
-              "estrelas": 3
-            },
-            {
-              "nome": "Cloud Storage (GCS)",
-              "estrelas": 3
-            },
-            {
-              "nome": "Cloud Composer",
-              "estrelas": 3
-            },
-            {
-              "nome": "Dataflow / Pub/Sub",
-              "estrelas": 3
-            }
-          ]
-        },
+          "estrelas": 4
+        },  
         {
           "nome": "Microsoft Azure",
           "icone": "/pages/sobre/assets/images/cloud.svg",
-          "skills": [
-            {
-              "nome": "Azure Databricks",
-              "estrelas": 3
-            },
-            {
-              "nome": "Azure Data Factory (ADF)",
-              "estrelas": 3
-            },
-            {
-              "nome": "Azure Data Lake Storage (ADLS Gen2)",
-              "estrelas": 3
-            },
-            {
-              "nome": "Microsoft Fabric / Synapse",
-              "estrelas": 3
-            }
-          ]
-        }
+          "estrelas": 4
+        },
+        {
+          "nome": "DevOps / MLOps",
+          "icone": "/pages/sobre/assets/images/cloud.svg",
+          "estrelas": 4
+        }        
+
       ]
     },
     {
-      "titulo": "INTELIGÊNCIA ARTIFICIAL",
+      "titulo": "Inteligência Artificial",
       "skills": [
         {
-          "nome": "IA aplicada a Dados",
+          "nome": "Automação Analítica com IA",
           "icone": "/pages/sobre/assets/images/ia.svg",
           "estrelas": 4
         },
         {
-          "nome": "Engenharia de Prompts",
+          "nome": "Arquiteturas RAG",
           "icone": "/pages/sobre/assets/images/ia.svg",
           "estrelas": 4
         },
         {
-          "nome": "IA aplicada à Programação",
+          "nome": "Desenvolvimento assistido por IA",
           "icone": "/pages/sobre/assets/images/ia.svg",
           "estrelas": 4
         },
         {
-          "nome": "IA aplicada à Documentação Técnica",
+          "nome": "AutoML e Otimização de Experimentos",
           "icone": "/pages/sobre/assets/images/ia.svg",
           "estrelas": 4
         },
+                
         {
-          "nome": "SDD (Spec-Driven Development)",
+          "nome": "Spec-Driven Development",
           "icone": "/pages/sobre/assets/images/ia.svg",
           "estrelas": 4
-        },
-        {
-          "nome": "MCP (Model Context Protocol)",
-          "icone": "/pages/sobre/assets/images/ia.svg",
-          "estrelas": 3
         }
       ]
     },
     {
-      "titulo": "INFRAESTRUTURA",
+      "titulo": "Infraestrutura",
       "skills": [
         {
           "nome": "Linux",
@@ -592,49 +234,41 @@
       ]
     },
     {
-      "titulo": "METODOLOGIAS E FERRAMENTAS",
+      "titulo": "Metodologias e Ferramentas",
       "skills": [
+        {
+          "nome": "CRISP-DM",
+          "icone": "/pages/sobre/assets/images/tool.svg",
+          "estrelas": 5,
+          "dica": "Metodologia padrão para projetos de mineração de dados, do entendimento do negócio à implantação"
+        },        
         {
           "nome": "Scrum",
           "icone": "/pages/sobre/assets/images/tool.svg",
           "estrelas": 3
         },
-        {
-          "nome": "CRISP-DM",
-          "icone": "/pages/sobre/assets/images/tool.svg",
-          "estrelas": 5
-        },
+
         {
           "nome": "Jira",
           "icone": "/pages/sobre/assets/images/tool.svg",
           "estrelas": 4
         },
         {
-          "nome": "Draw.io",
+          "nome": "Draw.io / Figma",
           "icone": "/pages/sobre/assets/images/tool.svg",
           "estrelas": 4
         },
         {
-          "nome": "Figma",
-          "icone": "/pages/sobre/assets/images/tool.svg",
-          "estrelas": 4
-        },
-        {
-          "nome": "Swagger",
+          "nome": "Swagger / Postman",
           "icone": "/pages/sobre/assets/images/tool.svg",
           "estrelas": 3
-        },
-        {
-          "nome": "Postman",
-          "icone": "/pages/sobre/assets/images/tool.svg",
-          "estrelas": 4
         }
       ]
     }
   ],
   "soft": [
     {
-      "titulo": "ANÁLISE E PENSAMENTO ESTRATÉGICO",
+      "titulo": "Análise e Pensamento Estratégico",
       "skills": [
         {
           "nome": "Pensamento Analítico",
@@ -664,7 +298,7 @@
       ]
     },
     {
-      "titulo": "COMUNICAÇÃO E RELACIONAMENTO",
+      "titulo": "Comunicação e Relacionamento",
       "skills": [
         {
           "nome": "Comunicação com Stakeholders",
@@ -689,7 +323,7 @@
       ]
     },
     {
-      "titulo": "LIDERANÇA E GESTÃO",
+      "titulo": "Liderança e Gestão",
       "skills": [
         {
           "nome": "Liderança Técnica",
@@ -714,7 +348,7 @@
       ]
     },
     {
-      "titulo": "RESOLUÇÃO DE PROBLEMAS E ADAPTABILIDADE",
+      "titulo": "Resolução de Problemas e adaptabilidade",
       "skills": [
         {
           "nome": "Resolução de Problemas",

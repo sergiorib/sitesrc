@@ -728,6 +728,7 @@ estilos:
     color: --cor-azul-noite
     line-height: 1.4
     text-align: justify
+    white-space: pre-line                   (um \n no texto vira quebra de linha)
     @768: line-height: 1.5
   artigo:                                   (texto corrido do artigo)
     max-width: 80ch
@@ -847,6 +848,27 @@ partes:
     padding-left: --space-lg
     margin-top: --space-xs
     border-left: 2px solid --cor-destaque-sutil
+  skill-item-tooltip:
+    position: absolute
+    bottom: calc(100% + --space-xs)
+    left: 0
+    z-index: 10
+    max-width: min(18rem, 100%)
+    width: max-content
+    padding: --space-xs --space-sm
+    border-radius: --raio-sm
+    background: --cor-texto-legenda
+    color: --cor-branco
+    box-shadow: --sombra-badge
+    font-family: --fonte-titulo
+    font-weight: 400
+    font-size: --fs-sm
+    line-height: 1.4
+    white-space: normal
+    pointer-events: none
+    opacity: 0
+    visibility: hidden
+    transition: opacity 0.15s ease, visibility 0.15s ease
 estados:
   .skill-item-summary::-webkit-details-marker:  display: none
   .skill-item-summary::before:                  content: '▶'; font-size: 0.55em;
@@ -854,6 +876,19 @@ estados:
                                                 transition: transform 0.2s ease;
                                                 color: --cor-destaque
   [open] > .skill-item-summary::before:         transform: rotate(90deg)
+  .skill-item-leaf, .skill-item-summary:        position: relative (âncora do balão)
+  .skill-item-tooltip::after:                   seta para baixo: content: ''; position: absolute;
+                                                top: 100%; left: --space-md;
+                                                border: 6px solid transparent;
+                                                border-top-color: --cor-texto-legenda
+  .skill-item-leaf[tabindex]:                   cursor: help
+  .skill-item-leaf[tabindex]:focus-visible:     outline: 2px solid --cor-destaque; outline-offset: 2px;
+                                                border-radius: --raio-sm
+  mostra o balão (opacity: 1; visibility: visible):
+    .skill-item-leaf:hover > .skill-item-tooltip
+    .skill-item-leaf:focus > .skill-item-tooltip
+    .skill-item-summary:hover > .skill-item-tooltip
+    .skill-item-summary:focus-visible > .skill-item-tooltip
 estilos:
   padrao: (sem alterações)
 
@@ -1102,7 +1137,7 @@ base:
   display: inline-flex
   align-items: center
   justify-content: center
-  align-self: flex-start
+  align-self: var(--alinhamento, flex-start)   (configuração {alinhamento})
   gap: --space-sm
   min-height: --icon-lg
   padding: --space-sm --space-xl
