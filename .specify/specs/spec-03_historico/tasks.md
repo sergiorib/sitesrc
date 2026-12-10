@@ -178,3 +178,4 @@
 
 - [X] T046 `badge:azul` e `badge:verde` como shield flat: fundo sólido (`--cor-shield-azul` #007EC6 = hard, `--cor-shield-verde` #2E7D32 = soft), texto branco com `--sombra-texto-shield`, cantos `--raio-shield` (3px), sem borda, `--fonte-texto` em `--fs-sm`; token `--cor-badge-verde` removido (sem uso) — `estilos.md` primeiro, depois `tokens.css` e `historico.css`
 - [X] T047 `npm run build` sem erros e conferência no navegador (desktop)
+- [X] T048 Texto dos shields `azul`/`verde` em negrito (`font-weight: 700`) — `estilos.md`, `historico.css` (mesma mudança no Portfólio, spec-05 T058)

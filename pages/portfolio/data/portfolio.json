@@ -12,19 +12,19 @@
           "tags": [
             {
               "nome": "PowerBI",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "Python",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "SQL",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "DuckDB",
-              "estilo": "ardosia"
+              "estilo": "azul"
             }
           ]
         }
@@ -52,23 +52,23 @@
           "tags": [
             {
               "nome": "Apache Airflow",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "Delta Lake",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "Spark",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "DBT",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "Python",
-              "estilo": "ardosia"
+              "estilo": "azul"
             }
           ]
         },
@@ -80,19 +80,19 @@
           "tags": [
             {
               "nome": "Tecnologia 1",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "Tecnologia 2",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "Tecnologia 3",
-              "estilo": "ardosia"
+              "estilo": "azul"
             },
             {
               "nome": "Tecnologia 4",
-              "estilo": "ardosia"
+              "estilo": "azul"
             }
           ]
         }

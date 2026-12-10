@@ -24,7 +24,7 @@ import Badge from './components/elementos/Badge.astro';
 >
   <PageHeader estilo="claro">
     <PageTitle estilo="escuro">Portfólio de Projetos</PageTitle>
-    <AnchorNav estilo="escuro" rotulo="Categorias do portfólio" itens={portfolio.categorias} />
+    <AnchorNav estilo="claro" rotulo="Categorias do portfólio" itens={portfolio.categorias} />
   </PageHeader>
 
   {portfolio.categorias.map((categoria) => (
@@ -32,7 +32,7 @@ import Badge from './components/elementos/Badge.astro';
       {categoria.projetos.length > 0 && (
         <Grid colunas={{ base: 1, 768: 2 }}>
           {categoria.projetos.map((projeto) => (
-            <MediaCard estilo="amarelo" item={projeto}>
+            <MediaCard estilo="branco" item={projeto}>
               <TagList>
                 {projeto.tags.map((tag) => <Badge estilo={tag.estilo}>{tag.nome}</Badge>)}
               </TagList>

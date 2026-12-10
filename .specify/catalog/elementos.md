@@ -272,7 +272,7 @@ HTML:
   {destino} = href http(s) → target="_blank" rel="noopener noreferrer"; demais → nada
 Dados do item: titulo, resumo, link, imagem
 Filhos: tag-list
-Estilos: amarelo (padrão)
+Estilos: branco (padrão)
 Comportamento:
   - hover: o cartão sobe e a capa amplia levemente
   - título centralizado no topo; o resumo vem logo abaixo e é cortado em 3 linhas
@@ -382,7 +382,7 @@ Descrição: Selo curto de texto (período, duração, nível, categoria).
 HTML:
   <span class="badge {estilo}">{texto}</span>
 Texto principal: obrigatório
-Estilos: pilula (padrão) | ardosia | turquesa | azul-claro | azul | verde
+Estilos: pilula (padrão) | azul-claro | azul | verde
 Regras:
   - dentro de contêiner em coluna (ex.: [card]), fica no fim e alinhado ao início;
     num [card] com `{alinhamento: centro}`, fica no fim e centralizado
@@ -400,7 +400,7 @@ HTML:
 Dados do item: titulo, ancora? , url?   (exatamente um dos dois)
 Configurações:
   rotulo: texto — rótulo acessível da navegação
-Estilos: escuro (padrão) | marinho
+Estilos: claro (padrão) | marinho
 Comportamento:
   - o primeiro link começa ativo; o JS da página move `is-ativo` no clique e na rolagem (scroll-spy)
   - um item com `url` leva a outra página (subpágina interna, aberta pelo roteador SPA); não participa

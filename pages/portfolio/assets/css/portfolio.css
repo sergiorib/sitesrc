@@ -154,20 +154,20 @@
   padding: var(--space-sm) var(--space-lg) var(--space-lg);
 }
 
-.media-card--amarelo {
-  background: var(--gradiente-card-amarelo-vertical);
+.media-card--branco {
+  background: var(--cor-branco);
   border-color: var(--cor-destaque);
   box-shadow: var(--sombra-card);
 }
 
-.media-card--amarelo:hover {
+.media-card--branco:hover {
   box-shadow: var(--sombra-card-hover);
 }
 
-.media-card--amarelo .media-card-image { background: var(--cor-fundo-imagem); }
-.media-card--amarelo .media-card-title { color: var(--cor-preto); }
-.media-card--amarelo .media-card-title a:hover { color: var(--cor-destaque); }
-.media-card--amarelo .media-card-summary { color: var(--cor-texto-grafite); }
+.media-card--branco .media-card-image { background: var(--cor-fundo-imagem); }
+.media-card--branco .media-card-title { color: var(--cor-shield-azul); }
+.media-card--branco .media-card-title a:hover { color: var(--cor-preto); }
+.media-card--branco .media-card-summary { color: var(--cor-texto-grafite); }
 
 /* ── badge ───────────────────────────────────────────────── */
 .badge {
@@ -182,22 +182,27 @@
   text-transform: uppercase;
 }
 
-.badge--ardosia {
-  background: var(--cor-ardosia);
+/* shield flat do GitHub: azul = hard, verde = soft */
+.badge--azul,
+.badge--verde {
+  padding: calc(var(--space-xs) * 0.5) var(--space-sm);
   border-color: transparent;
-  border-radius: var(--raio-tag);
+  border-radius: var(--raio-shield);
   color: var(--cor-branco);
-  font-size: calc(var(--fs-lg) * 0.91);
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
   text-transform: none;
+  text-shadow: var(--sombra-texto-shield);
 }
 
-.badge--turquesa {
-  background: var(--cor-turquesa);
-  border-color: transparent;
-  border-radius: var(--raio-tag);
-  color: var(--cor-branco);
-  font-size: calc(var(--fs-lg) * 0.91);
-  text-transform: none;
+.badge--azul {
+  background: var(--cor-shield-azul);
+}
+
+.badge--verde {
+  background: var(--cor-shield-verde);
 }
 
 /* ── anchor-nav ──────────────────────────────────────────── */
@@ -226,32 +231,33 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.anchor-nav--escuro {
-  background: var(--gradiente-barra-escura);
+/* claro: transparente, mostra o fundo do page-header--claro */
+.anchor-nav--claro {
+  background: transparent;
+  border: 1px solid var(--cor-azul-noite);
 }
 
-.anchor-nav--escuro .anchor-nav-link {
-  background: var(--cor-branco-10);
-  border-color: var(--cor-branco-20);
+.anchor-nav--claro .anchor-nav-link {
+  background: var(--cor-shield-azul);
+  border-color: var(--cor-shield-azul);
   color: var(--cor-branco);
+  font-weight: 600;
 }
 
-.anchor-nav--escuro .anchor-nav-link:hover {
-  background: var(--cor-branco-18);
-  border-color: var(--cor-branco-40);
+.anchor-nav--claro .anchor-nav-link:hover {
+  background: var(--cor-texto-badge-petroleo);
+  border-color: var(--cor-texto-badge-petroleo);
 }
 
-.anchor-nav--escuro .anchor-nav-link:focus-visible {
-  outline: 2px solid var(--cor-ciano-claro);
+.anchor-nav--claro .anchor-nav-link:focus-visible {
+  outline: 2px solid var(--cor-destaque);
   outline-offset: 2px;
 }
 
-.anchor-nav--escuro .anchor-nav-link.is-ativo {
-  color: var(--cor-ciano-claro);
+.anchor-nav--claro .anchor-nav-link.is-ativo {
   font-size: var(--fs-base);
-  background: var(--cor-ciano-claro-fundo);
-  border-color: var(--cor-ciano-claro);
-  box-shadow: var(--sombra-ativo);
+  background: var(--cor-azul-noite);
+  border-color: var(--cor-azul-noite);
 }
 
 /* ── tag-list ────────────────────────────────────────────── */
@@ -273,9 +279,9 @@
     padding: var(--space-xs) var(--space-lg);
   }
 
-  .badge--ardosia,
-  .badge--turquesa {
-    padding: var(--space-xs) var(--space-md);
+  .badge--azul,
+  .badge--verde {
+    padding: calc(var(--space-xs) * 0.5) var(--space-sm);
   }
 
   .anchor-nav {
