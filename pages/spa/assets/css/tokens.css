@@ -66,14 +66,14 @@
   --gradiente-badge-claro: linear-gradient(to bottom, #FFFFFF 0%, #EFEFEF 100%);
   --sombra-badge: 0 2px 4px rgba(0, 0, 0, 0.15);
   --raio-pilula: 1.25rem;
-  --raio-tag: 0.75rem;
-  --cor-ardosia: #5E718D;
-  --cor-turquesa: #3CA296;
+  --raio-shield: 3px;
   --cor-card-azul: #DAE9F0;
   --cor-badge-azul-claro: #CBE8F3;
   --cor-badge-azul: #BFEFF2;
-  --cor-badge-verde: #D9EFD4;
   --cor-texto-badge-petroleo: #1F565C;
+  --cor-shield-azul: #007EC6;
+  --cor-shield-verde: #2E7D32;
+  --sombra-texto-shield: 0 1px 0 rgba(1, 1, 1, 0.3);
   --cor-titulo-grafite: #3D3E3B;
   --cor-titulo-petroleo: #3A8192;
   --cor-painel-gelo: #EBF8FB;
@@ -101,19 +101,10 @@
   --raio-total: 999em;
 
   --raio-card: 0.75rem;
-  --cor-ciano-claro: #22D3EE;
-  --cor-ciano-claro-fundo: rgba(34, 211, 238, 0.2);
-  --cor-branco-10: rgba(255, 255, 255, 0.1);
-  --cor-branco-18: rgba(255, 255, 255, 0.18);
-  --cor-branco-20: rgba(255, 255, 255, 0.2);
-  --cor-branco-40: rgba(255, 255, 255, 0.4);
   --cor-fundo-imagem: #1E333D;
   --cor-texto-grafite: #333333;
   --gradiente-cabecalho-claro: linear-gradient(to bottom, #DAEBF2, #CFE4EE);
-  --gradiente-barra-escura: linear-gradient(to bottom, #2C4855, #1E333D);
-  --gradiente-card-amarelo-vertical: linear-gradient(to bottom, #FFEFBA, #FFFFFF);
   --sombra-cabecalho: 0 4px 10px rgba(30, 51, 61, 0.15);
-  --sombra-ativo: 0 0 8px rgba(34, 211, 238, 0.4);
   --sombra-card: 0 4px 8px rgba(0, 0, 0, 0.1);
   --sombra-card-hover: 0 10px 20px rgba(0, 0, 0, 0.16);
   --gradiente-card-ciano-hover:linear-gradient(135deg, rgba(4, 35, 52, 0.92) 0%, rgba(7, 46, 64, 0.78) 100%);

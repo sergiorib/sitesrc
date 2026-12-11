@@ -18,6 +18,8 @@ const nome = item?.nome ?? '';
 const icone = item?.icone ?? iconeHerdado ?? null;
 const estrelas = estrelasDe(item);
 const grupo = Array.isArray(item?.skills) && item.skills.length > 0;
+// {dica}: não é herdada pelos sub-itens; {foco}: só na folha com dica
+const dica = typeof item?.dica === 'string' && item.dica.trim() !== '' ? item.dica.trim() : null;
 ---
 {item && grupo && (
   <details class={`skill-item skill-item-group skill-item--${estilo}`}>
@@ -27,6 +29,7 @@ const grupo = Array.isArray(item?.skills) && item.skills.length > 0;
         : <span class="skill-item-icon skill-item-fallback">☆</span>}
       <span class="skill-item-name">{nome}</span>
       <StarRating n={estrelas} />
+      {dica && <span class="skill-item-tooltip" role="tooltip">{dica}</span>}
     </summary>
     <div class="vertical-list vertical-list--compacto skill-item-children">
       {item.skills.map((filho) => <Astro.self item={filho} iconeHerdado={icone} estilo={estilo} />)}
@@ -34,11 +37,12 @@ const grupo = Array.isArray(item?.skills) && item.skills.length > 0;
   </details>
 )}
 {item && !grupo && (
-  <div class={`skill-item skill-item-leaf skill-item--${estilo}`}>
+  <div class={`skill-item skill-item-leaf skill-item--${estilo}`} tabindex={dica ? '0' : undefined}>
     {icone
       ? <img class="skill-item-icon" src={icone} alt={nome} width="22" height="22" />
       : <span class="skill-item-icon skill-item-fallback">☆</span>}
     <span class="skill-item-name">{nome}</span>
     <StarRating n={estrelas} />
+    {dica && <span class="skill-item-tooltip" role="tooltip">{dica}</span>}
   </div>
 )}

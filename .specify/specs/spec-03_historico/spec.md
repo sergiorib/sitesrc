@@ -181,15 +181,12 @@ Experiências (ordem de exibição; logos em `/pages/historico/assets/images/`; 
 | 2 | Verity Consultoria em Tecnologia (`logo_verity.png`) | Analista de BI | março 2023 a março 2025 · 2 anos · CLT · Remoto · Seguros | 11 hard · 2 soft |
 | 3 | *(vazio: o nome Arezzo&Co já está no logo)* (`logo_arezzo.png`) | Analista de dados | janeiro 2021 a outubro 2022 · 1 ano e 6 meses · PJ · Remoto · Varejo | 8 hard |
 | 4 | CVC Viagens e Turismo (`logo_cvc.png`) | Especialista em TI | janeiro 2018 a janeiro 2021 · 3 anos · CLT · Presencial · e-commerce de turismo | 5 hard |
-| 5 | Submarino e B2W Digital (`logo_submarino.png`) | Analista de dados | janeiro 2015 a dezembro 2017 · 3 anos · PJ · Presencial · ecommerce | 8 hard |
+| 5 | Submarino e B2W Digital (`logo_submarino.png`) | Analista de dados | janeiro 2015 a dezembro 2017 · 3 anos · CLT · Presencial · ecommerce | 4 hard |
 
 ### 6.1 Pendências de revisão de conteúdo
 
 O conteúdo acima é o que a página exibe hoje. Os pontos abaixo divergem da versão anterior desta spec e serão tratados na revisão geral de conteúdo das páginas:
 - Stack da CVC: a versão anterior listava Oracle EBS, SQL, Excel, Grafana, Zabbix, Python, AWS CloudWatch, Power BI, PowerPoint, Jira e Scrum.
-- Stack da Submarino: a versão anterior listava SQL Server, Oracle, Excel e C#; hoje repete a da Arezzo.
-- Descrição da Submarino: repete o texto da Arezzo.
-- `logo_frete.jpg` existe na pasta de imagens, mas não é usado.
 
 ---
 

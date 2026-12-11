@@ -63,5 +63,4 @@ A árvore de `pages/historico/` está na spec §2.1. Correspondência com a spec
 
 ## Pendências conhecidas
 
-- Revisão de conteúdo das experiências (stack da CVC e da Submarino, descrição da Submarino, `logo_frete.jpg`
-  sem uso): spec §6.1.
+- Revisão de conteúdo das experiências (stack da CVC): spec §6.1.

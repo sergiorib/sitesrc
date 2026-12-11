@@ -172,3 +172,19 @@
 - [X] T050 US2 (descrição e cenário 2) com a nova ordem do card — `spec.md`; resumo do plano — `plan.md`
 - [X] T051 Código: `MediaCard.astro` (corpo antes da capa), `portfolio.css`
 - [X] T052 Executar `npm run build` sem erros; navegador em 1366px e 375px (pela raiz da SPA), sem rolagem horizontal
+
+---
+
+## Tags dos projetos como shields do GitHub (issue #49 — 2026-12-10)
+
+**Objetivo**: as tecnologias dos cards de projeto com o mesmo shield flat da stack do Histórico (spec-03 T046).
+
+- [X] T053 Estilos `badge:ardosia` e `badge:turquesa` removidos; as tags passam a `azul` (hard) e `verde` (soft); tokens `--cor-ardosia`, `--cor-turquesa` e `--raio-tag` removidos (sem uso) — `elementos.md`, `estilos.md`
+- [X] T054 Cenário de aceite US2-2, fonte de dados e nota das tags com `azul`/`verde` — `spec.md`
+- [X] T055 Código: `portfolio.json` (13 tags `azul`), `portfolio.css` (regras do shield), `tokens.css`
+- [X] T056 Executar `npm run build` sem erros e conferir no navegador (desktop)
+- [X] T057 Card de projeto com fundo branco sólido: estilo `media-card:amarelo` renomeado para `branco` (`background: --cor-branco`); token `--gradiente-card-amarelo-vertical` removido (sem uso); Estrutura com `[media-card:branco]` — `elementos.md`, `estilos.md`, `spec.md` primeiro, depois `portfolio.astro`, `MediaCard.astro` (padrão), `portfolio.css`, `tokens.css`
+- [X] T058 Texto dos shields `azul`/`verde` em negrito (`font-weight: 700`) — `estilos.md`, `portfolio.css` (e `historico.css`, spec-03 T048); build sem erros e conferido no navegador
+- [X] T059 Título do card de projeto no azul do shield (`--cor-shield-azul`), com hover em `--cor-preto` — `estilos.md` primeiro, depois `portfolio.css`; build sem erros e conferido no navegador
+- [X] T060 Menu de seções claro: estilo `anchor-nav:escuro` substituído por `claro` (fundo transparente sobre o `[page-header:claro]`, borda `--cor-azul-noite`, links em azul-escuro, ativo em azul-escuro sólido); oito tokens do estilo antigo removidos (sem uso) — `elementos.md`, `estilos.md`, `spec.md` primeiro, depois `portfolio.astro`, `AnchorNav.astro` (padrão), `portfolio.css`, `tokens.css`; build sem erros e conferido no navegador (desktop e celular)
+- [X] T061 Botões do `anchor-nav:claro` com mais destaque: fundo `--cor-shield-azul`, texto branco em peso 600, hover `--cor-texto-badge-petroleo`; ativo continua `--cor-azul-noite` — `estilos.md` primeiro, depois `portfolio.css`; build sem erros e conferido no navegador

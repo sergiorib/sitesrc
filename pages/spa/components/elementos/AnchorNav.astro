@@ -2,7 +2,7 @@
 // EL-24 anchor-nav — .specify/catalog/elementos.md
 // O primeiro link começa ativo; o JS da página move `is-ativo` (clique e scroll-spy).
 // Item com `url` (em vez de `ancora`) leva a outra página: parte `anchor-nav-page` (R-E07).
-const { itens = [], rotulo = '', estilo = 'escuro' } = Astro.props;
+const { itens = [], rotulo = '', estilo = 'claro' } = Astro.props;
 ---
 <nav class={`anchor-nav anchor-nav--${estilo}`} aria-label={rotulo || undefined}>
   {itens.map((item, i) => (

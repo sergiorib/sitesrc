@@ -136,3 +136,26 @@ description: "Lista de tarefas executáveis para a implementação da Página 'S
 - [X] T029 Estrutura: os dois `[panel:claro]` passam a `[panel:azul]` — `spec.md`
 - [X] T030 Código: `sobre.astro` (`estilo="azul"`), `sobre.css` (`.panel--azul`), `tokens.css` (sem o degradê)
 - [X] T031 Executar `npm run build` sem erros e conferir os painéis no navegador
+
+---
+
+## Tooltip nas habilidades (2026-12-10)
+
+**Objetivo**: cada habilidade pode ter uma dica (`dica` no `skills.json`) exibida num balão estilizado, no mouse, no foco do teclado e no toque (folhas).
+
+- [X] T032 Extensão compatível do `skill-item`: campo `dica?`, parte `skill-item-tooltip`, `tabindex="0"` na folha com dica — `elementos.md`
+- [X] T033 Aparência do balão e estados (hover, foco, toque) — `estilos.md`
+- [X] T034 Campo `dica?` em `@dados.hard-skills`/`@dados.soft-skills` e cenário de aceite US2-6 — `spec.md`
+- [X] T035 Código: `SkillItem.astro` e `sobre.css`; dicas de exemplo em "Análise de requisitos de negócio e KPIs" e "CRISP-DM" — `skills.json`
+- [X] T036 Executar `npm run build` sem erros e conferir o balão no navegador (desktop e celular)
+
+---
+
+## Revisão de conteúdo (issue #49 — 2026-12-10)
+
+**Objetivo**: texto novo de "Sobre mim" e botão "Baixar CV" centralizado no painel.
+
+- [X] T037 `@textos.bio` com o texto novo (4 parágrafos) — `spec.md`, `sobre.astro`
+- [X] T038 Configuração nova `{alinhamento: inicio | centro}` no `icon-link` (extensão compatível; `centro` → `--alinhamento: center`, R-S06) — `elementos.md`, `estilos.md`, `IconLink.astro`, `sobre.css`
+- [X] T039 Estrutura: `[icon-link:escuro] 'Baixar CV' @dados.cv {alinhamento: centro}` e cenário de aceite US1-4 — `spec.md`, `sobre.astro`
+- [X] T040 Executar `npm run build` sem erros e conferir no navegador (desktop e celular)

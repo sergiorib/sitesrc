@@ -77,7 +77,7 @@ Como recrutador, executivo ou visitante do portfólio, desejo visualizar um pain
 1. **Given** que o usuário acessa a página inicial ou clica em "Sobre" na Sidebar da SPA, **When** o conteúdo é carregado dentro do `Main Container`, **Then** a área inteira exibe o fundo do estilo do `[page-root]` definido na seção 4.
 2. **Given** a renderização do painel "Sobre mim", **When** inspecionada a estrutura, **Then** ele é um `section.panel` com a classe do estilo definido na seção 4, contendo um `header` com o título "Sobre mim" e uma `vertical-list` com os parágrafos da bio.
 3. **Given** o conteúdo textual do painel, **When** exibido no navegador, **Then** os parágrafos aparecem na ordem de `@textos.bio` (seção 5), com o texto legível sobre o fundo do painel.
-4. **Given** o fim dos parágrafos da bio, **When** o painel é exibido, **Then** logo abaixo deles aparece o botão de download do currículo (`[icon-link]` de `@dados.cv`), com ícone de documento, o texto "Baixar CV" e a dica "Baixar currículo (PDF)" ao passar o mouse.
+4. **Given** o fim dos parágrafos da bio, **When** o painel é exibido, **Then** logo abaixo deles aparece, centralizado no painel, o botão de download do currículo (`[icon-link]` de `@dados.cv`, `{alinhamento: centro}`), com ícone de documento, o texto "Baixar CV" e a dica "Baixar currículo (PDF)" ao passar o mouse.
 5. **Given** o ícone de download, **When** o usuário clica nele (ou o aciona pelo teclado), **Then** o navegador baixa o arquivo `CV_Sergio_Ribeiro_Dados_BI.pdf`, sem sair da SPA e sem que o roteador tente exibir o PDF no `[content-host]` (spec-01 FR-006.1).
 
 ---
@@ -97,6 +97,7 @@ Como gestor técnico ou líder de engenharia de dados, desejo analisar as compet
 3. **Given** um item de habilidade com sub-itens (ex.: Python), **When** renderizado, **Then** é exibido como grupo recolhível (`skill-item`, forma grupo), com ícone, nome e estrelas iguais ao `floor` da média dos sub-itens, conforme a ficha de `skill-item` em [elementos.md](../../catalog/elementos.md).
 4. **Given** um item de habilidade sem sub-itens, **When** renderizado, **Then** exibe ícone (próprio, herdado do pai ou `☆`), nome e as 5 estrelas alinhadas à direita da linha.
 5. **Given** a legenda de estrelas no cabeçalho do painel, **When** expandida pelo usuário, **Then** exibe os níveis de 1 a 5 estrelas definidos em `@dados.legenda-estrelas` (seção 6).
+6. **Given** uma habilidade com o campo `dica` no `skills.json`, **When** o mouse passa sobre a linha, ela recebe o foco do teclado ou (habilidade sem sub-itens) é tocada no celular, **Then** um balão com o texto da dica aparece acima da linha, conforme a ficha de `skill-item` em [elementos.md](../../catalog/elementos.md); habilidade sem `dica` não exibe balão.
 
 ---
 
@@ -156,7 +157,7 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
     [header:painel-escuro] 'Sobre mim'
     [vertical-list:amplo]
       [paragraph:escuro] *@textos.bio
-      [icon-link:escuro] 'Baixar CV' @dados.cv
+      [icon-link:escuro] 'Baixar CV' @dados.cv {alinhamento: centro}
 
   [panel:azul]
     [header:painel-escuro] 'Habilidades' {direcao: coluna → linha @768}
@@ -184,18 +185,17 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
 
 @textos.bio
   - Sou um Cientista de Dados com sólida base em matemática, estatística e programação, aplicadas à análise de dados e ao desenvolvimento de soluções de Analise de Dados e Machine Learning.
-  - Tenho mais de 25 anos de experiência profissional em desenvolvimento, análise de sistemas e dados, atuando em empresas de destaque em seus segmentos e em ambientes de elevada exigência técnica.
-  - Essa trajetória me proporcionou uma visão abrangente dos processos, sistemas e desafios de negócio, que hoje utilizo no desenvolvimento de soluções de dados e analíticas, combinando conhecimento técnico e visão de negócio para gerar resultados.
-  - Acredito que o aprendizado contínuo, a troca de experiências e o trabalho colaborativo são essenciais para enfrentar desafios e alcançar resultados consistentes.
-  - Convido você a conhecer minha trajetória profissional, formação e projetos desenvolvidos na área de dados.
+  - Minha atuação foca em traduzir desafios complexos de negócio em respostas claras e escaláveis, conectando o rigor analítico às necessidades reais da empresa.
+  - Valorizo o aprendizado contínuo e a colaboração multidisciplinar para transformar informação em vantagem competitiva.
+  - Convido você a explorar minha trajetória, projetos e formação acadêmica para ver essa visão aplicada na prática.
 
 ## 6. Fontes de dados
 
 | Referência               | Origem                              | Campos usados                              |
 |--------------------------|-------------------------------------|--------------------------------------------|
 | @dados.legenda-estrelas  | inline (abaixo)                     | estrelas, descricao                        |
-| @dados.hard-skills       | pages/sobre/data/skills.json#hard   | titulo, skills[] (nome, icone?, estrelas?, skills[]?) |
-| @dados.soft-skills       | pages/sobre/data/skills.json#soft   | titulo, skills[] (nome, icone?, estrelas?, skills[]?) |
+| @dados.hard-skills       | pages/sobre/data/skills.json#hard   | titulo, skills[] (nome, icone?, estrelas?, dica?, skills[]?) |
+| @dados.soft-skills       | pages/sobre/data/skills.json#soft   | titulo, skills[] (nome, icone?, estrelas?, dica?, skills[]?) |
 | @dados.cv                | inline (abaixo)                     | rotulo, href, icone, arquivo               |
 
 @dados.legenda-estrelas
@@ -233,7 +233,7 @@ Como visitante navegando pela SPA, desejo que a página "Sobre mim" carregue ins
 ### 7.2 Key Entities
 
 - Os elementos da página (`page-root`, `panel`, `header`, `subsection`, `divider`, `grid`, `card`, `vertical-list`, `paragraph`, `icon-link`, `legend`, `legend-item`, `skill-item`, `star-rating`) estão definidos em [elementos.md](../../catalog/elementos.md).
-- **Skill** (dados): `nome`, `icone?`, `estrelas?`, `skills[]?` — ver `pages/sobre/data/skills.json`.
+- **Skill** (dados): `nome`, `icone?`, `estrelas?`, `dica?`, `skills[]?` — ver `pages/sobre/data/skills.json`.
 
 ---
 

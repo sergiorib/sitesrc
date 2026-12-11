@@ -156,6 +156,7 @@
   color: var(--cor-azul-noite);
   line-height: 1.4;
   text-align: justify;
+  white-space: pre-line;
 }
 
 /* ── badge ───────────────────────────────────────────────── */
@@ -181,24 +182,27 @@
   font-size: calc(var(--fs-base) + var(--fs-acrescimo) * 0.5);
 }
 
-.badge--azul {
+/* shield flat do GitHub: azul = hard, verde = soft */
+.badge--azul,
+.badge--verde {
   padding: calc(var(--space-xs) * 0.5) var(--space-sm);
-  background: var(--cor-badge-azul);
-  border-color: var(--cor-preto);
-  border-radius: var(--raio-tag);
-  color: var(--cor-texto-badge-petroleo);
-  font-size: calc(var(--fs-lg) * 0.91);
+  border-color: transparent;
+  border-radius: var(--raio-shield);
+  color: var(--cor-branco);
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
   text-transform: none;
+  text-shadow: var(--sombra-texto-shield);
+}
+
+.badge--azul {
+  background: var(--cor-shield-azul);
 }
 
 .badge--verde {
-  padding: calc(var(--space-xs) * 0.5) var(--space-sm);
-  background: var(--cor-badge-verde);
-  border-color: var(--cor-preto);
-  border-radius: var(--raio-tag);
-  color: var(--cor-texto-badge-petroleo);
-  font-size: calc(var(--fs-lg) * 0.91);
-  text-transform: none;
+  background: var(--cor-shield-verde);
 }
 
 /* ── tag-list ────────────────────────────────────────────── */

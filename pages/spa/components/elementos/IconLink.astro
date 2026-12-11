@@ -2,10 +2,12 @@
 // EL-35 icon-link — .specify/catalog/elementos.md
 // Botão-link com ícone decorativo e texto (slot). item.rotulo é a dica do mouse.
 // Com item.arquivo o link ganha `download`, e o roteador da SPA não o intercepta.
-const { item, estilo = 'escuro' } = Astro.props;
+const { item, estilo = 'escuro', alinhamento = 'inicio' } = Astro.props;
 
 const href = item?.href ?? '#';
 const externo = !item?.arquivo && /^https?:\/\//.test(href);
+// {alinhamento}: inicio (padrão) não gera variável; centro → --alinhamento (R-S06)
+const config = alinhamento === 'centro' ? '--alinhamento: center' : undefined;
 ---
 {item && (
   <a
@@ -15,6 +17,7 @@ const externo = !item?.arquivo && /^https?:\/\//.test(href);
     download={item.arquivo || undefined}
     target={externo ? '_blank' : undefined}
     rel={externo ? 'noopener noreferrer' : undefined}
+    style={config}
   >
     <img class="icon-link-image" src={item.icone} alt="" width="24" height="24" />
     <span class="icon-link-label"><slot /></span>

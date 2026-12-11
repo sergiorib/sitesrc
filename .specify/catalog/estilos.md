@@ -50,14 +50,14 @@ Os tokens abaixo ficam em `pages/spa/assets/css/tokens.css`, que também carrega
 | --gradiente-badge-claro      | linear-gradient(to bottom, #FFFFFF 0%, #EFEFEF 100%)                  | fundo da badge pílula |
 | --sombra-badge               | 0 2px 4px rgba(0, 0, 0, 0.15)                                         | profundidade da badge |
 | --raio-pilula                | 1.25rem                                                               | cantos da badge pílula |
-| --raio-tag                   | 0.75rem                                                               | cantos das badges ardósia, turquesa, azul e verde |
-| --cor-ardosia                | #5E718D                                                               | badge de habilidade hard |
-| --cor-turquesa               | #3CA296                                                               | badge de habilidade soft |
+| --raio-shield                | 3px                                                                   | cantos das badges azul e verde (shield) |
 | --cor-card-azul              | #DAE9F0                                                               | fundo do card azul e do painel azul |
 | --cor-badge-azul-claro       | #CBE8F3                                                               | fundo da badge azul-claro |
-| --cor-badge-azul             | #BFEFF2                                                               | badge de habilidade hard (Histórico) |
-| --cor-badge-verde            | #D9EFD4                                                               | badge de habilidade soft (Histórico) |
-| --cor-texto-badge-petroleo   | #1F565C                                                               | texto das badges azul e verde |
+| --cor-badge-azul             | #BFEFF2                                                               | fundos e bordas em azul-claro (artigos, links) |
+| --cor-texto-badge-petroleo   | #1F565C                                                               | texto de link-card e accordion em tom petróleo; hover dos links da anchor-nav:claro |
+| --cor-shield-azul            | #007EC6                                                               | badge de habilidade hard (Histórico e Portfólio), shield; título do media-card; links da anchor-nav:claro |
+| --cor-shield-verde           | #2E7D32                                                               | badge de habilidade soft (Histórico e Portfólio), shield |
+| --sombra-texto-shield        | 0 1px 0 rgba(1, 1, 1, 0.3)                                            | sombra do texto das badges azul e verde |
 | --cor-titulo-grafite         | #3D3E3B                                                               | título padrao1 |
 | --cor-titulo-petroleo        | #3A8192                                                               | títulos padrao2 e padrao3 |
 | --cor-painel-gelo            | #EBF8FB                                                               | fundo do painel gelo |
@@ -83,19 +83,10 @@ Os tokens abaixo ficam em `pages/spa/assets/css/tokens.css`, que também carrega
 | --raio-vidro                 | 1.125rem                                                              | cantos do accordion vidro |
 | --raio-total                 | 999em                                                                 | cantos totalmente arredondados (pílulas) |
 | --raio-card                  | 0.75rem                                                               | cantos do media-card |
-| --cor-ciano-claro            | #22D3EE                                                               | link ativo da anchor-nav |
-| --cor-ciano-claro-fundo      | rgba(34, 211, 238, 0.2)                                               | fundo do link ativo da anchor-nav |
-| --cor-branco-10              | rgba(255, 255, 255, 0.1)                                              | fundo dos links da anchor-nav |
-| --cor-branco-18              | rgba(255, 255, 255, 0.18)                                             | fundo dos links da anchor-nav no hover |
-| --cor-branco-20              | rgba(255, 255, 255, 0.2)                                              | borda dos links da anchor-nav |
-| --cor-branco-40              | rgba(255, 255, 255, 0.4)                                              | borda dos links da anchor-nav no hover |
 | --cor-fundo-imagem           | #1E333D                                                               | fundo da capa do media-card |
 | --cor-texto-grafite          | #333333                                                               | resumo do media-card |
 | --gradiente-cabecalho-claro  | linear-gradient(to bottom, #DAEBF2, #CFE4EE)                          | fundo do page-header |
-| --gradiente-barra-escura     | linear-gradient(to bottom, #2C4855, #1E333D)                          | fundo da anchor-nav |
-| --gradiente-card-amarelo-vertical | linear-gradient(to bottom, #FFEFBA, #FFFFFF)                          | fundo do media-card |
 | --sombra-cabecalho           | 0 4px 10px rgba(30, 51, 61, 0.15)                                     | sombra do page-header |
-| --sombra-ativo               | 0 0 8px rgba(34, 211, 238, 0.4)                                       | brilho do link ativo da anchor-nav |
 | --sombra-card                | 0 4px 8px rgba(0, 0, 0, 0.1)                                          | sombra do media-card |
 | --sombra-card-hover          | 0 10px 20px rgba(0, 0, 0, 0.16)                                       | sombra do media-card no hover |
 | --cor-fundo-app              | #061B2A                                                               | fundo do documento e da moldura; texto do item de menu ativo |
@@ -558,14 +549,14 @@ estados:
   :hover:                          transform: translateY(-4px)
   .media-card-image:hover img:     transform: scale(1.02)
 estilos:
-  amarelo:
-    background: --gradiente-card-amarelo-vertical
+  branco:
+    background: --cor-branco
     border-color: --cor-destaque
     box-shadow: --sombra-card
     :hover: box-shadow: --sombra-card-hover
     media-card-image: background: --cor-fundo-imagem
-    media-card-title: color: --cor-preto
-    .media-card-title a:hover: color: --cor-destaque
+    media-card-title: color: --cor-shield-azul
+    .media-card-title a:hover: color: --cor-preto
     media-card-summary: color: --cor-texto-grafite
 
 ### accordion
@@ -728,6 +719,7 @@ estilos:
     color: --cor-azul-noite
     line-height: 1.4
     text-align: justify
+    white-space: pre-line                   (um \n no texto vira quebra de linha)
     @768: line-height: 1.5
   artigo:                                   (texto corrido do artigo)
     max-width: 80ch
@@ -847,6 +839,27 @@ partes:
     padding-left: --space-lg
     margin-top: --space-xs
     border-left: 2px solid --cor-destaque-sutil
+  skill-item-tooltip:
+    position: absolute
+    bottom: calc(100% + --space-xs)
+    left: 0
+    z-index: 10
+    max-width: min(18rem, 100%)
+    width: max-content
+    padding: --space-xs --space-sm
+    border-radius: --raio-sm
+    background: --cor-texto-legenda
+    color: --cor-branco
+    box-shadow: --sombra-badge
+    font-family: --fonte-titulo
+    font-weight: 400
+    font-size: --fs-sm
+    line-height: 1.4
+    white-space: normal
+    pointer-events: none
+    opacity: 0
+    visibility: hidden
+    transition: opacity 0.15s ease, visibility 0.15s ease
 estados:
   .skill-item-summary::-webkit-details-marker:  display: none
   .skill-item-summary::before:                  content: '▶'; font-size: 0.55em;
@@ -854,6 +867,19 @@ estados:
                                                 transition: transform 0.2s ease;
                                                 color: --cor-destaque
   [open] > .skill-item-summary::before:         transform: rotate(90deg)
+  .skill-item-leaf, .skill-item-summary:        position: relative (âncora do balão)
+  .skill-item-tooltip::after:                   seta para baixo: content: ''; position: absolute;
+                                                top: 100%; left: --space-md;
+                                                border: 6px solid transparent;
+                                                border-top-color: --cor-texto-legenda
+  .skill-item-leaf[tabindex]:                   cursor: help
+  .skill-item-leaf[tabindex]:focus-visible:     outline: 2px solid --cor-destaque; outline-offset: 2px;
+                                                border-radius: --raio-sm
+  mostra o balão (opacity: 1; visibility: visible):
+    .skill-item-leaf:hover > .skill-item-tooltip
+    .skill-item-leaf:focus > .skill-item-tooltip
+    .skill-item-summary:hover > .skill-item-tooltip
+    .skill-item-summary:focus-visible > .skill-item-tooltip
 estilos:
   padrao: (sem alterações)
 
@@ -895,22 +921,6 @@ estilos:
     border-radius: --raio-pilula
     box-shadow: --sombra-badge
     color: --cor-preto
-  ardosia:
-    background: --cor-ardosia
-    border-color: transparent
-    border-radius: --raio-tag
-    color: --cor-branco
-    font-size: calc(--fs-lg * 0.91)
-    text-transform: none
-    @768: padding: --space-xs --space-md
-  turquesa:
-    background: --cor-turquesa
-    border-color: transparent
-    border-radius: --raio-tag
-    color: --cor-branco
-    font-size: calc(--fs-lg * 0.91)
-    text-transform: none
-    @768: padding: --space-xs --space-md
   azul-claro:
     padding: --space-sm --space-md
     background: --cor-badge-azul-claro
@@ -920,24 +930,21 @@ estilos:
     color: --cor-preto
     font-size: calc(--fs-base + --fs-acrescimo * 0.5)
     @768: padding: --space-sm --space-lg
-  azul:
+  azul:                                     (shield flat do GitHub: habilidade hard; Histórico e Portfólio)
     padding: calc(--space-xs * 0.5) --space-sm
-    background: --cor-badge-azul
-    border-color: --cor-preto
-    border-radius: --raio-tag
-    color: --cor-texto-badge-petroleo
-    font-size: calc(--fs-lg * 0.91)
+    background: --cor-shield-azul
+    border-color: transparent
+    border-radius: --raio-shield
+    color: --cor-branco
+    font-family: --fonte-texto
+    font-weight: 700
+    font-size: --fs-sm
+    line-height: 1.4
     text-transform: none
+    text-shadow: --sombra-texto-shield
     @768: padding: calc(--space-xs * 0.5) --space-sm
-  verde:
-    padding: calc(--space-xs * 0.5) --space-sm
-    background: --cor-badge-verde
-    border-color: --cor-preto
-    border-radius: --raio-tag
-    color: --cor-texto-badge-petroleo
-    font-size: calc(--fs-lg * 0.91)
-    text-transform: none
-    @768: padding: calc(--space-xs * 0.5) --space-sm
+  verde:                                    (shield flat do GitHub: habilidade soft)
+    igual a azul, com background: --cor-shield-verde
 
 ### anchor-nav
 base:
@@ -966,13 +973,15 @@ partes:
     white-space: nowrap
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease
 estilos:
-  escuro:
-    background: --gradiente-barra-escura
-    anchor-nav-link: background: --cor-branco-10; border-color: --cor-branco-20; color: --cor-branco
-    .anchor-nav-link:hover: background: --cor-branco-18; border-color: --cor-branco-40
-    .anchor-nav-link:focus-visible: outline: 2px solid --cor-ciano-claro; outline-offset: 2px
-    .anchor-nav-link.is-ativo: color: --cor-ciano-claro; font-size: --fs-base; background: --cor-ciano-claro-fundo;
-                               border-color: --cor-ciano-claro; box-shadow: --sombra-ativo
+  claro:                                    (dentro de [page-header:claro]: mostra o fundo do cabeçalho)
+    background: transparent
+    border: 1px solid --cor-azul-noite
+    anchor-nav-link: background: --cor-shield-azul; border-color: --cor-shield-azul; color: --cor-branco;
+                     font-weight: 600
+    .anchor-nav-link:hover: background: --cor-texto-badge-petroleo; border-color: --cor-texto-badge-petroleo
+    .anchor-nav-link:focus-visible: outline: 2px solid --cor-destaque; outline-offset: 2px
+    .anchor-nav-link.is-ativo: font-size: --fs-base; background: --cor-azul-noite;
+                               border-color: --cor-azul-noite
   marinho:                                  (dentro de [page-header:marinho])
     min-width: 0
     max-width: 100%
@@ -1102,7 +1111,7 @@ base:
   display: inline-flex
   align-items: center
   justify-content: center
-  align-self: flex-start
+  align-self: var(--alinhamento, flex-start)   (configuração {alinhamento})
   gap: --space-sm
   min-height: --icon-lg
   padding: --space-sm --space-xl

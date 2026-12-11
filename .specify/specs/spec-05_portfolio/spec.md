@@ -96,7 +96,7 @@ Como avaliador técnico, desejo ver os projetos organizados por categoria, em ca
 **Acceptance Scenarios**:
 
 1. **Given** as categorias de `@dados.categorias`, **When** a página é renderizada, **Then** cada categoria aparece como sub-seção com título `h2` e âncora própria, na ordem do arquivo.
-2. **Given** uma categoria com projetos, **When** renderizada, **Then** exibe um card por projeto, com o título centralizado no topo, o resumo logo abaixo (até 3 linhas, em fonte menor que a do título), a capa e as tags na ordem do arquivo, com o estilo indicado no dado (`ardosia` para hard, `turquesa` para soft).
+2. **Given** uma categoria com projetos, **When** renderizada, **Then** exibe um card por projeto, com o título centralizado no topo, o resumo logo abaixo (até 3 linhas, em fonte menor que a do título), a capa e as tags na ordem do arquivo, com o estilo indicado no dado (`azul` para hard, `verde` para soft: shields do GitHub, os mesmos da stack do Histórico).
 3. **Given** uma categoria sem projetos, **When** renderizada, **Then** exibe só o título, sem grid nem cards.
 4. **Given** cada faixa de largura, **When** a página é exibida, **Then** o grid assume as colunas configuradas na seção 4 (1 coluna < 768px; 2 colunas ≥ 768px).
 
@@ -154,11 +154,11 @@ Como usuário acessando por smartphone ou tablet, desejo que o cabeçalho e os c
 [page-root:petroleo] portfolio {titulo: 'Portfólio de Projetos'}
   [page-header:claro]
     [page-title:escuro] 'Portfólio de Projetos'
-    [anchor-nav:escuro] *@dados.categorias {rotulo: 'Categorias do portfólio'}
+    [anchor-nav:claro] *@dados.categorias {rotulo: 'Categorias do portfólio'}
 
   [subsection:destaque] $item.titulo {ancora: $item.ancora} *@dados.categorias
     [grid] {colunas: 1 → 2 @768}
-      [media-card:amarelo] *$item.projetos
+      [media-card:branco] *$item.projetos
         [tag-list]
           [badge:$item.estilo] *$item.tags
 ```
@@ -173,7 +173,7 @@ A página não possui textos longos.
 
 | Referência          | Origem                                       | Campos usados |
 |---------------------|----------------------------------------------|---------------|
-| @dados.categorias   | pages/portfolio/data/portfolio.json#categorias | titulo, ancora, projetos[] (titulo, resumo, link, imagem, tags[] (nome, estilo: `ardosia` = hard · `turquesa` = soft)) |
+| @dados.categorias   | pages/portfolio/data/portfolio.json#categorias | titulo, ancora, projetos[] (titulo, resumo, link, imagem, tags[] (nome, estilo: `azul` = hard · `verde` = soft)) |
 
 Conteúdo (ordem de exibição; imagens em `/pages/portfolio/assets/images/`):
 
@@ -187,7 +187,7 @@ Conteúdo (ordem de exibição; imagens em `/pages/portfolio/assets/images/`):
 | IA Generativa & LLMs (`section-gen-ai`) | — |
 | Modelagem Estatística (`section-stat-modeling`) | — |
 
-Todas as tags atuais são hard (`ardosia`).
+Todas as tags atuais são hard (`azul`).
 
 ---
 
